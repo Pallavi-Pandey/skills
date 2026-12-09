@@ -1,2 +1,5 @@
 __pycache__/
 *.pyc
+
+# Private course documents (question papers, answer keys, marks)
+Course_Docs/
