@@ -1,0 +1,6 @@
+to reset: 
+in dev tolls of browser console:
+
+
+localStorage.removeItem("dc-module2-progress-v1");
+location.reload();

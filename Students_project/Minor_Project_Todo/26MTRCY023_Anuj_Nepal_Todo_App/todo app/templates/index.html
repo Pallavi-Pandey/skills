@@ -1,0 +1,152 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- Stats Cards -->
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="card bg-white text-dark p-3 text-center border-start border-4 border-primary">
+            <h6 class="text-muted mb-1">Total Tasks</h6>
+            <h3 class="fw-bold mb-0">{{ stats.total }}</h3>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card bg-white text-dark p-3 text-center border-start border-4 border-warning">
+            <h6 class="text-muted mb-1">Pending</h6>
+            <h3 class="fw-bold mb-0">{{ stats.pending }}</h3>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card bg-white text-dark p-3 text-center border-start border-4 border-success">
+            <h6 class="text-muted mb-1">Completed</h6>
+            <h3 class="fw-bold mb-0">{{ stats.completed }}</h3>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card bg-white text-dark p-3 text-center border-start border-4 border-danger">
+            <h6 class="text-muted mb-1">High Priority Pending</h6>
+            <h3 class="fw-bold mb-0">{{ stats.high_priority }}</h3>
+        </div>
+    </div>
+</div>
+
+<!-- Add Task Panel -->
+<div class="card p-4 mb-4">
+    <h5 class="card-title mb-3"><i class="bi bi-plus-circle text-primary me-2"></i>Add New Task</h5>
+    <form action="/add" method="POST" class="row g-3">
+        <div class="col-md-4">
+            <input type="text" name="title" class="form-control" placeholder="Task description..." required>
+        </div>
+        <div class="col-md-2">
+            <select name="category" class="form-select">
+                <option value="General">General</option>
+                <option value="Work">Work</option>
+                <option value="Personal">Personal</option>
+                <option value="Health">Health</option>
+            </select>
+        </div>
+        <div class="col-md-2">
+            <select name="priority" class="form-select">
+                <option value="Low">Low Priority</option>
+                <option value="Medium" selected>Medium Priority</option>
+                <option value="High">High Priority</option>
+            </select>
+        </div>
+        <div class="col-md-2">
+            <input type="datetime-local" name="start_time" class="form-control" title="Start Time">
+        </div>
+        <div class="col-md-2">
+            <input type="datetime-local" name="due_date" class="form-control" title="Due Date">
+        </div>
+        <div class="col-12 text-end">
+            <button type="submit" class="btn btn-primary px-4"><i class="bi bi-check-lg me-1"></i>Add Task</button>
+        </div>
+    </form>
+</div>
+
+<!-- Search & Filter Controls -->
+<div class="card p-3 mb-4">
+    <form method="GET" action="/" class="row g-2 align-items-center">
+        <div class="col-md-4">
+            <input type="text" name="search" class="form-control form-control-sm" placeholder="Search tasks..." value="{{ request.args.get('search', '') }}">
+        </div>
+        <div class="col-md-3">
+            <select name="status" class="form-select form-select-sm">
+                <option value="">All Statuses</option>
+                <option value="pending" {% if request.args.get('status') == 'pending' %}selected{% endif %}>Pending</option>
+                <option value="completed" {% if request.args.get('status') == 'completed' %}selected{% endif %}>Completed</option>
+            </select>
+        </div>
+        <div class="col-md-3">
+            <select name="priority" class="form-select form-select-sm">
+                <option value="">All Priorities</option>
+                <option value="High" {% if request.args.get('priority') == 'High' %}selected{% endif %}>High</option>
+                <option value="Medium" {% if request.args.get('priority') == 'Medium' %}selected{% endif %}>Medium</option>
+                <option value="Low" {% if request.args.get('priority') == 'Low' %}selected{% endif %}>Low</option>
+            </select>
+        </div>
+        <div class="col-md-2 d-flex gap-1">
+            <button type="submit" class="btn btn-sm btn-secondary w-100">Filter</button>
+            <a href="/" class="btn btn-sm btn-outline-secondary">Reset</a>
+        </div>
+    </form>
+</div>
+
+<!-- Task List Table -->
+<div class="card p-3">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>Status</th>
+                    <th>Task</th>
+                    <th>Category</th>
+                    <th>Priority</th>
+                    <th>Schedule</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for task in tasks %}
+                <tr>
+                    <td>
+                        <a href="/toggle/{{ task.id }}" class="btn btn-sm {% if task.completed %}btn-success{% else %}btn-outline-secondary{% endif %}">
+                            <i class="bi {% if task.completed %}bi-check-circle-fill{% else %}bi-circle{% endif %}"></i>
+                        </a>
+                    </td>
+                    <td>
+                        <span class="fw-semibold {% if task.completed %}completed-task{% endif %}">{{ task.title }}</span>
+                    </td>
+                    <td><span class="badge bg-light text-dark border">{{ task.category }}</span></td>
+                    <td>
+                        {% if task.priority == 'High' %}
+                            <span class="badge bg-danger">High</span>
+                        {% elif task.priority == 'Medium' %}
+                            <span class="badge bg-warning text-dark">Medium</span>
+                        {% else %}
+                            <span class="badge bg-info text-dark">Low</span>
+                        {% endif %}
+                    </td>
+                    <td class="small text-muted">
+                        {% if task.start_time %}
+                            <div><i class="bi bi-play-circle text-primary me-1"></i>Start: {{ task.start_time.strftime('%b %d, %H:%M') }}</div>
+                        {% endif %}
+                        {% if task.due_date %}
+                            <div><i class="bi bi-clock-history text-danger me-1"></i>Due: {{ task.due_date.strftime('%b %d, %H:%M') }}</div>
+                        {% endif %}
+                    </td>
+                    <td class="text-end">
+                        <a href="/delete/{{ task.id }}" class="btn btn-sm btn-outline-danger" onclick="return confirm('Delete task?')">
+                            <i class="bi bi-trash"></i>
+                        </a>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="6" class="text-center text-muted py-4">No tasks found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
