@@ -1,0 +1,7 @@
+workload_id,workload_name,organization_type,avg_load_vcpu,peak_load_vcpu,storage_gb,monthly_egress_gb,data_classification,regulatory_constraints,traffic_pattern,monthly_budget_usd,max_latency_ms,expected_lifetime_months,data_residency_required,shared_community_need,notes
+WL-001,E-Learning Video and Quiz Portal,EdTech Startup,4,16,500,1200,Public,None,Spiky,1200,120,12,No,No,Short-lived portal with exam-day spikes and minimal compliance needs (expected fit: Public Cloud)
+WL-002,Core Banking Ledger System,Commercial Bank,40,50,10000,300,Restricted,PCI-DSS;SOX,Steady,12000,15,60,Yes,No,Mission-critical 24x7 ledger needing full control and strict compliance (expected fit: Private Cloud)
+WL-003,Retail E-Commerce Flash Sales,Retail Enterprise,16,96,4000,2500,Confidential,GDPR;PCI-DSS,Seasonal,7500,50,36,Yes,No,Steady customer database plus extreme holiday traffic bursts (expected fit: Hybrid Cloud)
+WL-004,Regional Hospital EHR Exchange,Healthcare Consortium,20,32,8000,600,Restricted,HIPAA,Steady,5500,40,48,Yes,Yes,Shared patient records platform operated across partner hospitals (expected fit: Community Cloud)
+WL-005,Dev/Test and Web Log Analytics,Software Agency,8,30,2000,800,Internal,None,Bursty,2200,200,18,No,No,Non-sensitive staging and batch analytics with unpredictable usage (expected fit: Public Cloud)
+WL-006,Healthcare Imaging AI Pipeline,Diagnostics Network,12,60,6000,1500,Confidential,HIPAA,Bursty,6000,60,36,Yes,No,Private storage for sensitive scans with burst compute for model runs (expected fit: Hybrid Cloud)

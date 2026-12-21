@@ -1,0 +1,54 @@
+{
+  "metadata": {
+    "currency": "USD",
+    "hours_per_month": 730,
+    "last_updated": "2026-12-21",
+    "notes": "Editable sample pricing assumptions for Distributed Computing assignment. Adjust values to match your region or cloud provider."
+  },
+  "public_cloud": {
+    "on_demand_per_vcpu_hour": 0.11,
+    "reserved_1yr_discount": 0.30,
+    "reserved_3yr_discount": 0.50,
+    "storage_per_gb_month": 0.10,
+    "egress_per_gb": 0.09,
+    "free_egress_gb_month": 100,
+    "managed_ops_overhead_pct": 0.05
+  },
+  "private_cloud": {
+    "server_capex_per_vcpu": 540.0,
+    "storage_capex_per_gb": 0.90,
+    "amortisation_months": 36,
+    "capacity_buffer_pct": 0.15,
+    "opex_monthly_fixed": 1000.0,
+    "monthly_staff_allocation": 600.0,
+    "opex_per_vcpu_month": 10.0,
+    "storage_opex_per_gb_month": 0.02
+  },
+  "hybrid_cloud": {
+    "private_base_fraction_of_avg": 1.0,
+    "burst_pricing_mode": "on_demand",
+    "default_burst_share_of_month": 0.25,
+    "interconnect_monthly_fee": 350.0,
+    "data_sync_per_gb": 0.02,
+    "private_storage_share": 0.70
+  },
+  "community_cloud": {
+    "default_member_organizations": 5,
+    "shared_fixed_opex_monthly": 2400.0,
+    "shared_staff_monthly": 3600.0,
+    "server_capex_per_vcpu": 580.0,
+    "storage_capex_per_gb": 0.90,
+    "amortisation_months": 36,
+    "opex_per_vcpu_month": 12.0,
+    "storage_opex_per_gb_month": 0.025,
+    "governance_surcharge_pct": 0.08
+  },
+  "default_scoring_weights": {
+    "security": 25,
+    "cost": 20,
+    "scalability": 15,
+    "control": 15,
+    "compliance": 15,
+    "latency": 10
+  }
+}
