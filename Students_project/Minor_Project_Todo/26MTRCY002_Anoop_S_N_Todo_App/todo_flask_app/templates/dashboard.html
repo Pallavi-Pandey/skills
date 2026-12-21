@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - My To-Do{% endblock %}
+
+{% block content %}
+
+<div class="card">
+
+    <h1>Your Tasks</h1>
+
+    <p class="subtitle">
+        Add tasks and keep track of what you've completed.
+    </p>
+
+    <!-- Add task -->
+    <form
+        method="POST"
+        action="{{ url_for('add_task') }}"
+        class="task-form"
+    >
+
+        <input
+            type="text"
+            name="title"
+            placeholder="What do you need to do?"
+            maxlength="200"
+            required
+        >
+
+        <button type="submit">
+            Add Task
+        </button>
+
+    </form>
+
+
+    <!-- Task list -->
+    {% if tasks %}
+
+        <ul class="task-list">
+
+            {% for task in tasks %}
+
+                <li class="task-item {% if task.completed %}completed{% endif %}">
+
+                    <div class="task-content">
+
+                        <span class="task-title">
+                            {{ task.title }}
+                        </span>
+
+                    </div>
+
+                    <div class="task-actions">
+
+    <!-- Edit -->
+    <a
+        href="{{ url_for('edit_task', task_id=task.id) }}"
+        class="edit-button"
+    >
+        Edit
+    </a>
+
+    <!-- Toggle -->
+    <form
+        method="POST"
+        action="{{ url_for('toggle_task', task_id=task.id) }}"
+    >
+
+        <button
+            type="submit"
+            class="toggle-button"
+        >
+            {% if task.completed %}
+                Undo
+            {% else %}
+                Complete
+            {% endif %}
+        </button>
+
+    </form>
+
+    <!-- Delete -->
+    <form
+        method="POST"
+        action="{{ url_for('delete_task', task_id=task.id) }}"
+        onsubmit="return confirm('Delete this task?');"
+    >
+
+        <button
+            type="submit"
+            class="delete-button"
+        >
+            Delete
+        </button>
+
+    </form>
+
+</div>
+
+                </li>
+
+            {% endfor %}
+
+        </ul>
+
+    {% else %}
+
+        <div class="empty">
+            <p>No tasks yet.</p>
+            <p>Add your first task above.</p>
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

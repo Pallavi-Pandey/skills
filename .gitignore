@@ -3,3 +3,26 @@ __pycache__/
 
 # Private course documents (question papers, answer keys, marks)
 Course_Docs/
+
+# Confidential end-semester exam documents
+End_Sem/
+
+# Python virtual environments
+venv/
+.venv/
+env/
+
+
+# Node packages and build output
+node_modules/
+dist/
+
+# System, temporary and log files
+.DS_Store
+~$*
+*.log
+.ipynb_checkpoints/
+
+# Student submissions: keep the source, skip original zips and databases (login details)
+Students_project/**/*.zip
+Students_project/**/*.db
