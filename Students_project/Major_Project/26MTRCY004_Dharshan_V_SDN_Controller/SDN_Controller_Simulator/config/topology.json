@@ -1,0 +1,178 @@
+{
+  "tenants": {
+    "Finance": {
+      "tenant_id": "FIN",
+      "vlan": 10,
+      "vni": 10010
+    },
+    "HR": {
+      "tenant_id": "HR",
+      "vlan": 20,
+      "vni": 10020
+    },
+    "Development": {
+      "tenant_id": "DEV",
+      "vlan": 30,
+      "vni": 10030
+    }
+  },
+  "sites": {
+    "SiteA": {
+      "gateway_ip": "10.10.0.1"
+    },
+    "SiteB": {
+      "gateway_ip": "10.20.0.1"
+    }
+  },
+  "switches": [
+    {
+      "id": "SW1",
+      "site": "SiteA"
+    },
+    {
+      "id": "SW2",
+      "site": "SiteA"
+    },
+    {
+      "id": "SW3",
+      "site": "SiteB"
+    },
+    {
+      "id": "SW4",
+      "site": "SiteB"
+    }
+  ],
+  "hosts": [
+    {
+      "id": "H1",
+      "ip": "192.168.10.11",
+      "mac": "02:00:00:00:10:11",
+      "tenant": "Finance",
+      "vlan": 10,
+      "site": "SiteA",
+      "switch": "SW1"
+    },
+    {
+      "id": "H2",
+      "ip": "192.168.10.12",
+      "mac": "02:00:00:00:10:12",
+      "tenant": "Finance",
+      "vlan": 10,
+      "site": "SiteA",
+      "switch": "SW2"
+    },
+    {
+      "id": "H3",
+      "ip": "192.168.20.11",
+      "mac": "02:00:00:00:20:11",
+      "tenant": "HR",
+      "vlan": 20,
+      "site": "SiteA",
+      "switch": "SW2"
+    },
+    {
+      "id": "H4",
+      "ip": "192.168.20.12",
+      "mac": "02:00:00:00:20:12",
+      "tenant": "HR",
+      "vlan": 20,
+      "site": "SiteB",
+      "switch": "SW3"
+    },
+    {
+      "id": "H5",
+      "ip": "192.168.30.11",
+      "mac": "02:00:00:00:30:11",
+      "tenant": "Development",
+      "vlan": 30,
+      "site": "SiteB",
+      "switch": "SW3"
+    },
+    {
+      "id": "H6",
+      "ip": "192.168.30.12",
+      "mac": "02:00:00:00:30:12",
+      "tenant": "Development",
+      "vlan": 30,
+      "site": "SiteB",
+      "switch": "SW4"
+    }
+  ],
+  "links": [
+    {
+      "a": "SW1",
+      "b": "SW2",
+      "cost": 1,
+      "ports": {
+        "SW1": 2,
+        "SW2": 2
+      }
+    },
+    {
+      "a": "SW2",
+      "b": "SW3",
+      "cost": 1,
+      "ports": {
+        "SW2": 3,
+        "SW3": 2
+      }
+    },
+    {
+      "a": "SW3",
+      "b": "SW4",
+      "cost": 1,
+      "ports": {
+        "SW3": 3,
+        "SW4": 2
+      }
+    },
+    {
+      "a": "SW1",
+      "b": "SW4",
+      "cost": 2,
+      "ports": {
+        "SW1": 3,
+        "SW4": 3
+      }
+    },
+    {
+      "a": "SW2",
+      "b": "SW4",
+      "cost": 2,
+      "ports": {
+        "SW2": 4,
+        "SW4": 4
+      }
+    }
+  ],
+  "host_ports": {
+    "H1": {
+      "switch": "SW1",
+      "port": 1
+    },
+    "H2": {
+      "switch": "SW2",
+      "port": 1
+    },
+    "H3": {
+      "switch": "SW2",
+      "port": 5
+    },
+    "H4": {
+      "switch": "SW3",
+      "port": 1
+    },
+    "H5": {
+      "switch": "SW3",
+      "port": 4
+    },
+    "H6": {
+      "switch": "SW4",
+      "port": 1
+    }
+  },
+  "overlay": {
+    "SiteA": "10.255.0.1",
+    "SiteB": "10.255.0.2"
+  }
+}

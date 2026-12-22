@@ -1,0 +1,12 @@
+{
+  "algorithm": "token",
+  "nodes": 5,
+  "requested_entries": 20,
+  "completed_entries": 10,
+  "total_messages": 10,
+  "messages_per_completed_entry": 1.0,
+  "average_wait_seconds": 0.01,
+  "safety_check": true,
+  "runtime_seconds": 9.2e-05,
+  "failure_scenario": "token"
+}

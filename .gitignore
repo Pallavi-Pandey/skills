@@ -26,3 +26,4 @@ dist/
 # Student submissions: keep the source, skip original zips and databases (login details)
 Students_project/**/*.zip
 Students_project/**/*.db
+Students_project/**/*.mp4
