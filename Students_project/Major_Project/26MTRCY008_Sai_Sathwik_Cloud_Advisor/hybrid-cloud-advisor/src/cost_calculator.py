@@ -189,7 +189,11 @@ def calculate_hybrid_cloud_cost(
     if utilization_pct is not None:
         current_demand = peak_load * (float(utilization_pct) / 100.0)
         burst_vcpu = max(0.0, current_demand - private_base_vcpu)
-        effective_burst_hours = hours  # Direct utilization point-in-time demand
+        effective_burst_hours = (
+            hours * float(burst_share_override)
+            if burst_share_override is not None
+            else hours
+        )
     else:
         current_demand = avg_load
         burst_vcpu = max(0.0, peak_load - private_base_vcpu)
@@ -216,8 +220,9 @@ def calculate_hybrid_cloud_cost(
     ) / amort_months
     private_compute_opex = provisioned_base_vcpu * float(priv["opex_per_vcpu_month"])
     private_fixed_and_staff = (
-        float(priv["opex_monthly_fixed"]) * 0.55
-        + float(priv["monthly_staff_allocation"]) * 0.65
+        float(priv["opex_monthly_fixed"]) * float(hyb["private_fixed_opex_share"])
+        + float(priv["monthly_staff_allocation"])
+        * float(hyb["private_staff_allocation_share"])
     )
 
     # Storage split: sensitive core on Private, burst/analytics cache on Public

@@ -9,6 +9,8 @@ clients_lock = threading.Lock()
 
 MAX_LINE = 8192
 MAX_NICKNAME = 20
+MAX_CLIENTS = 50
+send_locks = {}  # socket -> lock; prevents concurrent frame interleaving
 
 
 def send_message(sock, command, argument="", payload=""):
@@ -41,6 +43,7 @@ def broadcast(command, argument="", payload="", exclude=None):
 def remove_client(nickname, sock):
     """Remove only the registration owned by this socket."""
     if nickname is None:
+        send_locks.pop(sock, None)
         return
 
     removed = False
@@ -50,6 +53,7 @@ def remove_client(nickname, sock):
             del clients[nickname]
             removed = True
 
+    send_locks.pop(sock, None)
     if removed:
         print(f"[-] {nickname} disconnected")
         broadcast("INFO", "", f"{nickname} left the chat.")
@@ -64,10 +68,14 @@ def register_client(sock, nickname):
         return "Use only letters, numbers, and underscores."
 
     with clients_lock:
-        if nickname in clients:
-            return "Nickname already taken."
+        if len(clients) >= MAX_CLIENTS:
+            return f"Server is full (maximum {MAX_CLIENTS} clients)."
+
+        if any(existing.casefold() == nickname.casefold() for existing in clients):
+            return "Nickname already taken (case-insensitive)."
 
         clients[nickname] = sock
+        send_locks.setdefault(sock, threading.Lock())
 
     return None
 
@@ -95,7 +103,11 @@ def handle_command(sock, nickname, command, argument, payload):
             return True
 
         with clients_lock:
-            target_sock = clients.get(target)
+            target_sock = next(
+                (client_sock for name, client_sock in clients.items()
+                 if name.casefold() == target.casefold()),
+                None
+            )
 
         if target_sock is None:
             send_message(
@@ -325,6 +337,15 @@ if __name__ == "__main__":
         default=5000,
         help="TCP port number"
     )
+    parser.add_argument(
+        "--max-clients",
+        type=int,
+        default=MAX_CLIENTS,
+        help="Maximum simultaneous registered clients"
+    )
 
     args = parser.parse_args()
+    if not 1 <= args.port <= 65535 or args.max_clients < 1:
+        parser.error("port must be 1-65535 and max-clients must be positive")
+    MAX_CLIENTS = args.max_clients
     start_server(args.host, args.port)
