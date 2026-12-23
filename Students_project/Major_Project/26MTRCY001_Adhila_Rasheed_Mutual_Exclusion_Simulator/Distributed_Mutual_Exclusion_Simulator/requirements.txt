@@ -1,0 +1,4 @@
+# No packages need to be installed with pip.
+# The project uses only the Python standard library (multiprocessing, queue, heapq).
+# Requires Python 3.8 or newer.
+# Optional: Graphviz (sudo apt install graphviz) to draw results/wfg.dot as a picture.
