@@ -1,0 +1,36 @@
+
+services:
+  backend-1:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    image: smartcloud-backend:latest
+    container_name: smartcloud-server-1
+    environment:
+      INSTANCE_ID: server-1
+      APP_VERSION: v1
+    ports:
+      - "8001:8001"
+    networks:
+      - smartcloud-network
+    restart: unless-stopped
+
+  backend-2:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    image: smartcloud-backend:latest
+    container_name: smartcloud-server-2
+    environment:
+      INSTANCE_ID: server-2
+      APP_VERSION: v1
+    ports:
+      - "8002:8001"
+    networks:
+      - smartcloud-network
+    restart: unless-stopped
+
+networks:
+  smartcloud-network:
+    name: smartcloud-network
+    driver: bridge

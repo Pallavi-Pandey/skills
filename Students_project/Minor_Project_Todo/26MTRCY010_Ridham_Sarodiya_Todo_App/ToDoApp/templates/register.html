@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Register - Todo App</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+
+<body>
+
+    <div class="page-background">
+
+        <div class="container">
+
+            <div class="glass-card auth-card">
+
+
+                <!-- LOGO -->
+
+                <div class="logo-circle">
+                    ✓
+                </div>
+
+
+                <!-- TITLE -->
+
+                <h1>
+                    Create <span>Account</span>
+                </h1>
+
+                <p class="subtitle">
+                    Create your account and start managing your tasks.
+                </p>
+
+
+                <!-- ERROR MESSAGE -->
+
+                {% if error_message %}
+
+                <div class="error-message">
+
+                    {{ error_message }}
+
+                </div>
+
+                {% endif %}
+
+
+                <!-- REGISTRATION FORM -->
+
+                <form method="POST" action="/register">
+
+
+                    <!-- USERNAME -->
+
+                    <div class="form-group">
+
+                        <label>
+                            Username
+                        </label>
+
+                        <input type="text" name="username" class="form-input" placeholder="Enter your username"
+                            required>
+
+                    </div>
+
+
+                    <!-- EMAIL -->
+
+                    <div class="form-group">
+
+                        <label>
+                            Email
+                        </label>
+
+                        <input type="email" name="email" class="form-input" placeholder="Enter your email" required>
+
+                    </div>
+
+
+                    <!-- PASSWORD -->
+
+                    <div class="form-group">
+
+                        <label>
+                            Password
+                        </label>
+
+                        <input type="password" name="password" class="form-input" placeholder="Create a strong password"
+                            required minlength="8" maxlength="16"
+                            pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[^A-Za-z0-9\s])[A-Za-z0-9!@#$%^&*()_+\-=\[\]{};':,.?/]{8,16}">
+
+                    </div>
+
+
+                    <!-- PASSWORD RULES -->
+
+                    <div class="password-rules">
+
+                        <strong>
+                            Password requirements:
+                        </strong>
+
+                        <ul>
+
+                            <li>
+                                8-16 characters
+                            </li>
+
+                            <li>
+                                At least one uppercase letter
+                            </li>
+
+                            <li>
+                                At least one lowercase letter
+                            </li>
+
+                            <li>
+                                At least one number
+                            </li>
+
+                            <li>
+                                At least one special character
+                            </li>
+
+                            <li>
+                                No spaces
+                            </li>
+
+                        </ul>
+
+                    </div>
+
+
+                    <!-- REGISTER BUTTON -->
+
+                    <button type="submit" class="btn btn-primary full-width">
+                        Create Account
+                    </button>
+
+                </form>
+
+
+                <!-- LOGIN -->
+
+                <p class="bottom-text">
+
+                    Already have an account?
+
+                    <a href="/login">
+                        Login
+                    </a>
+
+                </p>
+
+
+                <!-- HOME -->
+
+                <a href="/" class="back-link">
+                    ← Back to Home
+                </a>
+
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- SUCCESS POPUP -->
+
+    {% if registration_success %}
+
+    <div class="popup-background">
+
+        <div class="popup-box">
+
+            <div class="popup-icon">
+                ✓
+            </div>
+
+            <h2>
+                Registration Successful
+            </h2>
+
+            <p>
+                Your account has been created successfully.
+                You can now login to your account.
+            </p>
+
+            <button class="btn btn-primary" onclick="goToLogin()">
+                OK
+            </button>
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+
+    <script>
+
+        function goToLogin() {
+
+            window.location.href = "/login";
+
+        }
+
+    </script>
+
+
+</body>
+
+</html>

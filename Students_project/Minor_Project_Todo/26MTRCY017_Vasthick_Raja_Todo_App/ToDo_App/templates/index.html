@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>To-Do List</h1>
+<form method="post" action="{{ url_for('logout') }}"><input type="hidden" name="csrf" value="{{ csrf_token() }}">Signed in as {{ session.username }} <button>Logout</button></form>
+<p>{{ pending }} pending task{{ '' if pending == 1 else 's' }}</p>
+
+<form class="add" method="post" action="{{ url_for('add') }}"><input type="hidden" name="csrf" value="{{ csrf_token() }}">
+  <input name="title" placeholder="What needs to be done?" maxlength="200" required>
+  <select name="priority">
+    {% for p in priorities %}<option {{ 'selected' if p == 'Medium' }}>{{ p }}</option>{% endfor %}
+  </select>
+  <input type="date" name="due">
+  <button>Add</button>
+</form>
+
+<nav>
+  {% for f in filters %}
+  <a href="{{ url_for('index', show=f) }}" class="{{ 'active' if f == show }}">{{ f|capitalize }}</a>
+  {% endfor %}
+</nav>
+
+<ul>
+  {% for t in tasks %}
+  <li class="{{ 'done' if t.done }}">
+    <form method="post" action="{{ url_for('toggle', task_id=t.id) }}"><input type="hidden" name="csrf" value="{{ csrf_token() }}">
+      <button title="Mark done or not done">{{ '✓' if t.done else '○' }}</button>
+    </form>
+    <span class="title">{{ t.title }}</span>
+    <span class="tag {{ t.priority|lower }}">{{ t.priority }}</span>
+    {% if t.due %}<span class="{{ 'overdue' if not t.done and t.due < today }}">{{ t.due }}</span>{% endif %}
+    <a href="{{ url_for('edit', task_id=t.id) }}">Edit</a>
+    <form method="post" action="{{ url_for('delete', task_id=t.id) }}"><input type="hidden" name="csrf" value="{{ csrf_token() }}">
+      <button>Delete</button>
+    </form>
+  </li>
+  {% else %}
+  <li>No tasks here.</li>
+  {% endfor %}
+</ul>
+{% endblock %}

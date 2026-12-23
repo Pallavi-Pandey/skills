@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block title %}Create account{% endblock %}
+{% block content %}
+<section class="panel">
+<h2>Create account</h2>
+<form method="post">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label>Username<input name="username" required minlength="3" maxlength="32" autocomplete="username"></label>
+  <label>Password (12 characters minimum)<input type="password" name="password" required minlength="12" maxlength="128" autocomplete="new-password"></label>
+  <button>Create account</button>
+</form>
+<p>Already registered? <a href="{{ url_for('login') }}">Sign in</a></p>
+</section>
+{% endblock %}

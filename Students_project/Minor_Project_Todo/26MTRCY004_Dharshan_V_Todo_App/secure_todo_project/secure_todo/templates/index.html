@@ -1,0 +1,23 @@
+{% extends "base.html" %}{% block content %}
+<div class="toolbar"><h2>Your tasks</h2><form method="post" action="{{ url_for('logout') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="secondary">Sign out</button></form></div>
+<section class="panel">
+<h3>Add a task</h3>
+<form method="post" action="{{ url_for('add_todo') }}">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label>Title<input name="title" required maxlength="120"></label>
+<label>Description<textarea name="description" maxlength="1000" rows="3"></textarea></label>
+<button>Add task</button>
+</form>
+</section>
+<section class="tasks">
+{% for todo in todos %}
+<article class="task {% if todo.completed %}done{% endif %}">
+  <div><h3>{{ todo.title }}</h3>{% if todo.description %}<p>{{ todo.description }}</p>{% endif %}<small>Created: {{ todo.created_at }}</small></div>
+  <div class="actions">
+    <form method="post" action="{{ url_for('toggle_todo', todo_id=todo.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="secondary">{{ "Reopen" if todo.completed else "Complete" }}</button></form>
+    <form method="post" action="{{ url_for('delete_todo', todo_id=todo.id) }}" onsubmit="return confirm('Delete this task?')"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="danger">Delete</button></form>
+  </div>
+</article>
+{% else %}<p class="empty">No tasks yet. Add your first task above.</p>{% endfor %}
+</section>
+{% endblock %}

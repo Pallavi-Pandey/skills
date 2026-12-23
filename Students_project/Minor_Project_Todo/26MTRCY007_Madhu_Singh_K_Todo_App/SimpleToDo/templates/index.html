@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My tasks</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { background: #eef4f2; color: #183b39; font: 16px system-ui; margin: 0; }
+    main { margin: 8vh auto; width: min(610px, 94%); padding: clamp(16px,4vw,32px);
+           background: white; border: 1px solid #d3e1df; border-radius: 18px; }
+    h1 { font-size: 30px; margin: 0 0 22px; }
+    form { display: flex; align-items: center; gap: 8px; }
+    input, button { padding: 11px; border-radius: 8px; font: inherit; }
+    input { flex: 1; min-width: 0; border: 1px solid #b1c8c5; }
+    button { cursor: pointer; font-weight: 600; font-size: 14px; border: none;
+             background: #e2f4ee; color: #106451; }
+    button:hover { text-decoration: underline; }
+    .add { background: #096955; color: white; padding: 13px 18px; }
+    .delete, .error { color: #9e3737; background: white; }
+    .task { border-top: 1px solid #e2ebe9; padding: 14px 0; }
+    .task:first-of-type { margin-top: 22px; }
+    span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+    .done { text-decoration: line-through; color: #637c75; }
+    p { color: #536967; margin: 22px 0 5px; }
+    section { margin-top: 22px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>My tasks</h1>
+    <form method="post">
+      <input name="title" aria-label="New task" placeholder="What do you need to do?" maxlength="100" required>
+      <button class="add" name="action" value="add">Add task</button>
+    </form>
+    {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+    <section aria-label="Task list">
+      {% for id, title, done in tasks %}
+      <form class="task" method="post">
+        <input type="hidden" name="id" value="{{ id }}">
+        <span class="{{ 'done' if done else '' }}">{{ title }}</span>
+        <button name="action" value="toggle">{{ 'Undo' if done else 'Done' }}</button>
+        <button name="action" value="delete" class="delete">Delete</button>
+      </form>
+      {% else %}
+      <p>Your list is empty. Add your first task above.</p>
+      {% endfor %}
+    </section>
+  </main>
+</body>
+</html>

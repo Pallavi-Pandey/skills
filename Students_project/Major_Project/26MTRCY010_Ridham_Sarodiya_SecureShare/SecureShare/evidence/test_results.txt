@@ -1,0 +1,135 @@
+SECURESHARE · HTTPS INTEGRATION TESTS
+44/44 checks passed
+
+[PASS] TLS certificate validation
+  Expected: Verified HTTPS
+  Observed: Certificate accepted by requests with local cert trust
+[PASS] Register editor1
+  Expected: HTTP 201
+  Observed: HTTP 201 | Account registered. Log in as a viewer.
+[PASS] Register viewer1
+  Expected: HTTP 201
+  Observed: HTTP 201 | Account registered. Log in as a viewer.
+[PASS] Register lockeduser
+  Expected: HTTP 201
+  Observed: HTTP 201 | Account registered. Log in as a viewer.
+[PASS] Registration privilege escalation
+  Expected: All new accounts viewer
+  Observed: [('admin', 'admin'), ('editor1', 'viewer'), ('viewer1', 'viewer'), ('lockeduser', 'viewer')]
+[PASS] Admin assigns editor role
+  Expected: HTTP 200
+  Observed: HTTP 200 | Role updated; target user must log in again
+[PASS] Missing JWT rejected
+  Expected: HTTP 401
+  Observed: HTTP 401 | Authentication required
+[PASS] Viewer cannot change roles
+  Expected: HTTP 403
+  Observed: HTTP 403 | Administrator access required
+[PASS] Viewer upload rejected
+  Expected: HTTP 403
+  Observed: HTTP 403 | Only administrators and editors may upload files
+[PASS] Editor encrypted upload
+  Expected: HTTP 201
+  Observed: HTTP 201 | File encrypted and stored
+[PASS] Viewer cannot download without ACL
+  Expected: HTTP 404
+  Observed: HTTP 404 | File not found or access denied
+[PASS] Editor grants named-user access
+  Expected: HTTP 200
+  Observed: HTTP 200 | Download access granted
+[PASS] Shared download correctness
+  Expected: HTTP 200 and exact original bytes
+  Observed: HTTP 200; bytes match: True
+[PASS] Viewer file listing
+  Expected: Only shared file
+  Observed: {'files': [{'can_manage': False, 'created_at': '2026-12-16T15:54:27+00:00', 'id': '024ebd4f94d640c6ace83f38116eb1be', 'name': 'project-notes.txt', 'owner_name': 'editor1', 'size': 41}]}
+[PASS] Viewer cannot grant sharing
+  Expected: HTTP 404
+  Observed: HTTP 404 | File not found or access denied
+[PASS] Viewer cannot delete file
+  Expected: HTTP 404
+  Observed: HTTP 404 | File not found or access denied
+[PASS] Editor revokes sharing
+  Expected: HTTP 200
+  Observed: HTTP 200 | Sharing permission removed
+[PASS] Revocation immediately blocks download
+  Expected: HTTP 404
+  Observed: HTTP 404 | File not found or access denied
+[PASS] Path traversal filename rejected
+  Expected: HTTP 400
+  Observed: HTTP 400 | Unsafe filename. Use letters, numbers, spaces, dots, underscores or hyphens; no paths.
+[PASS] Windows path traversal rejected
+  Expected: HTTP 400
+  Observed: HTTP 400 | Unsafe filename. Use letters, numbers, spaces, dots, underscores or hyphens; no paths.
+[PASS] Encrypted storage + wrapped key
+  Expected: Ciphertext differs, 12-byte nonce, 48-byte wrapped key
+  Observed: Ciphertext 57 bytes; wrapped key 48 bytes; marker absent: True
+[PASS] bcrypt salted hash
+  Expected: bcrypt prefix; plaintext not stored
+  Observed: Stored bcrypt format: $2b$; length: 60
+[PASS] Expired JWT replay rejected
+  Expected: HTTP 401
+  Observed: HTTP 401 | Session expired. Log in again.
+[PASS] Modified JWT rejected
+  Expected: HTTP 401
+  Observed: HTTP 401 | Invalid or revoked session
+[PASS] Brute-force attempt 1
+  Expected: HTTP 401
+  Observed: HTTP 401 | Invalid credentials
+[PASS] Brute-force attempt 2
+  Expected: HTTP 401
+  Observed: HTTP 401 | Invalid credentials
+[PASS] Brute-force attempt 3
+  Expected: HTTP 401
+  Observed: HTTP 401 | Invalid credentials
+[PASS] Brute-force attempt 4
+  Expected: HTTP 401
+  Observed: HTTP 401 | Invalid credentials
+[PASS] Brute-force attempt 5
+  Expected: HTTP 423
+  Observed: HTTP 423 | Account temporarily locked. Try again in 5 minutes.
+[PASS] Correct password blocked during lockout
+  Expected: HTTP 423
+  Observed: HTTP 423 | Account temporarily locked. Try again in 5 minutes.
+[PASS] Security alerts triggered
+  Expected: BRUTE_FORCE and UNUSUAL_DOWNLOAD
+  Observed: ['BRUTE_FORCE', 'UNUSUAL_DOWNLOAD']
+[PASS] Viewer audit privacy
+  Expected: Personal scope; masked actor; no username fields
+  Observed: Scope personal; aliases ['user-7c7d810904b05c7d']
+[PASS] Viewer cannot inspect security alerts
+  Expected: HTTP 403
+  Observed: HTTP 403 | Administrator access required
+[PASS] Admin unlocks account
+  Expected: HTTP 200
+  Observed: HTTP 200 | Account unlocked
+[PASS] Account unlock
+  Expected: Correct login allowed
+  Observed: Login HTTP 200 after unlock
+[PASS] Logout revokes token
+  Expected: HTTP 200
+  Observed: HTTP 200 | All current sessions revoked
+[PASS] Revoked JWT replay rejected
+  Expected: HTTP 401
+  Observed: HTTP 401 | Invalid or revoked session
+[PASS] TLS wire confidentiality
+  Expected: Plaintext returned to client, absent from captured network bytes
+  Observed: 5726 observed encrypted TCP bytes; application-data records: 8; marker present: False
+[PASS] AES-GCM detects ciphertext tampering
+  Expected: HTTP 409
+  Observed: HTTP 409 | File integrity verification failed
+[PASS] Audit verifier on intact data
+  Expected: Exit 0 / PASS
+  Observed: PASS: Verified 54 entries; chain and checkpoint match
+[PASS] Edited audit entry detected
+  Expected: Exit 1 / FAIL
+  Observed: FAIL: HMAC mismatch at entry 2
+[PASS] Deleted interior audit entry detected
+  Expected: Exit 1 / FAIL
+  Observed: FAIL: Sequence or previous hash mismatch at entry 2
+[PASS] Deleted final audit entry detected
+  Expected: Exit 1 / FAIL
+  Observed: FAIL: Checkpoint mismatch: entry removed, added, or database rolled back
+[PASS] Plaintext file absent from SQLite database
+  Expected: Unique plaintext marker absent
+  Observed: Marker in database: False

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>MiniCloud | Workspace</title>
+    <link rel="stylesheet" href="/static/portal.css" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <strong><span class="logo">◈</span> MiniCloud</strong
+        ><span class="tag"
+          >{% if demo %}TEST MODE · SIMULATED DOCKER{% else %}LOCAL · DOCKER{%
+          endif %}</span
+        ><span id="user"></span><button id="out" hidden>Sign out</button>
+      </div>
+    </header>
+    <main class="wrap">
+      <div id="notice" role="alert" hidden></div>
+      <form id="login" class="card">
+        <small>DEVELOPER PORTAL</small>
+        <h1>Open workspace</h1>
+        <label
+          >Username<input
+            required
+            name="name"
+            placeholder="e.g. developer"
+            pattern="[A-Za-z0-9_-]{3,30}" /></label
+        ><label
+          >Password<input
+            type="password"
+            name="password"
+            minlength="8"
+            required
+            placeholder="8 or more characters"
+        /></label>
+        <button class="primary" value="login">Sign in</button>
+        <button value="register">Create account</button>
+      </form>
+      <section id="workspace" hidden>
+        <div class="bar">
+          <div>
+            <small>WORKSPACE / OVERVIEW</small>
+            <h1>Applications</h1>
+          </div>
+          <button class="primary" id="new">＋ New deployment</button>
+        </div>
+        <div id="stats"></div>
+        <nav>
+          <button data-page="apps" class="active">Services</button
+          ><button data-page="bill">Usage &amp; billing</button
+          ><button data-page="keys">API access</button>
+        </nav>
+        <section id="apps"></section>
+        <section id="bill" class="card" hidden></section>
+        <section id="keys" class="card" hidden>
+          <h2>Personal API key</h2>
+          <p>
+            Generating a key replaces the previous one. Copy it now and keep it
+            private.
+          </p>
+          <button id="generate">Generate key</button>
+          <button id="revoke">Revoke</button>
+          <pre id="secret"></pre>
+        </section>
+      </section>
+    </main>
+    <dialog id="modal">
+      <button id="close">✕</button>
+      <h2 id="title"></h2>
+      <form id="deploy">
+        <label
+          >Service name<input
+            name="name"
+            required
+            pattern="[A-Za-z0-9_-]{1,40}"
+        /></label>
+        <label
+          >Runtime<select name="mode">
+            <option value="web">Web app · scalable</option>
+            <option value="data">Persistent app · Notes</option>
+            <option value="shell">IaaS · Ubuntu shell</option>
+          </select></label
+        >
+        <label id="upload"
+          >Trusted Flask ZIP<input
+            name="file"
+            type="file"
+            accept=".zip"
+            required
+        /></label>
+        <p>0.5 CPU · 256 MiB per instance</p>
+        <button class="primary">Deploy</button>
+      </form>
+      <div id="detail"></div>
+    </dialog>
+    <script src="/static/portal.js"></script>
+  </body>
+</html>

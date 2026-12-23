@@ -1,0 +1,2122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<title>PatchGate — Release Gate Console</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --text:#f3f4fa;
+  --muted:#a3a9c9;
+  --line:rgba(255,255,255,.14);
+  --line-hi:rgba(255,255,255,.32);
+  --glass:rgba(13,15,38,.68);
+  --glass2:rgba(255,255,255,.08);
+  --ok:#6ee7b0;
+  --bad:#ff7a7a;
+  --warn:#ffb86b;
+  --accent:#9aa5f0;
+  --spring:cubic-bezier(.34,1.56,.64,1);
+  --smooth:cubic-bezier(.22,1,.36,1);
+  --mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --sans:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --display:"Space Grotesk","Plus Jakarta Sans",system-ui,-apple-system,sans-serif;
+  color-scheme:dark
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  min-height:100vh;
+  padding:clamp(8px,3vw,36px);
+  color:var(--text);
+  font:400 14px/1.55 var(--sans);
+  letter-spacing:-.005em;
+  background:
+    radial-gradient(60% 45% at 62% 0%,#c25be0 0,transparent 70%),
+    radial-gradient(50% 60% at 0% 30%,#5b3fd0 0,transparent 70%),
+    radial-gradient(50% 50% at 100% 100%,#8a3fc0 0,transparent 70%),
+    #2a1458
+}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:8px;top:8px;background:#fff;color:#000;padding:6px 10px;z-index:20;border-radius:8px;font-weight:600}
+
+.frame{
+  position:relative;
+  z-index:1;
+  max-width:1220px;
+  margin:0 auto;
+  background:#000;
+  border-radius:clamp(22px,4vw,42px);
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  min-height:calc(100dvh - 72px);
+  box-shadow:0 30px 80px rgba(0,0,0,.58),0 0 0 1px rgba(255,255,255,.08);
+  animation:shell-arrive .65s var(--smooth) both
+}
+.frame::before{
+  content:"";
+  position:absolute;
+  left:0;right:0;top:0;
+  height:2px;
+  z-index:6;
+  opacity:0;
+  transition:opacity .25s var(--smooth);
+  background:linear-gradient(90deg,transparent,#fff,var(--accent),transparent);
+  background-size:45% 100%;
+  background-repeat:no-repeat;
+  animation:req-sweep 1.15s linear infinite
+}
+.frame.net::before{opacity:1}
+
+.top{
+  display:grid;
+  grid-template-columns:1fr auto 1fr;
+  align-items:center;
+  gap:12px;
+  padding:20px 32px;
+  border-bottom:1px solid rgba(255,255,255,.07);
+  animation:bar-enter .55s .06s var(--smooth) both
+}
+
+/* Upgraded PatchGate Logo */
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  user-select:none
+}
+.pg-logo{
+  position:relative;
+  width:42px;
+  height:42px;
+  flex:none;
+  display:grid;
+  place-items:center;
+  border-radius:13px;
+  background:radial-gradient(120% 120% at 15% 10%,rgba(154,165,240,.28) 0%,rgba(255,255,255,.04) 55%,rgba(0,0,0,.35) 100%);
+  border:1px solid rgba(255,255,255,.18);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 6px 18px rgba(10,10,90,.45);
+  transition:transform .42s var(--spring),border-color .25s var(--smooth),box-shadow .25s var(--smooth)
+}
+.pg-logo svg{width:26px;height:26px;overflow:visible}
+.pg-logo .gate-l,
+.pg-logo .gate-r,
+.pg-logo .gate-core{
+  transition:transform .42s var(--spring),fill .25s var(--smooth)
+}
+.brand:hover .pg-logo{
+  transform:translateY(-1px) scale(1.04);
+  border-color:rgba(255,255,255,.38);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 10px 24px rgba(154,165,240,.22)
+}
+.brand:hover .pg-logo .gate-l{transform:translateX(-1px)}
+.brand:hover .pg-logo .gate-r{transform:translateX(1px)}
+.brand:hover .pg-logo .gate-core{transform:scale(1.18);transform-box:fill-box;transform-origin:center}
+body.authed .pg-logo .gate-dot{fill:var(--ok)}
+
+.brand-copy{display:flex;align-items:center;gap:10px}
+.brand-name{
+  font-family:var(--display);
+  font-weight:700;
+  font-size:20px;
+  letter-spacing:-.03em;
+  line-height:1;
+  color:#fff
+}
+.brand-name span{
+  background:linear-gradient(135deg,#ffffff 15%,#9aa5f0 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent
+}
+.brand-sub{
+  font:600 10px/1 var(--mono);
+  color:var(--muted);
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  padding:5px 8px;
+  border-radius:7px;
+  border:1px solid rgba(255,255,255,.12);
+  background:rgba(255,255,255,.04)
+}
+
+.sess{
+  display:flex;
+  gap:10px;
+  align-items:center;
+  font-size:12.5px;
+  padding:6px 14px;
+  border-radius:999px;
+  background:var(--glass2);
+  border:1px solid var(--line);
+  transition:border-color .25s var(--smooth),background .25s var(--smooth)
+}
+.sess::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--bad);flex:none;transition:transform .35s var(--spring),background .25s}
+.sess.in::before{background:var(--ok);animation:pulse-dot 2.8s ease-in-out infinite}
+.sess.warn::before{background:var(--warn);animation:pulse-dot 1.3s ease-in-out infinite}
+.ring-ttl{width:18px;height:18px;flex:none;transform:rotate(-90deg)}
+.ring-ttl circle{fill:none;stroke-width:2.4}
+.ring-ttl .t{stroke:rgba(255,255,255,.14)}
+.ring-ttl .v{stroke:var(--ok);stroke-linecap:round;transition:stroke-dashoffset .9s var(--smooth),stroke .3s}
+.sess.warn .ring-ttl .v{stroke:var(--warn)}
+
+.actions{display:flex;gap:10px;justify-content:flex-end;align-items:center}
+
+main{
+  flex:1;
+  padding:16px clamp(16px,4vw,48px) 40px;
+  background:linear-gradient(#000 0,#000 18%,#0a0a5a 60%,#1c1ca8 80%,#9aa5f0 100%)
+}
+.notice{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+  padding:10px 16px;
+  margin-bottom:16px;
+  border-radius:16px;
+  background:rgba(255,255,255,.04);
+  border:1px solid var(--line);
+  font-size:12px;
+  color:var(--muted);
+  animation:edance-enter .46s .12s var(--smooth) both
+}
+
+.stepper{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  align-items:center;
+  margin-bottom:18px
+}
+.step{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:5px 12px;
+  border-radius:999px;
+  font-size:11.5px;
+  font-weight:500;
+  color:var(--muted);
+  background:rgba(255,255,255,.04);
+  border:1px solid var(--line);
+  transition:transform .35s var(--spring),border-color .2s,color .2s,background .2s
+}
+.step i{
+  width:18px;height:18px;border-radius:50%;
+  display:grid;place-items:center;
+  font-style:normal;font-family:var(--mono);font-size:10.5px;
+  background:rgba(255,255,255,.08);color:var(--text)
+}
+.step.now{
+  color:#000;
+  background:#fff;
+  border-color:#fff;
+  font-weight:600;
+  transform:translateY(-1px)
+}
+.step.now i{background:#000;color:#fff}
+.step-sep{color:rgba(255,255,255,.22);font-family:var(--mono);font-size:11px}
+
+.head-row{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  margin:4px 0 16px
+}
+h1{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  font-family:var(--display);
+  font-weight:600;
+  font-size:clamp(22px,4.5vw,28px);
+  margin:0;
+  letter-spacing:-.025em
+}
+h2{
+  font-family:var(--display);
+  font-weight:600;
+  font-size:15px;
+  margin:0 0 2px;
+  letter-spacing:-.01em
+}
+.hint{margin:0 0 4px;font-size:12px;color:var(--muted)}
+
+.hico{
+  width:42px;height:42px;flex:none;
+  display:grid;place-items:center;
+  border-radius:13px;
+  background:rgba(255,255,255,.07);
+  border:1px solid var(--line);
+  color:#fff;
+  transition:transform .42s var(--spring),border-color .25s
+}
+.hico svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}
+.hico .shackle{transition:transform .48s var(--spring);transform-box:fill-box;transform-origin:85% 100%}
+body.authed .hico .shackle{transform:translateY(-3px) rotate(-18deg)}
+
+.view{display:none}
+.view.on{display:block}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px;margin-bottom:18px}
+
+.panel{
+  position:relative;
+  background:var(--glass);
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+  border:1px solid var(--line);
+  border-radius:24px;
+  padding:22px;
+  margin-bottom:18px;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  transition:border-color .25s var(--smooth),box-shadow .25s var(--smooth),transform .38s var(--spring)
+}
+.panel::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:inherit;
+  pointer-events:none;
+  opacity:0;
+  transition:opacity .25s var(--smooth);
+  background:radial-gradient(280px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.07),transparent 65%)
+}
+.panel:hover{border-color:var(--line-hi);box-shadow:0 14px 32px rgba(0,0,0,.3)}
+.panel:hover::after{opacity:1}
+.cols .panel{margin:0}
+
+label{display:grid;gap:5px;font-size:12px;font-weight:500;color:var(--muted)}
+input,select,textarea{
+  width:100%;
+  background:rgba(0,0,0,.48);
+  color:var(--text);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:9px 12px;
+  font:400 13.5px/1.4 var(--sans);
+  transition:border-color .2s var(--smooth),background .2s var(--smooth)
+}
+input:focus,select:focus,textarea:focus{border-color:var(--line-hi);background:rgba(0,0,0,.66)}
+input::placeholder,textarea::placeholder{color:rgba(163,169,201,.45)}
+textarea{font:400 12px/1.5 var(--mono);min-height:124px;resize:vertical}
+:focus-visible{outline:2px solid #fff;outline-offset:2px}
+
+button{
+  position:relative;
+  overflow:hidden;
+  font-family:var(--sans);
+  font-weight:600;
+  font-size:13px;
+  border-radius:999px;
+  padding:8px 18px;
+  border:1px solid var(--line);
+  background:var(--glass2);
+  color:var(--text);
+  cursor:pointer;
+  transition:transform .34s var(--spring),background .2s var(--smooth),border-color .2s var(--smooth),box-shadow .2s var(--smooth)
+}
+button:hover{background:rgba(255,255,255,.15);transform:translateY(-1.5px) scale(1.015)}
+button:active{transform:scale(.96)}
+button:disabled{opacity:.5;cursor:not-allowed;transform:none}
+button.primary{background:#fff;border-color:#fff;color:#000;box-shadow:0 6px 20px rgba(255,255,255,.14)}
+button.primary:hover{background:#e9ebff}
+button.danger{background:none;border-color:var(--bad);color:var(--bad)}
+button.danger:hover{background:rgba(255,122,122,.12)}
+button.ghost{background:none;font-weight:500}
+.mini{padding:4px 11px;font-size:11px}
+
+.rip{position:absolute;border-radius:50%;background:rgba(255,255,255,.32);transform:scale(0);animation:rip .58s var(--smooth) forwards;pointer-events:none}
+button.primary .rip{background:rgba(0,0,0,.16)}
+
+.round{width:42px;height:42px;padding:0;display:grid;place-items:center;border-radius:50%;background:#1a1a1f}
+.round svg,#nav svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;transition:transform .36s var(--spring)}
+.round:hover svg{transform:rotate(12deg) scale(1.06)}
+
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:end}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+
+.cap-row{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted)}
+.cap-meter{height:5px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden;border:1px solid rgba(255,255,255,.08)}
+.cap-fill{height:100%;width:100%;border-radius:999px;background:linear-gradient(90deg,var(--ok),var(--accent));transition:width .36s var(--spring),background .25s}
+.cap-fill.over{background:var(--bad)}
+
+.muted{color:var(--muted)}
+.mono,code{font-family:var(--mono);font-size:12px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
+tbody tr{transition:background .18s var(--smooth);animation:row-in .4s var(--spring) both;animation-delay:calc(var(--i,0)*32ms)}
+tbody tr:hover{background:rgba(255,255,255,.04)}
+th{font-family:var(--mono);font-size:11px;color:var(--muted);font-weight:500;letter-spacing:.02em}
+td[colspan]{text-align:center;padding:20px 8px}
+
+.pill{font:500 11px/1 var(--mono);padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted);display:inline-block}
+.pill.ok{color:var(--ok);border-color:var(--ok)}
+.pill.bad{color:var(--bad);border-color:var(--bad)}
+.pill.warn{color:var(--warn);border-color:var(--warn)}
+
+.pop{animation:edance-pop .4s var(--spring)}
+.shake{animation:edance-shake .34s var(--smooth)}
+
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.kpis div{background:rgba(0,0,0,.42);border:1px solid var(--line);border-radius:18px;padding:14px;display:grid;gap:4px;transition:transform .34s var(--spring),border-color .2s}
+.kpis div:hover{transform:translateY(-2px);border-color:var(--line-hi)}
+.kpis b{font:500 28px/1.1 var(--mono);letter-spacing:-.03em}
+.kpis b.mono{font-size:12px;line-height:1.45}
+.kpis b.ok{color:var(--ok)}
+.kpis b.bad{color:var(--bad)}
+
+.chain{display:block;width:100%;max-width:460px;margin:4px auto 12px;overflow:visible}
+.chain .blocks rect{fill:rgba(255,255,255,.08);stroke:var(--line-hi);stroke-width:1.2;transition:fill .35s var(--smooth),stroke .35s var(--smooth)}
+.chain .links path{stroke:var(--line-hi);stroke-width:2;fill:none;transition:stroke .35s var(--smooth)}
+.chain.valid .blocks rect{fill:rgba(110,231,176,.26);stroke:var(--ok);transition-delay:calc(var(--i)*65ms)}
+.chain.valid .links path{stroke:var(--ok)}
+.chain.bad .blocks rect:nth-child(-n+6){fill:rgba(110,231,176,.26);stroke:var(--ok)}
+.chain.bad .blocks rect:nth-child(n+7){fill:rgba(255,122,122,.26);stroke:var(--bad);animation:edance-shake .38s var(--smooth)}
+.chain.bad .links path:nth-child(n+6){stroke:var(--bad);stroke-dasharray:2 4}
+
+.secret{background:rgba(0,0,0,.45);border:1px dashed rgba(255,255,255,.38);border-radius:14px;padding:12px;display:grid;gap:6px;animation:edance-pop .36s var(--spring)}
+.secret code{overflow-wrap:anywhere;user-select:all}
+
+.resp{background:var(--glass);backdrop-filter:blur(20px);border:1px solid var(--line);border-radius:20px;padding:12px 18px;margin-top:18px;animation:edance-enter .48s .22s var(--smooth) both}
+.resp summary{cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px;font:12px var(--mono);color:var(--muted)}
+.resp-tools{display:flex;gap:8px;align-items:center}
+pre{margin:10px 0 0;font:12px/1.5 var(--mono);max-height:260px;overflow:auto;white-space:pre-wrap}
+
+.dock{
+  display:grid;
+  grid-template-columns:1fr auto 1fr;
+  align-items:center;
+  gap:12px;
+  padding:20px 32px;
+  background:#000;
+  border-top:1px solid rgba(255,255,255,.07);
+  animation:bar-enter .55s .1s var(--smooth) both
+}
+.title{font-family:var(--display);font-weight:500;font-size:21px;letter-spacing:-.015em}
+.fine{grid-column:1/-1;font-size:11px;margin:0;text-align:center}
+#nav{display:flex;gap:10px}
+#nav button{width:44px;height:44px;padding:0;display:grid;place-items:center;border-radius:50%;background:#1a1a1f;color:var(--text)}
+#nav button:hover svg{transform:translateY(-1.5px) scale(1.06)}
+#nav button.on{background:#fff;color:#000;border-color:#fff;animation:dock-bounce .42s var(--spring)}
+
+dialog{background:#12122e;color:var(--text);border:1px solid var(--line);border-radius:22px;max-width:440px;width:calc(100% - 32px);padding:22px;animation:edance-pop .35s var(--spring)}
+dialog::backdrop{background:rgba(0,0,0,.68);backdrop-filter:blur(4px)}
+dialog form{display:grid;gap:14px}
+
+#toasts{position:fixed;right:16px;bottom:16px;display:grid;gap:8px;z-index:20}
+.toast{display:flex;gap:10px;align-items:center;background:#1a1a36;border:1px solid var(--line);border-left:3px solid var(--ok);padding:10px 16px;border-radius:14px;max-width:360px;box-shadow:0 12px 28px rgba(0,0,0,.45);animation:toast-in .38s var(--spring)}
+.toast.bad{border-left-color:var(--bad)}
+.toast svg{width:18px;height:18px;flex:none;fill:none;stroke:var(--ok);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.toast.bad svg{stroke:var(--bad)}
+
+@keyframes shell-arrive{0%{opacity:0;transform:translateY(14px) scale(.988)}100%{opacity:1;transform:none}}
+@keyframes bar-enter{0%{opacity:0;transform:translateY(-6px)}100%{opacity:1;transform:none}}
+@keyframes edance-enter{0%{opacity:0;transform:translateY(12px) scale(.99)}65%{opacity:1;transform:translateY(-1.5px)}100%{opacity:1;transform:none}}
+@keyframes edance-in{0%{opacity:0;transform:translateY(12px) scale(.988)}65%{opacity:1;transform:translateY(-2px)}100%{opacity:1;transform:none}}
+@keyframes edance-pop{0%{transform:scale(.95)}55%{transform:scale(1.03)}100%{transform:scale(1)}}
+@keyframes dock-bounce{0%{transform:scale(.9) translateY(2px)}55%{transform:scale(1.08) translateY(-2.5px)}100%{transform:none}}
+@keyframes toast-in{0%{opacity:0;transform:translateX(18px) scale(.96)}65%{opacity:1;transform:translateX(-2px)}100%{opacity:1;transform:none}}
+@keyframes edance-shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}50%{transform:translateX(4px)}75%{transform:translateX(-2px)}}
+@keyframes pulse-dot{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.25);opacity:.78}}
+@keyframes req-sweep{from{background-position:-45% 0}to{background-position:145% 0}}
+@keyframes rip{to{transform:scale(1);opacity:0}}
+@keyframes row-in{0%{opacity:0;transform:translateX(-8px)}100%{opacity:1;transform:none}}
+
+@media(max-width:900px){.top{padding:18px 20px}.dock{padding:16px 20px}main{padding-inline:18px}}
+@media(max-width:760px){
+  body{padding:0}
+  .frame{border-radius:0;min-height:100dvh}
+  .brand-sub,.stepper,.step-sep{display:none}
+  .dock{position:sticky;bottom:0;z-index:5;background:rgba(0,0,0,.84);backdrop-filter:blur(16px);padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+  .fine{display:none}
+  #nav{width:100%;justify-content:space-around}
+  #nav button{width:48px;height:48px}
+  .title{font-size:16px}
+  input,select,textarea{font-size:16px}
+  .row>button{flex:1 1 auto}
+  .kpis b{font-size:26px}
+  table,thead,tbody,tr,td{display:block}
+  thead{display:none}
+  tr{border:1px solid var(--line);border-radius:14px;margin-bottom:10px;padding:6px 10px;background:rgba(255,255,255,.03)}
+  td{display:flex;justify-content:space-between;gap:12px;border:0;padding:5px 0;text-align:right}
+  td[data-label]::before{content:attr(data-label);color:var(--muted);text-align:left;flex:none}
+  td[colspan]{display:block}
+}
+@media(max-width:380px){.sess{font-size:11.5px;padding:5px 10px}#nav{gap:4px}.panel{padding:16px}}
+@media(prefers-reduced-motion:no-preference){
+  .view.on .head-row{animation:edance-in .36s var(--spring) both}
+  .view.on .panel{animation:edance-in .42s var(--spring) both;animation-delay:calc(var(--p,0)*65ms + 50ms)}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+/* ===== PatchGate FX layer (additive) ===== */
+main{position:relative;isolation:isolate}
+main>*:not(.fx-canvas){position:relative;z-index:1}
+.fx-canvas{position:absolute!important;inset:0;width:100%;height:100%;z-index:0!important;pointer-events:none}
+.panel{position:relative}
+.fx-hud{--i:0;--hx:50%;display:grid;grid-template-columns:repeat(5,1fr);padding:14px 0 10px;margin-bottom:16px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.015));backdrop-filter:blur(10px);overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}
+.fx-hud::before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(90deg,rgba(154,165,240,.12) 0 1px,transparent 1px 36px),repeating-linear-gradient(0deg,rgba(154,165,240,.1) 0 1px,transparent 1px 36px);-webkit-mask:radial-gradient(40% 130% at var(--hx) 50%,#000,transparent);mask:radial-gradient(40% 130% at var(--hx) 50%,#000,transparent)}
+.fx-track{position:absolute;left:10%;right:10%;top:40px;height:2px;border-radius:2px;background:rgba(255,255,255,.12)}
+.fx-prog{position:absolute;left:0;top:0;height:100%;width:calc(var(--i)*25%);background:linear-gradient(90deg,var(--accent),var(--ok));box-shadow:0 0 12px var(--ok);transition:width .9s var(--smooth)}
+.fx-packet{position:absolute;top:50%;left:calc(var(--i)*25%);width:12px;height:12px;margin:-6px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(110,231,176,.25),0 0 18px 4px var(--ok);transition:left .9s var(--smooth)}
+.fx-node{all:unset;box-sizing:border-box;display:grid;justify-items:center;gap:3px;cursor:pointer;position:relative;z-index:1;text-align:center;color:var(--muted);font:600 12.5px/1.2 var(--display)}
+.fx-node small{font:500 9.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;opacity:.7}
+.fx-node:focus-visible .fx-orb{outline:2px solid #fff;outline-offset:4px}
+.fx-orb{position:relative;width:52px;height:52px;margin-bottom:4px;border-radius:50%;display:grid;place-items:center;background:#0b0a24;border:1px solid var(--line-hi);transition:transform .4s var(--spring),border-color .3s,box-shadow .3s,color .3s}
+.fx-orb svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.fx-orb::before{content:"";position:absolute;inset:-7px;border-radius:50%;border:1px dashed var(--ok);opacity:0;transition:opacity .3s}
+.fx-node:hover .fx-orb{transform:translateY(-3px) scale(1.08);border-color:#fff}
+.fx-node.done .fx-orb{border-color:var(--accent);color:var(--accent)}
+.fx-node.on{color:#fff}
+.fx-node.on .fx-orb{border-color:var(--ok);color:var(--ok);box-shadow:0 0 0 1px rgba(110,231,176,.3),0 0 28px rgba(110,231,176,.4)}
+.fx-node.on .fx-orb::before{opacity:1;animation:fx-spin 9s linear infinite}
+.fx-node.bad .fx-orb{border-color:var(--bad)!important;color:var(--bad)!important;box-shadow:0 0 30px rgba(255,122,122,.55)!important}
+.fx-node.hit .fx-orb{animation:fx-hit .8s var(--smooth)}
+@keyframes fx-spin{to{transform:rotate(360deg)}}
+@keyframes fx-hit{0%{box-shadow:0 0 0 0 rgba(154,165,240,.9)}100%{box-shadow:0 0 0 30px rgba(154,165,240,0)}}
+.fx-cur{position:absolute;left:0;top:0;z-index:2;pointer-events:none;transition:transform 1.8s var(--smooth);will-change:transform}
+.fx-cur svg{width:16px;height:16px;display:block;filter:drop-shadow(0 2px 6px rgba(0,0,0,.6))}
+.fx-cur b{position:absolute;left:12px;top:13px;font:600 10px/1 var(--mono);padding:3px 7px;border-radius:999px;color:#10102a;white-space:nowrap}
+.fx-brk{position:absolute;inset:7px;pointer-events:none;opacity:0;transition:opacity .35s;--c:linear-gradient(var(--accent),var(--accent));background:var(--c) 0 0/14px 1px,var(--c) 0 0/1px 14px,var(--c) 100% 0/14px 1px,var(--c) 100% 0/1px 14px,var(--c) 0 100%/14px 1px,var(--c) 0 100%/1px 14px,var(--c) 100% 100%/14px 1px,var(--c) 100% 100%/1px 14px;background-repeat:no-repeat}
+.panel:hover>.fx-brk,.panel:focus-within>.fx-brk{opacity:.85}
+.fx-sweep{position:absolute!important;left:0;right:0;top:0;height:120px;z-index:3!important;pointer-events:none;opacity:0;background:linear-gradient(180deg,transparent,rgba(154,165,240,.16),rgba(110,231,176,.22),transparent)}
+.fx-sweep.go{animation:fx-sweep .95s var(--smooth)}
+@keyframes fx-sweep{0%{opacity:1;transform:translateY(-120px)}100%{opacity:0;transform:translateY(760px)}}
+.fx-field{display:grid;grid-template-columns:repeat(25,1fr);gap:3px;margin:8px 0 2px}
+.fx-field i{aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.1);transition:background .3s,box-shadow .3s,transform .35s var(--spring)}
+.fx-field i.lit{background:var(--ok);box-shadow:0 0 8px var(--ok);transform:scale(1.2)}
+.fx-field i.blk{background:transparent;box-shadow:inset 0 0 0 1px var(--bad)}
+.fx-field i:nth-child(10){position:relative}
+.fx-field i:nth-child(10)::after{content:"";position:absolute;right:-2.5px;top:-3px;bottom:-3px;width:1px;background:var(--warn)}
+.fx-fcap{font:500 10.5px var(--mono);color:var(--muted);letter-spacing:.03em}
+.fx-ring,.fx-dot{position:fixed;left:0;top:0;pointer-events:none;z-index:60;border-radius:50%;opacity:0;transition:opacity .3s}
+.fx-ring{width:34px;height:34px;margin:-17px;border:1px solid rgba(154,165,240,.7);box-shadow:0 0 16px rgba(154,165,240,.35),inset 0 0 10px rgba(154,165,240,.15);transition:width .25s var(--smooth),height .25s var(--smooth),margin .25s var(--smooth),border-color .25s,opacity .3s}
+.fx-ring.hot{width:56px;height:56px;margin:-28px;border-color:var(--ok)}
+.fx-ring.down{width:22px;height:22px;margin:-11px}
+.fx-dot{width:5px;height:5px;margin:-2.5px;background:#fff;box-shadow:0 0 10px #fff}
+body.fx-live .fx-ring,body.fx-live .fx-dot{opacity:1}
+#fx-boot{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:#05030f;transition:opacity .6s var(--smooth),visibility .6s}
+#fx-boot.out{opacity:0;visibility:hidden}
+.fx-b{display:grid;justify-items:center;gap:18px;text-align:center}
+.fx-b-ring{width:104px;height:104px;position:relative}
+.fx-b-ring>i{position:absolute;inset:0;border-radius:50%;border:2px solid transparent;border-top-color:var(--accent);animation:fx-spin 1.1s linear infinite}
+.fx-b-ring>i:nth-child(2){inset:9px;border-top-color:var(--ok);animation-duration:1.6s;animation-direction:reverse}
+.fx-b-ring>i:nth-child(3){inset:18px;border-top-color:#c25be0;animation-duration:.8s}
+.fx-b-logo{position:absolute;inset:0;display:grid;place-items:center}
+.fx-b-name{font:700 26px var(--display);letter-spacing:-.03em;color:#fff}
+.fx-b-name span{background:linear-gradient(135deg,#fff 15%,#9aa5f0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.fx-b-line{font:500 11px var(--mono);color:var(--muted);letter-spacing:.12em;text-transform:uppercase;min-height:14px}
+.fx-b-bar{width:200px;height:2px;border-radius:2px;background:rgba(255,255,255,.12);overflow:hidden}
+.fx-b-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--ok));animation:fx-load 1.4s var(--smooth) forwards}
+@keyframes fx-load{to{width:100%}}
+@media(max-width:640px){.fx-orb{width:42px;height:42px}.fx-track{top:35px}.fx-node small{display:none}.fx-node{font-size:11px}.fx-hud{padding-top:12px}}
+@media(prefers-reduced-motion:reduce){#fx-boot,.fx-cur,.fx-ring,.fx-dot,.fx-sweep{display:none!important}.fx-prog,.fx-packet{transition:none}}
+/* footer mirrors header: left / center / right in one row */
+.dock{background:#000;border-top:1px solid rgba(255,255,255,.07)}
+.dock .title{justify-self:start}
+.dock .fine{grid-column:auto;justify-self:end;text-align:right;margin:0;font-size:11px;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.dock .fine::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ok);box-shadow:0 0 8px var(--ok);flex:none}
+@media(max-width:900px){.dock .fine{white-space:normal;max-width:200px;font-size:10.5px;line-height:1.3}}
+
+/* footer: icon buttons hidden (navigation lives in the pipeline map, Alt+1-5 and Ctrl/Cmd+K) */
+.dock #nav{display:none}
+.dock{display:flex;justify-content:space-between;align-items:center}
+.dock .fine{margin-left:auto}
+
+/* ===== Christmas theme (toggle: Xmas in the dock) ===== */
+body.fx-xmas{--accent:#ff7a85;--warn:#ffd166}
+#fx-xbg{position:fixed;inset:0;z-index:0;pointer-events:none;display:none;background:radial-gradient(55% 45% at 8% 0%,rgba(225,45,65,.3),transparent),radial-gradient(55% 45% at 96% 100%,rgba(35,170,100,.3),transparent)}
+body.fx-xmas #fx-xbg{display:block}
+.fx-lights{position:absolute;left:0;right:0;top:0;height:34px;z-index:6;pointer-events:none;display:none}
+body.fx-xmas .fx-lights{display:block}
+.fx-lights svg{position:absolute;inset:0;width:100%;height:100%}
+.fx-lights path{fill:none;stroke:rgba(255,255,255,.28);stroke-width:1.2;vector-effect:non-scaling-stroke}
+.fx-lights i{position:absolute;width:8px;height:13px;margin-left:-4px;border-radius:4px 4px 5px 5px/3px 3px 7px 7px;background:var(--c);box-shadow:0 0 10px 2px var(--c);animation:fx-twk 1.8s ease-in-out infinite;animation-delay:var(--d)}
+.fx-lights i::before{content:"";position:absolute;left:1.5px;top:-3px;width:5px;height:4px;border-radius:1px;background:#2a2a35}
+@keyframes fx-twk{0%,100%{opacity:1;filter:brightness(1.25)}50%{opacity:.4;filter:brightness(.7)}}
+body.fx-xmas .top{padding-top:32px}
+body.fx-xmas .fx-prog{background:repeating-linear-gradient(135deg,#ff4d5e 0 8px,#fff 8px 14px,#2fbf71 14px 22px);box-shadow:0 0 12px rgba(255,122,133,.6)}
+body.fx-xmas .fx-packet{background:#fff3c4;box-shadow:0 0 0 4px rgba(255,209,102,.3),0 0 20px 5px #ffd166}
+body.fx-xmas .fx-node.on .fx-orb{border-color:#ffd166;color:#ffd166;box-shadow:0 0 0 1px rgba(255,209,102,.35),0 0 28px rgba(255,209,102,.4)}
+body.fx-xmas .fx-node.on .fx-orb::before{border-color:#ffd166}
+.fx-hat{display:none;position:absolute;left:11px;top:-13px;width:24px;height:20px;pointer-events:none;z-index:3;transform:rotate(16deg);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 20'%3E%3Cpath d='M3 16C4 6 11 1 19 3 16 5 15 9 15 16Z' fill='%23e5243b'/%3E%3Crect x='1.5' y='14.5' width='15' height='4.5' rx='2.2' fill='%23fff'/%3E%3Ccircle cx='20' cy='3.5' r='3' fill='%23fff'/%3E%3C/svg%3E") center/contain no-repeat}
+body.fx-xmas .fx-hat{display:block}
+body.fx-xmas .pg-logo{position:relative}
+.fx-snow{position:fixed;inset:0;width:100%;height:100%;z-index:55;pointer-events:none;display:none}
+body.fx-xmas .fx-snow{display:block}
+@media(prefers-reduced-motion:reduce){.fx-lights i{animation:none}.fx-snow{display:none!important}}
+/* ===== Christmas extras: background snow, footer drift, Santa sleigh ===== */
+.fx-drift{display:none;position:absolute;left:0;right:0;bottom:0;height:22px;pointer-events:none;z-index:2}
+body.fx-xmas .fx-drift{display:block}
+.fx-drift svg{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 -4px 10px rgba(255,255,255,.25))}
+.fx-drift i{position:absolute;bottom:11px;width:3px;height:3px;border-radius:50%;background:#fff;box-shadow:0 0 6px 2px rgba(255,255,255,.8);animation:fx-twk 1.8s ease-in-out infinite var(--d,0s)}
+@media(prefers-reduced-motion:reduce){.fx-drift i{animation:none}}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="frame" id="app-frame">
+  <header class="top">
+    <div class="brand">
+      <span class="pg-logo" id="pg-mark" aria-hidden="true">
+        <svg viewBox="0 0 28 28" fill="none">
+          <defs>
+            <linearGradient id="pg-grad" x1="3" y1="3" x2="25" y2="25" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#ffffff"/>
+              <stop offset="0.55" stop-color="#c3cafc"/>
+              <stop offset="1" stop-color="#8b96ec"/>
+            </linearGradient>
+          </defs>
+          <path class="gate-frame" d="M6.5 4.5h15a2 2 0 0 1 2 2v15a2 2 0 0 1-2 2h-15a2 2 0 0 1-2-2v-15a2 2 0 0 1 2-2Z" stroke="url(#pg-grad)" stroke-width="1.6"/>
+          <path class="gate-l" d="M10.2 8.5v11M10.2 14h2.6" stroke="url(#pg-grad)" stroke-width="1.8" stroke-linecap="round"/>
+          <path class="gate-r" d="M17.8 8.5v11M15.2 14h2.6" stroke="url(#pg-grad)" stroke-width="1.8" stroke-linecap="round"/>
+          <rect class="gate-core" x="12.5" y="12.5" width="3" height="3" rx=".8" fill="#ffffff"/>
+          <circle class="gate-dot" cx="21" cy="7" r="1.6" fill="#9aa5f0"/>
+        </svg>
+      </span>
+      <div class="brand-copy">
+        <div class="brand-name">Patch<span>Gate</span></div>
+        <span class="brand-sub">Release Gate</span>
+      </div>
+    </div>
+
+    <div class="sess" id="sess-card">
+      <svg class="ring-ttl" viewBox="0 0 24 24" aria-hidden="true">
+        <circle class="t" cx="12" cy="12" r="9.5"/>
+        <circle class="v" id="ttl-ring" cx="12" cy="12" r="9.5" stroke-dasharray="59.69" stroke-dashoffset="0"/>
+      </svg>
+      <span id="sess-name">Not signed in</span>
+      <span class="muted" id="sess-ttl">No active session</span>
+    </div>
+
+    <div class="actions">
+      <span id="health" class="pill ok">sim ready</span>
+      <button id="logout" class="round" type="button" hidden aria-label="Sign out" title="Sign out">
+        <svg viewBox="0 0 24 24"><path d="M12 3v9M6.3 6.8a8 8 0 1 0 11.4 0"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="notice">
+      <span><b>Simulation scope:</b> Builds, rollouts, and target devices are simulated and managed by the configured backend. Private signing keys and server-side MFA encryption keys never enter the browser.</span>
+      <span>Shortcuts: <code>Alt+1</code>–<code>Alt+5</code> · Sign via <code>scripts.sign_build</code></span>
+    </div>
+
+    <!-- 1. Access & MFA -->
+    <section id="v-access" class="view on">
+      <div class="head-row">
+        <h1>
+          <span class="hico" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path class="shackle" d="M8 11V7.8a4 4 0 0 1 8 0V11"/>
+              <rect x="5.5" y="11" width="13" height="9" rx="2.2"/>
+              <circle cx="12" cy="15.5" r="1.2"/>
+            </svg>
+          </span>
+          <span>Sign in</span>
+        </h1>
+        <div class="stepper" aria-label="Release gate pipeline">
+          <span class="step now"><i>1</i>Auth & MFA</span><span class="step-sep">→</span>
+          <span class="step"><i>2</i>Signed Build</span><span class="step-sep">→</span>
+          <span class="step"><i>3</i>Approve (≤10%)</span><span class="step-sep">→</span>
+          <span class="step"><i>4</i>Devices</span><span class="step-sep">→</span>
+          <span class="step"><i>5</i>Audit Chain</span>
+        </div>
+      </div>
+
+      <div class="cols">
+        <form id="login-form" class="panel" style="--p:0">
+          <h2>Authenticate session</h2>
+          <p class="hint">Use your provisioned PatchGate account credentials. Password and MFA requirements are enforced by the backend.</p>
+          <label>Username<input id="l-user" required autocomplete="username" value="alice" placeholder="alice"></label>
+          <label>Password<input id="l-pass" type="password" required autocomplete="current-password" placeholder="Enter password"></label>
+          <label>One-time TOTP code <span class="muted">(required when MFA is enabled for your account)</span><input id="l-otp" inputmode="numeric" maxlength="8" autocomplete="one-time-code" placeholder="123456"></label>
+          <button class="primary" type="submit">Sign in</button>
+        </form>
+
+        <form id="mfa-form" class="panel" style="--p:1">
+          <h2>Enroll or confirm MFA</h2>
+          <p class="hint">Defaults to the username and password entered on the left unless overridden below.</p>
+          <label>Username <span class="muted">(optional override)</span><input id="m-user" autocomplete="off" placeholder="Same as sign-in"></label>
+          <label>Password <span class="muted">(optional override)</span><input id="m-pass" type="password" autocomplete="off" placeholder="Same as sign-in"></label>
+          <button id="m-enroll" type="button">Start MFA enrolment</button>
+          <div id="m-secret" class="secret" hidden>
+            <p class="muted">Provisioning URI for authenticator app, then enter a fresh 6-digit code:</p>
+            <code id="m-secret-val"></code>
+            <button id="m-copy" class="ghost" type="button">Copy URI / secret</button>
+          </div>
+          <label>Authenticator TOTP code<input id="m-otp" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="123456"></label>
+          <button id="m-confirm" class="primary" type="button">Confirm MFA</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 2. Developer -->
+    <section id="v-developer" class="view">
+      <div class="head-row">
+        <h1>
+          <span class="hico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="m8.5 8.5-4 3.5 4 3.5M15.5 8.5l4 3.5-4 3.5M13.5 6l-3 12"/></svg>
+          </span>
+          <span>Developer</span>
+        </h1>
+        <div class="stepper" aria-label="Release gate pipeline">
+          <span class="step"><i>1</i>Auth & MFA</span><span class="step-sep">→</span>
+          <span class="step now"><i>2</i>Signed Build</span><span class="step-sep">→</span>
+          <span class="step"><i>3</i>Approve (≤10%)</span><span class="step-sep">→</span>
+          <span class="step"><i>4</i>Devices</span><span class="step-sep">→</span>
+          <span class="step"><i>5</i>Audit Chain</span>
+        </div>
+      </div>
+
+      <div class="cols">
+        <div class="panel" style="--p:0">
+          <h2>Submit signed build</h2>
+          <p class="hint">Verifies Ed25519 signature over <code>{artifact_sha256, developer, version}</code> and requires a version higher than the current build.</p>
+          <label>Load signed JSON file <span class="muted">(e.g. <code>upload.json</code>)</span><input id="b-file" type="file" accept=".json,application/json"></label>
+          <label>Signed build payload<textarea id="b-json" spellcheck="false">{
+  "version": "1.2.0",
+  "artifact_b64": "cGF0Y2hnYXRlLWJpbmFyeS12MS4yLjA=",
+  "signature": "ed25519:8f91c2a7e4b0193d55c0a8b42e71f904d6c21a8e"
+}</textarea></label>
+          <div class="row">
+            <button id="b-upload" class="primary" type="button">Upload build</button>
+            <button id="b-reset-tpl" class="ghost" type="button">Reset template</button>
+          </div>
+        </div>
+
+        <div class="panel" style="--p:1">
+          <h2>Inspect build</h2>
+          <p class="hint">Look up any simulated build by ID or refresh the build table below.</p>
+          <label>Build ID<input id="b-id" type="number" min="1" value="1" placeholder="1"></label>
+          <div class="row"><button id="b-get" type="button">Fetch build</button><button class="refresh-builds ghost" type="button">Refresh list</button></div>
+        </div>
+      </div>
+
+      <div class="panel scroll" style="--p:2">
+        <h2>Builds</h2>
+        <table>
+          <thead><tr><th>ID</th><th>Version</th><th>Status</th><th>Uploader</th><th>Bytes</th><th>SHA-256</th><th>Key fingerprint</th></tr></thead>
+          <tbody id="t-dev"><tr><td colspan="7" class="muted">No builds loaded yet.</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 3. Approver & Rollouts -->
+    <section id="v-approver" class="view">
+      <div class="head-row">
+        <h1>
+          <span class="hico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 3 4.5 6.3v5.7c0 4.5 3.1 7.8 7.5 9 4.4-1.2 7.5-4.5 7.5-9V6.3L12 3Z"/><path d="m8.8 12.2 2.2 2.2 4.4-4.6"/></svg>
+          </span>
+          <span>Approver & rollouts</span>
+        </h1>
+        <div class="stepper" aria-label="Release gate pipeline">
+          <span class="step"><i>1</i>Auth & MFA</span><span class="step-sep">→</span>
+          <span class="step"><i>2</i>Signed Build</span><span class="step-sep">→</span>
+          <span class="step now"><i>3</i>Approve (≤10%)</span><span class="step-sep">→</span>
+          <span class="step"><i>4</i>Devices</span><span class="step-sep">→</span>
+          <span class="step"><i>5</i>Audit Chain</span>
+        </div>
+      </div>
+
+      <div class="cols">
+        <div class="panel" style="--p:0">
+          <h2>Review pending build</h2>
+          <p class="hint">Builds must be <code>PENDING</code> with an intact stored artifact before approval or rejection.</p>
+          <label>Build ID<input id="d-id" type="number" min="1" value="1" placeholder="1"></label>
+          <label>Decision reason <span class="muted">(optional, recorded in audit log)</span><input id="d-reason" maxlength="300" placeholder="Signature verified; staged canary approved"></label>
+          <div class="row"><button id="d-approve" class="primary" type="button">Approve build</button><button id="d-reject" class="danger" type="button">Reject build</button></div>
+        </div>
+
+        <div class="panel" style="--p:1">
+          <h2>Start controlled rollout</h2>
+          <p class="hint">Requires an <code>APPROVED</code> build and enforces a maximum rollout percentage of <code>10%</code>.</p>
+          <label>Approved build ID<input id="r-id" type="number" min="1" value="1" placeholder="1"></label>
+          <label>Rollout percentage <span class="muted">(0.5 to 10 max)</span><input id="r-pct" type="number" step="0.5" min="0.5" max="25" value="10"></label>
+          <div class="cap-row"><span>Policy ceiling: 10%</span><span id="r-cap-label" class="mono">100% of cap</span></div>
+          <div class="cap-meter" aria-hidden="true"><div id="r-cap-fill" class="cap-fill"></div></div>
+          <div class="row"><button id="r-start" class="primary" type="button">Start rollout</button><button id="r-refresh" class="ghost" type="button">Refresh rollouts</button></div>
+        </div>
+      </div>
+
+      <div class="panel scroll" style="--p:2">
+        <h2>Builds queue</h2>
+        <table>
+          <thead><tr><th>ID</th><th>Version</th><th>Status</th><th>Uploader</th><th>SHA-256</th><th>Action</th></tr></thead>
+          <tbody id="t-app"><tr><td colspan="6" class="muted">No builds loaded yet.</td></tr></tbody>
+        </table>
+        <div class="row"><button class="refresh-builds ghost" type="button">Refresh builds</button></div>
+      </div>
+
+      <div class="panel scroll" style="--p:3">
+        <h2>Rollouts</h2>
+        <table>
+          <thead><tr><th>ID</th><th>Build</th><th>Percent</th><th>Devices updated</th><th>Status</th><th>Started by</th><th>Created (UTC)</th></tr></thead>
+          <tbody id="t-roll"><tr><td colspan="7" class="muted">No rollouts loaded yet.</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 4. Device Owner -->
+    <section id="v-owner" class="view">
+      <div class="head-row">
+        <h1>
+          <span class="hico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="11" rx="2"/><path d="M9 20h6M12 16v4"/></svg>
+          </span>
+          <span>Device owner</span>
+        </h1>
+        <div class="stepper" aria-label="Release gate pipeline">
+          <span class="step"><i>1</i>Auth & MFA</span><span class="step-sep">→</span>
+          <span class="step"><i>2</i>Signed Build</span><span class="step-sep">→</span>
+          <span class="step"><i>3</i>Approve (≤10%)</span><span class="step-sep">→</span>
+          <span class="step now"><i>4</i>Devices</span><span class="step-sep">→</span>
+          <span class="step"><i>5</i>Audit Chain</span>
+        </div>
+      </div>
+
+      <div class="cols">
+        <div class="panel" style="--p:0">
+          <h2>Register simulated device</h2>
+          <p class="hint">Registers a simulated target device under your account at the configured baseline version.</p>
+          <label>Device name<input id="dv-name" maxlength="64" placeholder="edge-node-04"></label>
+          <button id="dv-reg" class="primary" type="button">Register device</button>
+        </div>
+
+        <div class="panel" style="--p:1">
+          <h2>Inspect device by ID</h2>
+          <p class="hint">Ownership is enforced; foreign and missing device IDs return uniform denial behavior.</p>
+          <label>Device ID<input id="dv-id" type="number" min="1" value="1" placeholder="1"></label>
+          <div class="row"><button id="dv-get" type="button">Get device</button><button id="dv-list" class="ghost" type="button">List my devices</button></div>
+        </div>
+      </div>
+
+      <div class="panel scroll" style="--p:2">
+        <h2>My devices</h2>
+        <table>
+          <thead><tr><th>ID</th><th>Name</th><th>Owner ID</th><th>Installed version</th></tr></thead>
+          <tbody id="t-dev-list"><tr><td colspan="4" class="muted">No devices loaded yet.</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 5. Auditor -->
+    <section id="v-auditor" class="view">
+      <div class="head-row">
+        <h1>
+          <span class="hico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M9.5 14.5 14.5 9.5"/><path d="M8 12a4 4 0 0 1 0-5.6l1.4-1.4a4 4 0 0 1 5.6 0"/><path d="M16 12a4 4 0 0 1 0 5.6l-1.4 1.4a4 4 0 0 1-5.6 0"/></svg>
+          </span>
+          <span>Auditor</span>
+        </h1>
+        <div class="stepper" aria-label="Release gate pipeline">
+          <span class="step"><i>1</i>Auth & MFA</span><span class="step-sep">→</span>
+          <span class="step"><i>2</i>Signed Build</span><span class="step-sep">→</span>
+          <span class="step"><i>3</i>Approve (≤10%)</span><span class="step-sep">→</span>
+          <span class="step"><i>4</i>Devices</span><span class="step-sep">→</span>
+          <span class="step now"><i>5</i>Audit Chain</span>
+        </div>
+      </div>
+
+      <div class="panel" style="--p:0">
+        <h2>Tamper-evident audit log & chain verifier</h2>
+        <p class="hint">Each audit record hashes its payload with <code>prev_hash</code>. Verify integrity or simulate tampering to test link detection.</p>
+
+        <svg class="chain valid" id="chain-svg" viewBox="0 0 460 36" aria-label="Audit hash chain status">
+          <g class="links">
+            <path d="M52 18h20M112 18h20M172 18h20M232 18h20M292 18h20M352 18h20"/>
+          </g>
+          <g class="blocks">
+            <rect x="12" y="6" width="40" height="24" rx="6" style="--i:0"/>
+            <rect x="72" y="6" width="40" height="24" rx="6" style="--i:1"/>
+            <rect x="132" y="6" width="40" height="24" rx="6" style="--i:2"/>
+            <rect x="192" y="6" width="40" height="24" rx="6" style="--i:3"/>
+            <rect x="252" y="6" width="40" height="24" rx="6" style="--i:4"/>
+            <rect x="312" y="6" width="40" height="24" rx="6" style="--i:5"/>
+            <rect x="372" y="6" width="40" height="24" rx="6" style="--i:6"/>
+          </g>
+        </svg>
+
+        <div class="kpis">
+          <div><span class="muted">Chain status</span><b id="k-chain" class="ok">INTACT</b></div>
+          <div><span class="muted">Entries</span><b id="k-count">0</b></div>
+          <div><span class="muted">Head hash</span><b id="k-head" class="mono">—</b></div>
+        </div>
+
+        <div class="filters">
+          <label>Actor<input id="f-actor" placeholder="e.g. alice"></label>
+          <label>Action<input id="f-action" placeholder="e.g. ROLLOUT_START"></label>
+          <label>Limit<input id="f-limit" type="number" min="1" max="200" value="50"></label>
+        </div>
+
+        <div class="row">
+          <button id="a-verify" class="primary" type="button">Verify chain</button>
+          <button id="a-load" class="ghost" type="button">Filter & reload</button>
+          <button id="a-tamper" class="danger" type="button">Simulate tamper</button>
+          <button id="a-repair" class="ghost" type="button">Reset chain</button>
+        </div>
+      </div>
+
+      <div class="panel scroll" style="--p:1">
+        <h2>Audit entries</h2>
+        <table>
+          <thead><tr><th>#</th><th>Time (UTC)</th><th>Actor</th><th>Action</th><th>Target</th><th>Prev hash</th><th>Entry hash</th></tr></thead>
+          <tbody id="t-aud"><tr><td colspan="7" class="muted">No audit entries loaded yet.</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <details class="resp" id="resp-box">
+      <summary>
+        <span>Console event & payload inspector</span>
+        <span class="resp-tools">
+          <span id="resp-meta" class="pill">200 OK · local-sim</span>
+          <button id="resp-copy" class="mini ghost" type="button">Copy JSON</button>
+        </span>
+      </summary>
+      <pre id="resp-pre">{}</pre>
+    </details>
+  </main>
+
+  <footer class="dock">
+    <div class="title" id="view-title">Sign in</div>
+    <button id="xmas-toggle" type="button" aria-pressed="false" title="Toggle optional Christmas theme">❄ Christmas: OFF</button>
+    <nav id="nav" aria-label="Console sections">
+      <button type="button" data-view="access" class="on" title="Sign in (Alt+1)" aria-label="Sign in">
+        <svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+      </button>
+      <button type="button" data-view="developer" title="Developer (Alt+2)" aria-label="Developer">
+        <svg viewBox="0 0 24 24"><path d="m8 9-3 3 3 3M16 9l3 3-3 3M13.5 6l-3 12"/></svg>
+      </button>
+      <button type="button" data-view="approver" title="Approver & rollouts (Alt+3)" aria-label="Approver and rollouts">
+        <svg viewBox="0 0 24 24"><path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+      </button>
+      <button type="button" data-view="owner" title="Device owner (Alt+4)" aria-label="Device owner">
+        <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="11" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+      </button>
+      <button type="button" data-view="auditor" title="Auditor (Alt+5)" aria-label="Auditor">
+        <svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 0l2-2a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-2 2a5 5 0 0 0 7 7l1-1"/></svg>
+      </button>
+    </nav>
+    <p class="fine muted">PatchGate Release Console · Interactive Policy Simulation</p>
+  </footer>
+</div>
+
+<dialog id="confirm-dlg">
+  <form method="dialog">
+    <h2 id="dlg-title">Confirm action</h2>
+    <p class="hint" id="dlg-msg"></p>
+    <div class="row" style="justify-content:flex-end">
+      <button value="cancel" class="ghost" type="submit">Cancel</button>
+      <button value="ok" class="primary" type="submit">Confirm</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="toasts" aria-live="polite"></div>
+
+<script>
+(() => {
+  const MAX_ROLLOUT_PCT = 10;
+  const TTL_SECONDS = 900;
+  const DEFAULT_PAYLOAD = JSON.stringify({
+    version: "1.2.0",
+    artifact_b64: "cGF0Y2hnYXRlLWJpbmFyeS12MS4yLjA=",
+    signature: "ed25519:8f91c2a7e4b0193d55c0a8b42e71f904d6c21a8e"
+  }, null, 2);
+
+  const VIEWS = {
+    access: { title: "Sign in", el: document.getElementById("v-access") },
+    developer: { title: "Developer", el: document.getElementById("v-developer") },
+    approver: { title: "Approver & rollouts", el: document.getElementById("v-approver") },
+    owner: { title: "Device owner", el: document.getElementById("v-owner") },
+    auditor: { title: "Auditor", el: document.getElementById("v-auditor") }
+  };
+
+  const state = {
+    view: "access",
+    user: null,
+    role: null,
+    token: null,
+    ttlLeft: 0,
+    tampered: false,
+    builds: [],
+    rollouts: [
+      { id: 1, buildId: 1, pct: 5, updated: 3, status: "COMPLETED", by: "bob", created: "2026-12-07 05:10:00" }
+    ],
+    devices: [],
+    audit: []
+  };
+
+  function quickHash(str) {
+    let h = 2166136261 >>> 0;
+    for (let i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return (h >>> 0).toString(16).padStart(8, "0") + ((h ^ 0x9e3779b9) >>> 0).toString(16).padStart(8, "0");
+  }
+
+  function appendAudit(actor, action, target) {
+    const prev = state.audit.length ? state.audit[state.audit.length - 1].hash : "0000000000000000";
+    const seq = state.audit.length + 1;
+    const ts = new Date().toISOString().replace("T", " ").slice(0, 19);
+    const hash = quickHash(`${seq}|${ts}|${actor}|${action}|${target}|${prev}`);
+    state.audit.push({ seq, ts, actor, action, target, prev, hash });
+  }
+
+  function seedAudit() {
+    state.audit = [];
+    state.tampered = false;
+    appendAudit("system", "GATE_INIT", "policy:max_rollout=10%");
+    appendAudit("alice", "BUILD_UPLOAD", "build#1@1.0.0");
+    appendAudit("bob", "BUILD_APPROVE", "build#1");
+    appendAudit("bob", "ROLLOUT_START", "rollout#1 (5%)");
+    appendAudit("alice", "BUILD_UPLOAD", "build#2@1.1.0");
+  }
+
+  const frame = document.getElementById("app-frame");
+  const respPre = document.getElementById("resp-pre");
+  const respMeta = document.getElementById("resp-meta");
+
+  function inspectPayload(label, data, ok = true, statusText = null) {
+    respPre.textContent = JSON.stringify(data, null, 2);
+    respMeta.textContent = `${statusText || (ok ? "200 OK" : "REQUEST FAILED")} · ${label}`;
+    respMeta.className = `pill ${ok ? "ok" : "warn"}`;
+  }
+
+  function toast(msg, bad = false) {
+    const box = document.getElementById("toasts");
+    const el = document.createElement("div");
+    el.className = `toast ${bad ? "bad" : ""}`;
+    el.innerHTML = bad
+      ? `<svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg><span>${msg}</span>`
+      : `<svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>${msg}</span>`;
+    box.appendChild(el);
+    setTimeout(() => el.remove(), 3400);
+  }
+
+  function askConfirm(title, msg) {
+    const dlg = document.getElementById("confirm-dlg");
+    document.getElementById("dlg-title").textContent = title;
+    document.getElementById("dlg-msg").textContent = msg;
+    return new Promise((resolve) => {
+      dlg.addEventListener("close", () => resolve(dlg.returnValue === "ok"), { once: true });
+      dlg.showModal();
+    });
+  }
+
+  async function refreshBuilds() {
+    if (!state.token) {
+      toast("Session missing. Please sign in again.", true);
+      return;
+    }
+
+    try {
+      const response = await fetch("/builds", {
+        method: "GET",
+        headers: { "Authorization": `Bearer ${state.token}` }
+      });
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.detail || `Could not load builds (${response.status})`);
+      }
+      if (!Array.isArray(data)) {
+        throw new Error("Unexpected build list response");
+      }
+
+      state.builds = data.map((b) => ({
+        id: b.id,
+        version: b.version,
+        status: b.status,
+        uploader: b.uploader_username || `User #${b.uploader_id}`,
+        bytes: b.size_bytes,
+        sha256: b.sha256,
+        fp: b.key_fingerprint || "Not provided"
+      }));
+
+      renderBuilds();
+      inspectPayload("builds.list", {
+        count: state.builds.length,
+        builds: state.builds
+      });
+      toast(`Loaded ${state.builds.length} backend build(s)`);
+    } catch (error) {
+      toast(error.message || "Build refresh failed", true);
+      inspectPayload("builds.list", { success: false, error: error.message }, false);
+    }
+  }
+
+  function switchView(name) {
+    if (!VIEWS[name]) return;
+    state.view = name;
+    for (const [k, v] of Object.entries(VIEWS)) {
+      v.el.classList.toggle("on", k === name);
+    }
+    document.querySelectorAll("#nav button").forEach((b) => {
+      b.classList.toggle("on", b.dataset.view === name);
+    });
+    document.getElementById("view-title").textContent = VIEWS[name].title;
+    if (name === "developer") renderBuilds();
+    if (name === "approver") refreshBuilds();
+    if (name === "approver") refreshRollouts();
+    if (name === "owner") refreshDevices();
+    if (name === "auditor") refreshAudit();
+  }
+
+  document.getElementById("nav").addEventListener("click", (e) => {
+    const btn = e.target.closest("button[data-view]");
+    if (btn) switchView(btn.dataset.view);
+  });
+
+  window.addEventListener("keydown", (e) => {
+    if (e.altKey && !e.ctrlKey && !e.metaKey) {
+      const map = { "1": "access", "2": "developer", "3": "approver", "4": "owner", "5": "auditor" };
+      if (map[e.key]) {
+        e.preventDefault();
+        switchView(map[e.key]);
+      }
+    }
+  });
+
+  // Session & TTL ring
+  const CIRC = 2 * Math.PI * 9.5;
+  const ttlRing = document.getElementById("ttl-ring");
+  const sessCard = document.getElementById("sess-card");
+  const sessName = document.getElementById("sess-name");
+  const sessTtl = document.getElementById("sess-ttl");
+  const logoutBtn = document.getElementById("logout");
+
+  function updateSessionUI() {
+    if (!state.user) {
+      document.body.classList.remove("authed");
+      sessCard.className = "sess";
+      sessName.textContent = "Not signed in";
+      sessTtl.textContent = "No active session";
+      ttlRing.style.strokeDashoffset = "0";
+      logoutBtn.hidden = true;
+      return;
+    }
+    document.body.classList.add("authed");
+    logoutBtn.hidden = false;
+    sessName.textContent = `${state.user} (${state.role})`;
+    const mins = Math.floor(state.ttlLeft / 60);
+    const secs = String(state.ttlLeft % 60).padStart(2, "0");
+    sessTtl.textContent = `${mins}:${secs} left`;
+    const ratio = Math.max(0, state.ttlLeft / TTL_SECONDS);
+    ttlRing.style.strokeDashoffset = String(CIRC * (1 - ratio));
+    sessCard.className = state.ttlLeft < 120 ? "sess in warn" : "sess in";
+  }
+
+  setInterval(() => {
+    if (!state.user) return;
+    state.ttlLeft -= 1;
+    if (state.ttlLeft <= 0) {
+      state.user = null;
+      state.role = null;
+      state.token = null;
+      state.ttlLeft = 0;
+      updateSessionUI();
+      switchView("access");
+      toast("Session expired. Please sign in again.", true);
+      return;
+    }
+    updateSessionUI();
+  }, 1000);
+
+  document.getElementById("login-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const u = document.getElementById("l-user").value.trim().toLowerCase();
+  const password = document.getElementById("l-pass").value;
+  const otp = document.getElementById("l-otp").value.trim();
+
+  if (!u || !password) {
+    toast("Enter username and password", true);
+    return;
+  }
+
+  const payload = { username: u, password };
+  if (otp) payload.otp = otp;
+
+  try {
+    const response = await fetch("/auth/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.detail || "Authentication failed");
+    }
+
+    state.user = u;
+    state.role = data.role;
+    state.token = data.access_token;
+    state.ttlLeft = data.expires_in;
+
+    document.getElementById("l-pass").value = "";
+    document.getElementById("l-otp").value = "";
+
+    updateSessionUI();
+
+    inspectPayload("auth.login", {
+      authenticated: true,
+      role: data.role,
+      expires_in: data.expires_in
+    });
+
+    toast(`Authenticated as ${u}`);
+
+    const nextView = {
+      developer: "developer",
+      approver: "approver",
+      app_user: "owner",
+      auditor: "auditor"
+    }[data.role];
+
+    if (!nextView) {
+      state.user = null;
+      state.role = null;
+      state.token = null;
+      state.ttlLeft = 0;
+      updateSessionUI();
+      toast("Unsupported account role", true);
+      return;
+    }
+
+    switchView(nextView);
+
+  } catch (error) {
+    toast(error.message || "Login failed", true);
+    inspectPayload("auth.login", {
+      authenticated: false,
+      error: error.message
+    }, false);
+  }
+});
+
+  logoutBtn.addEventListener("click", () => {
+    if (!state.user) return;
+    state.user = null;
+    state.role = null;
+    state.token = null;
+    state.ttlLeft = 0;
+    updateSessionUI();
+    switchView("access");
+    toast("Signed out");
+  });
+
+  // MFA flow: real backend enrollment and confirmation
+  document.getElementById("m-enroll").addEventListener("click", async () => {    const username = (document.getElementById("m-user").value.trim() || document.getElementById("l-user").value.trim()).toLowerCase();    const password = document.getElementById("m-pass").value || document.getElementById("l-pass").value;    if (!username || !password) {      toast("Enter the account username and password", true);      return;    }    try {      const response = await fetch("/auth/mfa/enroll", {        method: "POST",        headers: { "Content-Type": "application/json" },        body: JSON.stringify({ username, password })      });      const data = await response.json();      if (!response.ok) throw new Error(data.detail || "MFA enrollment failed");      if (!data.provisioning_uri) throw new Error("Backend did not return a provisioning URI");      document.getElementById("m-secret-val").textContent = data.provisioning_uri;      document.getElementById("m-secret").hidden = false;      inspectPayload("mfa.enroll", { success: true, username });      toast("MFA enrollment started. Add the URI to your authenticator app.");    } catch (error) {      toast(error.message || "MFA enrollment failed", true);      inspectPayload("mfa.enroll", { success: false, error: error.message }, false);    }  });  document.getElementById("m-copy").addEventListener("click", async () => {    const txt = document.getElementById("m-secret-val").textContent;    if (!txt) {      toast("Start MFA enrollment first", true);      return;    }    try {      await navigator.clipboard.writeText(txt);      toast("Provisioning URI copied");    } catch {      toast("Clipboard access unavailable. Copy the URI manually.", true);    }  });  document.getElementById("m-confirm").addEventListener("click", async () => {    const username = (document.getElementById("m-user").value.trim() || document.getElementById("l-user").value.trim()).toLowerCase();    const password = document.getElementById("m-pass").value || document.getElementById("l-pass").value;    const otp = document.getElementById("m-otp").value.trim();    if (!username || !password) {      toast("Enter the account username and password", true);      return;    }    if (!/^\\d{6}$/.test(otp)) {      toast("Enter the current 6-digit authenticator code", true);      return;    }    try {      const response = await fetch("/auth/mfa/confirm", {        method: "POST",        headers: { "Content-Type": "application/json" },        body: JSON.stringify({ username, password, otp })      });      const data = await response.json();      if (!response.ok) throw new Error(data.detail || "MFA confirmation failed");      if (data.mfa_enabled !== true) throw new Error("Backend did not confirm MFA activation");      document.getElementById("m-otp").value = "";      document.getElementById("m-pass").value = "";      document.getElementById("l-pass").value = "";      inspectPayload("mfa.confirm", { success: true, mfa_enabled: true, username });      toast("MFA successfully enabled. Sign in using a fresh authenticator code.");    } catch (error) {      toast(error.message || "MFA confirmation failed", true);      inspectPayload("mfa.confirm", { success: false, error: error.message }, false);    }  });  // Developer builds
+  function renderBuilds() {
+    const devBody = document.getElementById("t-dev");
+    const appBody = document.getElementById("t-app");
+    if (!state.builds.length) {
+      devBody.innerHTML = `<tr><td colspan="7" class="muted">No builds available.</td></tr>`;
+      appBody.innerHTML = `<tr><td colspan="6" class="muted">No builds in queue.</td></tr>`;
+      return;
+    }
+    devBody.innerHTML = state.builds.map((b, i) => `
+      <tr style="--i:${i}">
+        <td data-label="ID"><code>${b.id}</code></td>
+        <td data-label="Version"><code>${b.version}</code></td>
+        <td data-label="Status"><span class="pill ${b.status === "APPROVED" ? "ok" : b.status === "REJECTED" ? "bad" : "warn"}">${b.status}</span></td>
+        <td data-label="Uploader">${b.uploader}</td>
+        <td data-label="Bytes">${b.bytes}</td>
+        <td data-label="SHA-256"><code>${b.sha256.slice(0, 12)}…</code></td>
+        <td data-label="Key fingerprint"><code>${b.fp}</code></td>
+      </tr>
+    `).join("");
+
+    appBody.innerHTML = state.builds.map((b, i) => `
+      <tr style="--i:${i}">
+        <td data-label="ID"><code>${b.id}</code></td>
+        <td data-label="Version"><code>${b.version}</code></td>
+        <td data-label="Status"><span class="pill ${b.status === "APPROVED" ? "ok" : b.status === "REJECTED" ? "bad" : "warn"}">${b.status}</span></td>
+        <td data-label="Uploader">${b.uploader}</td>
+        <td data-label="SHA-256"><code>${b.sha256.slice(0, 12)}…</code></td>
+        <td data-label="Action"><button class="mini ghost" type="button" data-pick-build="${b.id}">Select #${b.id}</button></td>
+      </tr>
+    `).join("");
+  }
+
+  document.getElementById("t-app").addEventListener("click", (e) => {
+    const btn = e.target.closest("button[data-pick-build]");
+    if (!btn) return;
+    const id = btn.dataset.pickBuild;
+    document.getElementById("d-id").value = id;
+    document.getElementById("r-id").value = id;
+    toast(`Selected build #${id}`);
+  });
+
+  document.getElementById("b-file").addEventListener("change", async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    document.getElementById("b-json").value = await file.text();
+    toast(`Loaded ${file.name}`);
+  });
+
+  document.getElementById("b-reset-tpl").addEventListener("click", () => {
+    document.getElementById("b-json").value = DEFAULT_PAYLOAD;
+  });
+
+  document.getElementById("b-upload").addEventListener("click", async () => {
+    if (!state.token) {
+      toast("Session missing. Please sign in again.", true);
+      return;
+    }
+
+    let parsed;
+    try {
+      parsed = JSON.parse(document.getElementById("b-json").value);
+    } catch {
+      toast("Invalid JSON payload", true);
+      return;
+    }
+
+    if (!parsed.version || !parsed.artifact_b64 || !parsed.signature) {
+      toast("Signed payload requires version, artifact_b64 and signature", true);
+      return;
+    }
+
+    try {
+      const response = await fetch("/builds", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${state.token}`
+        },
+        body: JSON.stringify({
+          version: parsed.version,
+          artifact_b64: parsed.artifact_b64,
+          signature: parsed.signature
+        })
+      });
+
+      const data = await response.json();
+      if (!response.ok) {
+        throw new Error(data.detail || `Build upload failed (${response.status})`);
+      }
+
+      await refreshBuilds();
+      toast(`Uploaded signed build #${data.id} (${data.version})`);
+      inspectPayload("builds.upload", {
+        id: data.id,
+        version: data.version,
+        status: data.status,
+        sha256: data.sha256,
+        size_bytes: data.size_bytes,
+        uploader_id: data.uploader_id,
+        key_fingerprint: data.key_fingerprint
+      });
+    } catch (error) {
+      toast(error.message || "Build upload failed", true);
+      inspectPayload("builds.upload", {
+        success: false,
+        error: error.message
+      }, false);
+    }
+  });
+
+  document.getElementById("b-get").addEventListener("click", () => {
+    const id = Number(document.getElementById("b-id").value);
+    const found = state.builds.find((b) => b.id === id);
+    if (!found) {
+      toast(`Build #${id} not found`, true);
+      return;
+    }
+    inspectPayload("builds.get", found);
+    toast(`Fetched build #${id}`);
+  });
+
+  document.querySelectorAll(".refresh-builds").forEach((btn) => { btn.addEventListener("click", () => refreshBuilds()); });
+
+  // Approver & rollouts
+  async function decideBuild(approved) {
+    const id = Number(document.getElementById('d-id').value);
+    const reason = document.getElementById('d-reason').value.trim() ||
+      (approved ? 'Approved in gate console' : 'Rejected in gate console');
+    const build = state.builds.find((b) => b.id === id);
+
+    if (!state.token) {
+      toast('Session missing. Please sign in again.', true);
+      return;
+    }
+    if (!Number.isInteger(id) || id < 1 || !build) {
+      toast(`Build #${id} not found in the displayed queue`, true);
+      return;
+    }
+
+    const ok = await askConfirm(
+      approved ? `Approve build #${id}?` : `Reject build #${id}?`,
+      `Version ${build.version} · Reason: ${reason}`
+    );
+    if (!ok) return;
+
+    try {
+      const response = await fetch(`/builds/${id}/${approved ? 'approve' : 'reject'}`, {
+        method: 'POST',
+        headers: {
+          'Authorization': `Bearer ${state.token}`,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ reason })
+      });
+      const data = await response.json().catch(() => ({}));
+
+      if (!response.ok) {
+        throw new Error(data.detail || data.code || `Request failed (${response.status})`);
+      }
+
+      build.status = data.status;
+      renderBuilds();
+      toast(`Backend confirmed: build #${id} is ${data.status}`);
+      inspectPayload(approved ? 'builds.approve' : 'builds.reject', {
+        success: true,
+        build: data,
+        reason
+      });
+    } catch (error) {
+      toast(error.message || 'Build decision failed', true);
+      inspectPayload(approved ? 'builds.approve' : 'builds.reject', {
+        success: false,
+        error: error.message
+      }, false);
+    }
+  }
+
+  document.getElementById('d-approve').addEventListener('click', () => decideBuild(true));
+  document.getElementById('d-reject').addEventListener('click', () => decideBuild(false));
+
+  const rPct = document.getElementById("r-pct");
+  const rCapLabel = document.getElementById("r-cap-label");
+  const rCapFill = document.getElementById("r-cap-fill");
+
+  function updateCapMeter() {
+    const val = Math.max(0, Number(rPct.value) || 0);
+    const ratio = Math.min(100, (val / MAX_ROLLOUT_PCT) * 100);
+    rCapFill.style.width = `${ratio}%`;
+    const over = val > MAX_ROLLOUT_PCT;
+    rCapFill.classList.toggle("over", over);
+    rCapLabel.textContent = over ? `${val}% EXCEEDS 10% CAP` : `${Math.round(ratio)}% of cap`;
+    rCapLabel.style.color = over ? "var(--bad)" : "var(--muted)";
+  }
+  rPct.addEventListener("input", updateCapMeter);
+  updateCapMeter();
+
+  function renderRollouts() {
+    const body = document.getElementById('t-roll');
+    if (!state.rollouts.length) {
+      body.innerHTML = `<tr><td colspan="7" class="muted">No rollouts started yet.</td></tr>`;
+      return;
+    }
+    body.innerHTML = state.rollouts.map((r, i) => `
+      <tr style="--i:${i}">
+        <td data-label="ID"><code>${r.id}</code></td>
+        <td data-label="Build"><code>#${r.buildId}</code></td>
+        <td data-label="Percent"><code>${r.pct}%</code></td>
+        <td data-label="Devices updated">${r.updated}</td>
+        <td data-label="Status"><span class="pill ${r.status === 'ACTIVE' ? 'warn' : 'success'}">${r.status}</span></td>
+        <td data-label="Started by">${r.by}</td>
+        <td data-label="Created (UTC)"><code>${r.created}</code></td>
+      </tr>
+    `).join("");
+  }
+
+  async function refreshRollouts() {
+    if (!state.token) {
+      toast("Session missing. Please sign in again.", true);
+      return;
+    }
+    try {
+      const response = await fetch("/rollouts", { headers: { "Authorization": `Bearer ${state.token}` } });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.detail || `Could not load rollouts (${response.status})`);
+      if (!Array.isArray(data)) throw new Error("Unexpected rollout list response");
+      state.rollouts = data.map(r => ({
+        id: r.id, buildId: r.build_id, pct: r.percentage, updated: r.devices_updated,
+        status: r.status, by: r.started_by_username || `${r.started_by}`, created: r.created_at
+      }));
+      renderRollouts();
+      inspectPayload("rollouts.list", { count: data.length, rollouts: state.rollouts });
+      toast(`Loaded ${data.length} backend rollout(s)`);
+    } catch (error) {
+      toast(error.message || "Rollout refresh failed", true);
+      inspectPayload("rollouts.list", { success: false, error: error.message }, false);
+    }
+  }
+
+
+
+  document.getElementById("r-start").addEventListener("click", async () => {
+    if (!state.token) {
+      toast("Session missing. Please sign in again.", true);
+      return;
+    }
+
+    const buildId = Number(document.getElementById("r-id").value);
+    const pct = Number(rPct.value);
+
+    if (!Number.isInteger(buildId) || buildId < 1) {
+      toast("Select a valid build", true);
+      return;
+    }
+
+    if (!Number.isFinite(pct) || pct <= 0 || pct > MAX_ROLLOUT_PCT) {
+      toast(`Rollout percentage must be greater than 0 and no more than ${MAX_ROLLOUT_PCT}%`, true);
+      inspectPayload("rollouts.start", {
+        error: "ROLLOUT_LIMIT_EXCEEDED",
+        max_pct: MAX_ROLLOUT_PCT,
+        requested: pct
+      }, false);
+      return;
+    }
+
+    const build = state.builds.find((b) => b.id === buildId);
+    if (!build || build.status !== "APPROVED") {
+      toast(`Build #${buildId} must be APPROVED before starting a rollout`, true);
+      inspectPayload("rollouts.start", {
+        error: "BUILD_NOT_APPROVED",
+        build_id: buildId
+      }, false);
+      return;
+    }
+
+    try {
+      const response = await fetch("/rollouts", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${state.token}`
+        },
+        body: JSON.stringify({
+          build_id: buildId,
+          percentage: pct
+        })
+      });
+
+      const data = await response.json();
+      if (!response.ok) {
+        throw new Error(data.detail || `Rollout request failed (${response.status})`);
+      }
+
+      await refreshRollouts();
+      await refreshBuilds();
+
+      toast(`Started ${pct}% rollout for build #${buildId}`);
+      inspectPayload("rollouts.start", data);
+    } catch (error) {
+      toast(error.message || "Could not start rollout", true);
+      inspectPayload("rollouts.start", {
+        success: false,
+        error: error.message
+      }, false);
+    }
+  });
+
+  document.getElementById("r-refresh").addEventListener("click", () => refreshRollouts());
+
+
+  // Device owner: authenticated backend operations
+  function renderDevices() {
+    const body = document.getElementById("t-dev-list");
+
+    if (!state.devices.length) {
+      body.innerHTML = `<tr><td colspan="4" class="muted">No devices registered.</td></tr>`;
+      return;
+    }
+
+    body.innerHTML = state.devices.map((d, i) => `
+      <tr style="--i:${i}">
+        <td data-label="ID"><code>${Number(d.id)}</code></td>
+        <td data-label="Name"><code>${escapeHTML(d.name)}</code></td>
+        <td data-label="Owner ID"><code>${Number(d.ownerId)}</code></td>
+        <td data-label="Installed version"><code>${escapeHTML(d.version)}</code></td>
+      </tr>
+    `).join("");
+  }
+
+  function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, ch => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;",
+      '"': "&quot;", "'": "&#39;"
+    })[ch]);
+  }
+
+  async function refreshDevices() {
+    if (!state.token) {
+      toast("Session missing. Please sign in again.", true);
+      return;
+    }
+
+    try {
+      const response = await fetch("/devices", {
+        headers: { "Authorization": `Bearer ${state.token}` }
+      });
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.detail || `Device list failed (${response.status})`);
+      }
+      if (!Array.isArray(data)) {
+        throw new Error("Unexpected device list response");
+      }
+
+      state.devices = data.map(d => ({
+        id: d.id,
+        name: d.name,
+        ownerId: d.owner_id,
+        version: d.installed_version
+      }));
+
+      renderDevices();
+      inspectPayload("devices.list", {
+        count: state.devices.length,
+        devices: state.devices
+      });
+      toast(`Loaded ${state.devices.length} device(s)`);
+    } catch (error) {
+      toast(error.message || "Device refresh failed", true);
+      inspectPayload("devices.list", {
+        success: false,
+        error: error.message
+      }, false);
+    }
+  }
+
+  document.getElementById("dv-reg").addEventListener("click", async () => {
+    if (!state.token) {
+      toast("Session missing. Please sign in again.", true);
+      return;
+    }
+
+    const name = document.getElementById("dv-name").value.trim();
+    if (!name) {
+      toast("Enter a device name", true);
+      return;
+    }
+
+    try {
+      const response = await fetch("/devices", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${state.token}`
+        },
+        body: JSON.stringify({ name })
+      });
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.detail || `Registration failed (${response.status})`);
+      }
+
+      document.getElementById("dv-name").value = "";
+      await refreshDevices();
+      inspectPayload("devices.register", data);
+      toast(`Registered ${data.name}`);
+    } catch (error) {
+      toast(error.message || "Device registration failed", true);
+      inspectPayload("devices.register", {
+        success: false,
+        error: error.message
+      }, false);
+    }
+  });
+
+  document.getElementById("dv-get").addEventListener("click", async () => {
+    if (!state.token) {
+      toast("Session missing. Please sign in again.", true);
+      return;
+    }
+
+    const id = Number(document.getElementById("dv-id").value);
+    if (!Number.isInteger(id) || id < 1) {
+      toast("Enter a valid device ID", true);
+      return;
+    }
+
+    try {
+      const response = await fetch(`/devices/${id}`, {
+        headers: { "Authorization": `Bearer ${state.token}` }
+      });
+
+      const rawBody = await response.text();
+      let data;
+
+      try {
+        data = JSON.parse(rawBody);
+      } catch {
+        data = { response_body: rawBody };
+      }
+
+      const statusText = `${response.status} ${response.statusText}`;
+
+      if (!response.ok) {
+        inspectPayload("devices.get", {
+          http_status: response.status,
+          response: data,
+          requested_device_id: id
+        }, false, statusText);
+
+        toast(`Device request denied or failed (${response.status})`, true);
+        return;
+      }
+
+      inspectPayload("devices.get", data, true, statusText);
+      toast(`Fetched device #${id}`);
+    } catch (error) {
+      inspectPayload("devices.get", {
+        success: false,
+        error: error.message,
+        requested_device_id: id
+      }, false, "NETWORK ERROR");
+
+      toast(error.message || "Device lookup failed", true);
+    }
+  });
+
+  document.getElementById("dv-list").addEventListener("click", () => {
+    refreshDevices();
+  });
+
+
+  // Auditor: authenticated backend audit report
+  let auditReport = null;
+
+  function renderAudit() {
+    const report = auditReport;
+    const body = document.getElementById("t-aud");
+    const svg = document.getElementById("chain-svg");
+    const kChain = document.getElementById("k-chain");
+    const kCount = document.getElementById("k-count");
+    const kHead = document.getElementById("k-head");
+
+    if (!report) {
+      kChain.textContent = "NOT LOADED";
+      kChain.className = "muted";
+      kCount.textContent = "0";
+      kHead.textContent = "—";
+      svg.className = "chain";
+      body.innerHTML = `<tr><td colspan="7" class="muted">Load the backend audit report.</td></tr>`;
+      return;
+    }
+
+    const chain = report.chain || {};
+    const events = Array.isArray(report.events) ? report.events : [];
+
+    kCount.textContent = String(chain.events_checked ?? events.length);
+    kHead.textContent = events.length
+      ? String(events[0].event_hash || "").slice(0, 16) + "…"
+      : "—";
+
+    if (chain.valid === true) {
+      svg.className = "chain valid";
+      kChain.textContent = "INTACT";
+      kChain.className = "ok";
+    } else {
+      svg.className = "chain bad";
+      kChain.textContent = `BROKEN #${chain.first_invalid_id ?? "UNKNOWN"}`;
+      kChain.className = "bad";
+    }
+
+    const actorFilter = document.getElementById("f-actor").value.trim().toLowerCase();
+    const actionFilter = document.getElementById("f-action").value.trim().toUpperCase();
+    const limit = Math.max(1, Math.min(1000,
+      Number(document.getElementById("f-limit").value) || 50
+    ));
+
+    const filtered = events.filter(event => {
+      const actor = `${event.actor_id ?? ""} ${event.actor_role ?? ""}`.toLowerCase();
+      const action = String(event.action || "").toUpperCase();
+      return (!actorFilter || actor.includes(actorFilter))
+        && (!actionFilter || action.includes(actionFilter));
+    }).slice(0, limit);
+
+    if (!filtered.length) {
+      body.innerHTML = `<tr><td colspan="7" class="muted">No matching audit entries.</td></tr>`;
+      return;
+    }
+
+    body.innerHTML = filtered.map((event, i) => `
+      <tr style="--i:${i}">
+        <td data-label="#"><code>${Number(event.id)}</code></td>
+        <td data-label="Time (UTC)"><code>${escapeHTML(event.timestamp || "")}</code></td>
+        <td data-label="Actor">${escapeHTML(`${event.actor_id ?? "system"} (${event.actor_role || "unknown"})`)}</td>
+        <td data-label="Action"><code>${escapeHTML(event.action || "")}</code></td>
+        <td data-label="Target"><code>${escapeHTML(event.resource || "")}</code></td>
+        <td data-label="Prev hash"><code>${escapeHTML(String(event.prev_hash || "").slice(0, 10))}…</code></td>
+        <td data-label="Entry hash"><code>${escapeHTML(String(event.event_hash || "").slice(0, 10))}…</code></td>
+      </tr>
+    `).join("");
+  }
+
+  async function refreshAudit() {
+    if (!state.token) {
+      toast("Session missing. Please sign in again.", true);
+      return;
+    }
+
+    const params = new URLSearchParams();
+    const limit = Math.max(1, Math.min(1000,
+      Number(document.getElementById("f-limit").value) || 50
+    ));
+    params.set("limit", String(limit));
+
+    const action = document.getElementById("f-action").value.trim();
+    if (action) params.set("action", action);
+
+    try {
+      const response = await fetch(`/audit/report?${params.toString()}`, {
+        headers: { "Authorization": `Bearer ${state.token}` }
+      });
+
+      const raw = await response.text();
+      let data;
+      try {
+        data = JSON.parse(raw);
+      } catch {
+        data = { response_body: raw };
+      }
+
+      if (!response.ok) {
+        inspectPayload("audit.report", {
+          http_status: response.status,
+          response: data
+        }, false, `${response.status} ${response.statusText}`);
+        toast(`Audit report request failed (${response.status})`, true);
+        return;
+      }
+
+      auditReport = data;
+      renderAudit();
+
+      inspectPayload("audit.report", {
+        http_status: response.status,
+        chain: data.chain,
+        summary: data.summary,
+        events_returned: Array.isArray(data.events) ? data.events.length : 0,
+        generated_at: data.generated_at
+      }, true, `${response.status} ${response.statusText}`);
+
+      toast(data.chain?.valid
+        ? `Audit chain verified: ${data.chain.events_checked} events`
+        : `Audit chain integrity failure at event #${data.chain?.first_invalid_id}`
+      , !data.chain?.valid);
+    } catch (error) {
+      inspectPayload("audit.report", {
+        success: false,
+        error: error.message
+      }, false, "NETWORK ERROR");
+      toast(error.message || "Audit report request failed", true);
+    }
+  }
+
+  document.getElementById("a-verify").addEventListener("click", () => {
+    refreshAudit();
+  });
+
+  document.getElementById("a-load").addEventListener("click", () => {
+    refreshAudit();
+  });
+
+  document.getElementById("f-actor").addEventListener("input", () => {
+    renderAudit();
+  });
+
+  document.getElementById("f-action").addEventListener("input", () => {
+    renderAudit();
+  });
+
+  document.getElementById("f-limit").addEventListener("change", () => {
+    refreshAudit();
+  });
+
+  // Response copy & panel hover light
+  document.getElementById("resp-copy").addEventListener("click", async (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    await navigator.clipboard?.writeText(respPre.textContent).catch(() => {});
+    toast("Copied JSON inspector output");
+  });
+
+  document.querySelectorAll(".panel").forEach((p) => {
+    p.addEventListener("pointermove", (e) => {
+      const rect = p.getBoundingClientRect();
+      p.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+      p.style.setProperty("--my", `${e.clientY - rect.top}px`);
+    });
+  });
+
+  // Initial render
+  renderBuilds();
+  renderRollouts();
+  renderDevices();
+  updateSessionUI();
+  inspectPayload("console.init", {
+    status: "ready",
+    policy: { max_rollout_pct: MAX_ROLLOUT_PCT, ttl_seconds: TTL_SECONDS },
+    demo_users: ["alice", "bob", "cara", "dana"]
+  });
+})();
+</script>
+<script>
+/* PatchGate FX layer: reads the DOM only, never touches app logic */
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const RM = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const FINE = matchMedia('(hover:hover) and (pointer:fine)').matches;
+  const main = $('#main'), frame = $('#app-frame'), nav = $('#nav');
+  const COL = { ok: [110, 231, 176], bad: [255, 122, 122], acc: [154, 165, 240] };
+  const ROLES = [['access', 'Access', 'Sign in'], ['developer', 'Developer', 'Upload'], ['approver', 'Approver', 'Rollout'], ['owner', 'Owner', 'Devices'], ['auditor', 'Auditor', 'Audit']];
+  let cur = 'access';
+
+  /* boot sequence (uses the real logo) */
+  const boot = document.createElement('div');
+  boot.id = 'fx-boot';
+  boot.innerHTML = '<div class="fx-b"><div class="fx-b-ring"><i></i><i></i><i></i><div class="fx-b-logo"></div></div><div class="fx-b-name">Patch<span>Gate</span></div><div class="fx-b-line"></div><div class="fx-b-bar"><i></i></div></div>';
+  document.body.prepend(boot);
+  const lg = $('#pg-mark') && $('#pg-mark').cloneNode(true);
+  if (lg) { lg.removeAttribute('id'); $('.fx-b-logo', boot).append(lg); }
+  const msgs = ['Verifying signatures', 'Sealing audit chain', 'Gate online'];
+  msgs.forEach((m, i) => setTimeout(() => { $('.fx-b-line', boot).textContent = m + ' ...'; }, i * 480));
+  let bootDone = false;
+  const endBoot = () => { if (bootDone) return; bootDone = true; boot.classList.add('out'); setTimeout(() => { boot.remove(); placeCursors(); }, 700); };
+  if (RM) { boot.remove(); bootDone = true; } else { setTimeout(endBoot, 1600); boot.addEventListener('click', endBoot); addEventListener('keydown', endBoot, { once: true }); }
+
+  /* pipeline HUD */
+  const hud = document.createElement('div');
+  hud.className = 'fx-hud'; hud.setAttribute('role', 'group'); hud.setAttribute('aria-label', 'Release pipeline map');
+  hud.innerHTML = '<div class="fx-track"><i class="fx-prog"></i><i class="fx-packet"></i></div>' +
+    ROLES.map(([k, n, s]) => `<button type="button" class="fx-node" data-go="${k}"><span class="fx-orb">${$(`#nav [data-view="${k}"]`).innerHTML}</span><span>${n}</span><small>${s}</small></button>`).join('');
+  main.prepend(hud);
+  hud.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) $(`#nav [data-view="${b.dataset.go}"]`).click(); });
+  hud.addEventListener('pointermove', e => { const r = hud.getBoundingClientRect(); hud.style.setProperty('--hx', ((e.clientX - r.left) / r.width * 100) + '%'); });
+  const sw = document.createElement('div'); sw.className = 'fx-sweep'; main.append(sw);
+
+  /* simulated teammates */
+  const PEOPLE = [['alice', '#9aa5f0', 'developer'], ['bob', '#6ee7b0', 'approver'], ['cara', '#ffb86b', 'owner']].map(([n, c, home]) => {
+    const el = document.createElement('div'); el.className = 'fx-cur';
+    el.innerHTML = `<svg viewBox="0 0 16 16"><path d="M1 1l5 14 2.2-5.8L14 7z" fill="${c}" stroke="#10102a" stroke-width="1"/></svg><b style="background:${c}">${n}</b>`;
+    hud.append(el); return { n, el, home, at: home };
+  });
+  const orbPos = k => { const o = $(`[data-go="${k}"] .fx-orb`, hud).getBoundingClientRect(), h = hud.getBoundingClientRect(); return [o.left - h.left + o.width / 2, o.top - h.top + o.height / 2]; };
+  const goTo = (p, k) => { const [x, y] = orbPos(k); p.at = k; p.el.style.transform = `translate(${x + 20 + Math.random() * 24}px,${y - 6 + Math.random() * 30}px)`; };
+  const placeCursors = () => PEOPLE.forEach(p => goTo(p, p.home));
+  const pick = role => PEOPLE.find(p => p.home === role) || PEOPLE[Math.random() * 3 | 0];
+  if (!RM) { setInterval(() => { if (!document.hidden && bootDone) goTo(PEOPLE[Math.random() * 3 | 0], ROLES[Math.random() * 5 | 0][0]); }, 3400); }
+  addEventListener('resize', () => PEOPLE.forEach(p => goTo(p, p.at)));
+
+  /* view changes */
+  let tmr;
+  const scramble = el => {
+    const t = el.textContent; if (RM) return; clearInterval(tmr); let f = 0;
+    tmr = setInterval(() => { el.textContent = [...t].map((c, i) => c === ' ' || i < f / 1.5 ? c : '01<>/#$%'[Math.random() * 8 | 0]).join(''); if (++f > t.length * 1.5 + 2) { el.textContent = t; clearInterval(tmr); } }, 28);
+  };
+  const hudPoint = k => { const [x, y] = orbPos(k), h = hud.getBoundingClientRect(); return [x + h.left, y + h.top]; };
+  function setView(v, quiet) {
+    const i = ROLES.findIndex(r => r[0] === v); if (i < 0) return; cur = v;
+    hud.style.setProperty('--i', i);
+    $$('.fx-node', hud).forEach((n, j) => { n.classList.toggle('on', j === i); n.classList.toggle('done', j < i); n.setAttribute('aria-current', j === i ? 'step' : 'false'); });
+    if (quiet) return;
+    sw.classList.remove('go'); void sw.offsetWidth; sw.classList.add('go');
+    const [x, y] = hudPoint(v); wave(x, y, 'acc', 420);
+    scramble($('#view-title')); goTo(pick(v), v);
+  }
+  new MutationObserver(() => { const b = $('#nav .on'); if (b && b.dataset.view !== cur) setView(b.dataset.view); }).observe(nav, { attributes: true, subtree: true, attributeFilter: ['class'] });
+  setView(($('#nav .on') || {}).dataset ? $('#nav .on').dataset.view : 'access', true);
+
+  /* reactions to real actions (toasts are the app's own success/error signal) */
+  const last = { x: innerWidth / 2, y: innerHeight / 2 };
+  addEventListener('click', e => {
+    const b = e.target.closest && e.target.closest('button');
+    if (e.clientX || e.clientY) { last.x = e.clientX; last.y = e.clientY; } else if (b) { const r = b.getBoundingClientRect(); last.x = r.left + r.width / 2; last.y = r.top + r.height / 2; }
+    if (b && !b.classList.contains('fx-node')) wave(last.x, last.y, 'acc', 110, 6);
+  }, true);
+  function react(kind) {
+    const n = $(`[data-go="${cur}"]`, hud); n.classList.remove('hit'); void n.offsetWidth; n.classList.add('hit');
+    if (kind === 'bad') { n.classList.add('bad'); setTimeout(() => n.classList.remove('bad'), 1800); }
+    goTo(pick(cur), cur);
+  }
+  new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(t => {
+    if (t.nodeType !== 1) return; const bad = t.classList.contains('bad');
+    react(bad ? 'bad' : 'ok'); wave(last.x, last.y, bad ? 'bad' : 'ok', bad ? 520 : 340);
+    if (bad && !RM) frame.animate({ translate: ['0 0', '-7px 0', '6px 0', '-3px 0', '0 0'] }, { duration: 380 });
+  }))).observe($('#toasts'), { childList: true });
+
+  /* panel corner brackets */
+  $$('.panel').forEach(p => { const b = document.createElement('i'); b.className = 'fx-brk'; b.setAttribute('aria-hidden', 'true'); p.append(b); });
+
+  /* rollout fleet preview */
+  const meter = $('#r-cap-fill') && $('#r-cap-fill').parentElement, pct = $('#r-pct');
+  if (meter && pct) {
+    const f = document.createElement('div'), cap = document.createElement('div');
+    f.className = 'fx-field'; f.setAttribute('aria-hidden', 'true'); f.innerHTML = '<i></i>'.repeat(100); cap.className = 'fx-fcap'; meter.after(f, cap);
+    const dots = [...f.children];
+    const upd = () => {
+      const v = Math.max(0, Math.min(25, parseFloat(pct.value) || 0));
+      dots.forEach((d, i) => { d.className = i < Math.min(v, 10) ? 'lit' : (i >= 10 && i < v ? 'blk' : ''); d.style.transitionDelay = i * 14 + 'ms'; });
+      cap.textContent = `Fleet preview · ${Math.round(Math.min(v, 10))} of 100 devices` + (v > 10 ? ` · ${Math.round(v - 10)} over the 10% cap` : '');
+    };
+    pct.addEventListener('input', upd); upd();
+  }
+
+  /* particle canvas: constellation, cursor pull, shockwaves, sparks */
+  const cv = document.createElement('canvas'); cv.className = 'fx-canvas'; cv.setAttribute('aria-hidden', 'true'); main.prepend(cv);
+  const cx = cv.getContext('2d'); const DPR = Math.min(devicePixelRatio || 1, 2);
+  let W = 0, H = 0, P = [], waves = [], sparks = [], mx = -999, my = -999, px = 0, py = 0;
+  function size() {
+    const r = main.getBoundingClientRect(); W = r.width; H = r.height; cv.width = W * DPR; cv.height = H * DPR; cx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    P = Array.from({ length: Math.min(100, Math.floor(W * H / 15000)) }, () => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .3, vy: (Math.random() - .5) * .3, z: Math.random() * .8 + .2 }));
+  }
+  new ResizeObserver(size).observe(main); size();
+  function wave(gx, gy, c = 'acc', max = 380, n = 16) {
+    if (RM) return; const r = main.getBoundingClientRect(), x = gx - r.left, y = gy - r.top;
+    waves.push({ x, y, r: 0, max, c: COL[c] });
+    for (let i = 0; i < n; i++) { const a = Math.random() * 6.283, s = 2 + Math.random() * 4; sparks.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, l: 1, c: COL[c] }); }
+  }
+  addEventListener('pointermove', e => { const r = main.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; px = e.clientX / innerWidth - .5; py = e.clientY / innerHeight - .5; });
+
+  /* custom cursor ring + magnetic buttons */
+  const mag = new Map(); let rx = 0, ry = 0, tx = 0, ty = 0, ring, dot;
+  if (FINE && !RM) {
+    ring = document.createElement('div'); ring.className = 'fx-ring'; dot = document.createElement('div'); dot.className = 'fx-dot'; document.body.append(ring, dot);
+    addEventListener('pointermove', e => {
+      tx = e.clientX; ty = e.clientY; dot.style.transform = `translate(${tx}px,${ty}px)`; document.body.classList.add('fx-live');
+      ring.classList.toggle('hot', !!(e.target.closest && e.target.closest('a,button,input,textarea,select,summary,label')));
+      const b = e.target.closest && e.target.closest('button:not(.fx-node):not([disabled]),.round');
+      mag.forEach((s, el) => { if (el !== b) s.tx = s.ty = 0; });
+      if (b) { const r = b.getBoundingClientRect(); let s = mag.get(b); if (!s) mag.set(b, s = { x: 0, y: 0, tx: 0, ty: 0 }); s.tx = Math.max(-7, Math.min(7, (e.clientX - r.left - r.width / 2) * .18)); s.ty = Math.max(-5, Math.min(5, (e.clientY - r.top - r.height / 2) * .26)); }
+    });
+    addEventListener('pointerdown', () => ring.classList.add('down')); addEventListener('pointerup', () => ring.classList.remove('down'));
+    document.documentElement.addEventListener('pointerleave', () => { document.body.classList.remove('fx-live'); mag.forEach(s => s.tx = s.ty = 0); });
+  }
+
+  function tick() {
+    if (!document.hidden) {
+      cx.clearRect(0, 0, W, H);
+      for (const p of P) {
+        const dx = mx - p.x, dy = my - p.y, d = Math.hypot(dx, dy);
+        if (d < 190 && d > 1) { p.vx += dx / d * .014; p.vy += dy / d * .014; }
+        for (const w of waves) { const d2 = Math.hypot(p.x - w.x, p.y - w.y) || 1; if (Math.abs(d2 - w.r) < 26) { p.vx += (p.x - w.x) / d2 * .9; p.vy += (p.y - w.y) / d2 * .9; } }
+        p.vx = (p.vx + (Math.random() - .5) * .012) * .985; p.vy = (p.vy + (Math.random() - .5) * .012) * .985;
+        const sp = Math.hypot(p.vx, p.vy); if (sp > 3) { p.vx *= 3 / sp; p.vy *= 3 / sp; }
+        p.x += p.vx; p.y += p.vy; if (p.x < 0) p.x = W; if (p.x > W) p.x = 0; if (p.y < 0) p.y = H; if (p.y > H) p.y = 0;
+        p.X = p.x + px * 34 * p.z; p.Y = p.y + py * 22 * p.z;
+      }
+      for (let i = 0; i < P.length; i++) {
+        const a = P[i];
+        for (let j = i + 1; j < P.length; j++) { const b = P[j], d = Math.hypot(a.X - b.X, a.Y - b.Y); if (d < 120) { cx.strokeStyle = `rgba(${window.__lc || '154,165,240'},${(1 - d / 120) * .22})`; cx.lineWidth = .7; cx.beginPath(); cx.moveTo(a.X, a.Y); cx.lineTo(b.X, b.Y); cx.stroke(); } }
+        const dm = Math.hypot(a.X - mx, a.Y - my);
+        if (dm < 170) { cx.strokeStyle = `rgba(110,231,176,${(1 - dm / 170) * .55})`; cx.lineWidth = .9; cx.beginPath(); cx.moveTo(a.X, a.Y); cx.lineTo(mx, my); cx.stroke(); }
+        cx.fillStyle = `rgba(${window.__dc || '200,208,255'},${.3 + a.z * .5})`; cx.beginPath(); cx.arc(a.X, a.Y, .8 + a.z * 1.3, 0, 6.283); cx.fill();
+      }
+      waves = waves.filter(w => (w.r += 9) < w.max);
+      for (const w of waves) { cx.strokeStyle = `rgba(${w.c},${(1 - w.r / w.max) * .8})`; cx.lineWidth = 1.5; cx.beginPath(); cx.arc(w.x, w.y, w.r, 0, 6.283); cx.stroke(); }
+      sparks = sparks.filter(s => (s.l -= .025) > 0);
+      for (const s of sparks) { s.x += s.vx; s.y += s.vy; s.vy += .05; s.vx *= .98; cx.strokeStyle = `rgba(${s.c},${s.l})`; cx.lineWidth = 1.6; cx.beginPath(); cx.moveTo(s.x, s.y); cx.lineTo(s.x - s.vx * 2, s.y - s.vy * 2); cx.stroke(); }
+      if (ring) { rx += (tx - rx) * .2; ry += (ty - ry) * .2; ring.style.transform = `translate(${rx}px,${ry}px)`; }
+      mag.forEach((s, el) => { s.x += (s.tx - s.x) * .2; s.y += (s.ty - s.y) * .2; el.style.translate = `${s.x.toFixed(2)}px ${s.y.toFixed(2)}px`; if (!s.tx && !s.ty && Math.abs(s.x) < .05 && Math.abs(s.y) < .05) { el.style.translate = ''; mag.delete(el); } });
+    }
+    requestAnimationFrame(tick);
+  }
+  if (RM) { cx.fillStyle = 'rgba(200,208,255,.4)'; P.forEach(p => { cx.beginPath(); cx.arc(p.x, p.y, 1.3, 0, 6.283); cx.fill(); }); } else tick();
+  window.__fx = { COL, wave, setView, hudPoint, goTo, PEOPLE };
+})();
+</script>
+
+
+<script>
+/* PatchGate Christmas theme */
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const F = window.__fx, body = document.body, frame = $('#app-frame');
+  if (!F || !frame) return;
+  const RM = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const bg = document.createElement('div'); bg.id = 'fx-xbg'; body.prepend(bg);
+
+  /* string lights across the top of the frame */
+  const L = document.createElement('div'); L.className = 'fx-lights'; L.setAttribute('aria-hidden', 'true');
+  const cols = ['#ff4d5e', '#ffd166', '#3ddc84', '#5ab0ff'], SW = 12;
+  let path = 'M0 4'; for (let k = 0; k < SW; k++) path += ` Q${(k + .5) * 100 / SW} 16 ${(k + 1) * 100 / SW} 4`;
+  L.innerHTML = `<svg viewBox="0 0 100 30" preserveAspectRatio="none"><path d="${path}"/></svg>`;
+  let n = 0;
+  for (let k = 0; k < SW; k++) for (const t of [.25, .75]) {
+    const y = 4 * (1 - t) ** 2 + 32 * t * (1 - t) + 4 * t * t, b = document.createElement('i');
+    b.style.cssText = `left:${(k + t) * 100 / SW}%;top:${y - 1}px;--c:${cols[n % 4]};--d:${(n * .23).toFixed(2)}s`; n++; L.append(b);
+  }
+  frame.prepend(L);
+
+  /* santa hat on the logo (overlay only, the logo itself is untouched) */
+  const hat = document.createElement('span'); hat.className = 'fx-hat'; $('#pg-mark').append(hat);
+
+  /* snowfall */
+  const sc = document.createElement('canvas'); sc.className = 'fx-snow'; sc.setAttribute('aria-hidden', 'true'); body.append(sc);
+  const sx = sc.getContext('2d'); let W = 0, H = 0, flakes = [], wind = 0, raf = 0, on = false;
+  const nf = r => ({ x: Math.random() * W, y: r ? Math.random() * H : -10, r: Math.random() * 2.6 + .8, v: Math.random() * .9 + .4, s: Math.random() * 6.28, w: Math.random() * .02 + .005 });
+  function size() { W = innerWidth; H = innerHeight; const d = Math.min(devicePixelRatio || 1, 2); sc.width = W * d; sc.height = H * d; sx.setTransform(d, 0, 0, d, 0, 0); flakes = Array.from({ length: Math.min(130, Math.floor(W * H / 11000)) }, () => nf(true)); }
+  addEventListener('resize', size); size();
+  addEventListener('pointermove', e => { wind = (e.clientX / innerWidth - .5) * 1.2; }, { passive: true });
+  function snow() {
+    if (!on) return;
+    if (!document.hidden) {
+      sx.clearRect(0, 0, W, H); sx.fillStyle = '#fff';
+      for (const f of flakes) {
+        f.s += f.w; f.x += Math.sin(f.s) * .5 + wind * f.r * .4; f.y += f.v * (f.r * .5 + .6);
+        if (f.y > H + 5) Object.assign(f, nf(false)); if (f.x > W + 5) f.x = -5; if (f.x < -5) f.x = W + 5;
+        sx.globalAlpha = .35 + f.r * .2; sx.beginPath(); sx.arc(f.x, f.y, f.r, 0, 6.283); sx.fill();
+      }
+      sx.globalAlpha = 1;
+    }
+    raf = requestAnimationFrame(snow);
+  }
+
+  function setXmas(v, quiet) {
+    on = v; body.classList.toggle('fx-xmas', v); const button = $('#xmas-toggle'); if (button) { button.textContent = (v ? '❄ Christmas: ON' : '❄ Christmas: OFF'); button.setAttribute('aria-pressed', String(v)); }
+    window.__lc = v ? '255,138,150' : '154,165,240'; window.__dc = v ? '255,255,255' : '200,208,255';
+    F.COL.acc = v ? [255, 122, 133] : [154, 165, 240];
+    const b = $('.fx-dock [data-k="x"]'); if (b) b.setAttribute('aria-pressed', v);
+    cancelAnimationFrame(raf); if (v && !RM) snow();
+    const tk = $('.fx-tick span'); if (tk) tk.textContent = v ? "Season's greetings · gate nominal" : 'Christmas theme off · gate nominal';
+    if (!quiet && v) { jingle(); F.wave(innerWidth / 2, 120, 'acc', 520, 24); }
+  }
+   const toggle = $('#xmas-toggle');
+   if (toggle) {
+     toggle.addEventListener('click', () => setXmas(!on));
+   }
+   setXmas(false, true);
+})();
+
+</script>
+<script>
+/* PatchGate Christmas extras: footer snow drift only */
+(() => {
+  const foot = document.querySelector('.dock'); if (!foot) return;
+  const d = document.createElement('div'); d.className = 'fx-drift'; d.setAttribute('aria-hidden', 'true');
+  d.innerHTML = '<svg viewBox="0 0 100 20" preserveAspectRatio="none"><defs><linearGradient id="fxd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#c9d2f5"/></linearGradient></defs><path d="M0 20V13Q5 5 11 11T23 10T35 12T47 8T59 12T71 9T83 12T100 8V20Z" fill="url(#fxd)"/><path d="M0 20V16Q8 11 16 15T34 14T52 16T70 13T88 15T100 13V20Z" fill="#fff" opacity=".6"/></svg><i style="left:12%"></i><i style="left:37%;--d:.8s"></i><i style="left:63%;--d:1.4s"></i><i style="left:86%;--d:.4s"></i>';
+  foot.append(d);
+})();
+
+</script>
+</body>
+</html>

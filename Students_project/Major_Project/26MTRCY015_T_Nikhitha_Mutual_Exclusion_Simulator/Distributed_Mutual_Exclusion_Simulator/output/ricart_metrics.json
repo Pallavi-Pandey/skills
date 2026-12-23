@@ -1,0 +1,12 @@
+{
+  "algorithm": "ricart",
+  "nodes": 5,
+  "requested_entries": 100,
+  "completed_entries": 100,
+  "total_messages": 800,
+  "messages_per_completed_entry": 8.0,
+  "average_wait_seconds": 0.046121,
+  "safety_check": true,
+  "runtime_seconds": 0.00207,
+  "failure_scenario": "none"
+}

@@ -1,0 +1,12 @@
+{
+  "algorithm": "central",
+  "nodes": 5,
+  "requested_entries": 100,
+  "completed_entries": 100,
+  "total_messages": 300,
+  "messages_per_completed_entry": 3.0,
+  "average_wait_seconds": 0.020192,
+  "safety_check": true,
+  "runtime_seconds": 0.000691,
+  "failure_scenario": "none"
+}

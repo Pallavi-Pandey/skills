@@ -1,0 +1,22 @@
+﻿# Python
+venv/
+__pycache__/
+*.pyc
+.env
+.env.*
+
+# Node.js
+node_modules/
+frontend/node_modules/
+frontend/dist/
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# Python cache
+.pytest_cache/
+.mypy_cache/

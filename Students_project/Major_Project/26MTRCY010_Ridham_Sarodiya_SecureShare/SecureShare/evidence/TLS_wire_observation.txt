@@ -1,0 +1,6 @@
+Actual TCP relay observation (not a Wireshark packet capture)
+Client->server: 2096 bytes, TLS record types {22: 1, 20: 1, 23: 2}
+Server->client: 3630 bytes, TLS record types {22: 1, 20: 1, 23: 8}
+Client received exact file bytes: True
+Plaintext marker present in wire: False
+JWT present in wire: False

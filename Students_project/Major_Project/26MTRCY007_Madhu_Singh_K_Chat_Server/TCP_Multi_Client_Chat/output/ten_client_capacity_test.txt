@@ -1,0 +1,6 @@
+Concurrent client capacity test
+==============================
+Connected clients: 10
+Online list returned by server:
+USERS|User1, User10, User2, User3, User4, User5, User6, User7, User8, User9
+Result: PASS — all ten unique nicknames were registered concurrently.

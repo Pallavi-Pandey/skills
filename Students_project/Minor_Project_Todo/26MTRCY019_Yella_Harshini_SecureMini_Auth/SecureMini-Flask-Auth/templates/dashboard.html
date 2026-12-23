@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Dashboard · SecureMini{% endblock %}
+{% block content %}
+<section class="card dashboard">
+  <div class="avatar">{{ username[0]|upper }}</div>
+  <p class="eyebrow">AUTHENTICATED SESSION</p>
+  <h1>Welcome, {{ username }}!</h1>
+  <p class="muted">You successfully signed in. This page is protected by session authentication.</p>
+  <div class="status"><span class="dot"></span> Login verified</div>
+  <form method="post" action="{{ url_for('logout') }}">
+    <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+    <button class="secondary" type="submit">Log out</button>
+  </form>
+</section>
+{% endblock %}

@@ -1,0 +1,4 @@
+algorithm,nodes,requested_entries,completed_entries,total_messages,messages_per_completed_entry,average_wait_seconds,safety_check,runtime_seconds,failure_scenario
+central,5,100,100,300,3.0,0.020192,True,0.000357,none
+ricart,5,100,100,800,8.0,0.046121,True,0.00207,none
+token,5,100,100,100,1.0,0.01,True,0.000315,none

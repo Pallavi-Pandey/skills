@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mini Hypervisor Dashboard</title>
+<style>
+ *{box-sizing:border-box} body{font-family:system-ui,Segoe UI,sans-serif;margin:0;background:#f3f5f9;color:#1d2433}
+ header{background:#1f2d4d;color:#fff;padding:14px 22px} header h1{margin:0;font-size:20px} header p{margin:4px 0 0;font-size:13px;opacity:.8}
+ main{max-width:1100px;margin:0 auto;padding:16px;display:grid;gap:14px}
+ .card{background:#fff;border-radius:10px;padding:14px 16px;box-shadow:0 1px 3px #0002}
+ h2{font-size:14px;margin:0 0 10px;text-transform:uppercase;letter-spacing:.04em;color:#55607a}
+ .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+ .meter{position:relative;height:26px;background:#e4e8f0;border-radius:6px;overflow:visible;margin:8px 0 4px}
+ .fill{height:100%;border-radius:6px;transition:width .4s,background .3s}
+ .mark{position:absolute;top:-6px;bottom:-6px;width:2px;background:#c0392b} .marklabel{position:absolute;top:30px;font-size:11px;color:#c0392b;transform:translateX(-50%);white-space:nowrap}
+ .big{font-size:22px;font-weight:700} .sub{font-size:12px;color:#66708a}
+ .warn{margin-top:22px;font-size:13px;color:#b03a2e;font-weight:600}
+ form{display:flex;flex-wrap:wrap;gap:8px;align-items:end} label{font-size:12px;color:#55607a;display:flex;flex-direction:column;gap:3px}
+ input,select{padding:7px 9px;border:1px solid #bcc3d3;border-radius:6px;font-size:14px;width:110px}
+ button{padding:7px 12px;border:0;border-radius:6px;background:#2b59c3;color:#fff;font-size:13px;cursor:pointer}
+ button:hover{filter:brightness(1.1)} button.gray{background:#6b7690} button.red{background:#c0392b} button.green{background:#1e8449} button.amber{background:#b9770e}
+ .vms{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+ .vm{border:1px solid #d6dbe6;border-left:6px solid #888;border-radius:8px;padding:10px;background:#fcfdff}
+ .vm.running{border-left-color:#1e8449}.vm.paused{border-left-color:#d68910}.vm.stopped{border-left-color:#7f8c8d}.vm.created{border-left-color:#2e86c1}
+ .vm h3{margin:0 0 4px;font-size:16px} .badge{font-size:11px;padding:2px 8px;border-radius:10px;color:#fff;float:right}
+ .badge.running{background:#1e8449}.badge.paused{background:#d68910}.badge.stopped{background:#7f8c8d}.badge.created{background:#2e86c1}
+ .vm .spec{font-size:12px;color:#55607a;margin:6px 0} .vm .btns{display:flex;flex-wrap:wrap;gap:5px}
+ .cores{display:flex;gap:8px;margin:8px 0} .core{flex:1;min-width:70px;height:62px;border-radius:8px;border:2px dashed #b8c0d0;display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;font-weight:600;color:#fff}
+ .core.idle{color:#99a3b8}
+ .wait{display:inline-block;margin:3px 6px 0 0;padding:3px 9px;border-radius:12px;background:#fdebd0;color:#935116;font-size:12px;font-weight:600}
+ #caption{background:#fff8e1;border-left:5px solid #f0b429;font-size:14px}
+ #log{font:12px/1.5 ui-monospace,Consolas,monospace;background:#101828;color:#d6e2ff;border-radius:8px;padding:10px;max-height:240px;overflow:auto;white-space:pre-wrap}
+ #log .cmd{color:#7ee787}
+ .tpl{display:inline-block;margin:3px 6px 0 0;padding:4px 10px;border-radius:6px;background:#eef1f8;font-size:12px}
+</style></head><body>
+<header><h1>Mini Hypervisor Simulator</h1>
+<p>One simulated host (4 cores, 8192 MB) and the hypervisor that manages VMs on it. Every button runs the same command you can type in the terminal.</p></header>
+<main>
+ <div class="card" id="caption"><b>What to look at:</b> <span id="captext">Create a VM and watch the memory bar. Start VMs and watch the vCPU bar cross the red line (the 4 physical cores).</span></div>
+
+ <div class="row">
+  <div class="card"><h2>vCPU (committed by running VMs)</h2>
+   <div class="big"><span id="vcpuNum">0 / 6</span></div>
+   <div class="meter"><div class="fill" id="vcpuFill" style="width:0"></div><div class="mark" id="coreMark"></div><div class="marklabel" id="coreLabel">4 physical cores</div></div>
+   <div class="warn" id="overNote"></div>
+   <div class="sub">Admission ceiling = 4 cores x 1.5 overcommit ratio = 6 vCPU</div></div>
+  <div class="card"><h2>Memory (reserved from creation)</h2>
+   <div class="big"><span id="memNum">0 / 8192 MB</span></div>
+   <div class="meter"><div class="fill" id="memFill" style="width:0;background:#7d3c98"></div></div>
+   <div class="sub" id="memPct">0% used</div></div>
+ </div>
+
+ <div class="card"><h2>Create a VM</h2>
+  <form onsubmit="createVm(event)">
+   <label>Name<input id="n" value="web1"></label>
+   <label>vCPU<input id="c" type="number" min="1" value="2"></label>
+   <label>Memory (MB)<input id="m" type="number" min="1" value="2048"></label>
+   <label>Disk (GB)<input id="d" type="number" min="1" value="10"></label>
+   <button>Create</button>
+   <button type="button" class="gray" onclick="quick()">Quick: web1, web2, db1</button>
+   <button type="button" class="gray" onclick="resetAll()">Reset host</button>
+  </form>
+  <div style="margin-top:10px"><span class="sub">From template: </span>
+   <select id="tpl" style="width:140px"></select> <input id="tn" placeholder="new name" style="width:110px">
+   <button class="gray" onclick="fromTpl()">Create from template</button>
+   <div id="tpls" style="margin-top:6px"></div></div>
+ </div>
+
+ <div class="card"><h2>Virtual machines</h2><div class="vms" id="vms"></div></div>
+
+ <div class="card"><h2>CPU scheduling: the 4 physical cores (result of the last tick)</h2>
+  <button class="amber" onclick="run('tick')">Run tick (one scheduling round)</button>
+  <div class="cores" id="cores"></div>
+  <div id="waiting" class="sub">Run a tick to see which VMs get a core and which wait.</div>
+ </div>
+
+ <div class="card"><h2>Terminal equivalent (what each click ran)</h2><div id="log"></div></div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const COLORS = ['#2e86c1','#8e44ad','#16a085','#d35400','#c0392b','#2c3e50','#7f8c8d'];
+const CAPS = {
+  create:'Memory is reserved NOW, at creation. No CPU is used until the VM starts.',
+  start:'vCPU is committed only when a VM starts. Watch the vCPU bar.',
+  pause:'Pause released the vCPU but the memory is still reserved, so the VM can resume instantly.',
+  resume:'Resume needs free vCPU again, so it can be denied if others took the capacity.',
+  stop:'Stop releases BOTH vCPU and memory: the VM is fully powered off.',
+  delete:'Delete removes the VM. Its resources are back in the pool.',
+  tick:'Running VMs compete for the 4 physical cores. A VM that does not fit WAITS: that is CPU ready time.',
+  'save-template':'A template saves a VM spec so new VMs can be created from it.',
+  'create-from-template':'Same admission checks apply to VMs created from a template.'
+};
+let S = null;
+async function post(path, body){ const r = await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body||{})}); return r.json(); }
+function log(cmd,out){ const l=$('log'); l.innerHTML = `<div><span class="cmd">hypervisor&gt; ${esc(cmd)}</span>\n${esc(out)}</div>` + l.innerHTML; }
+const esc = s => String(s).replace(/[&<>]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+async function run(cmd, silent){
+  const r = await post('/api/cmd',{cmd}); S = r.state; render();
+  log(cmd, r.output);
+  if(!silent){ const verb = cmd.split(' ')[0]; $('captext').textContent = r.output.startsWith('[denied]') ? 'DENIED: admission control. The hypervisor refuses a request that does not fit the host.' : (CAPS[verb]||''); }
+}
+function createVm(e){ e.preventDefault(); run(`create ${$('n').value.trim()} ${$('c').value} ${$('m').value} ${$('d').value}`); }
+async function quick(){ for(const n of ['web1','web2','db1']) await run(`create ${n} 2 2048`, true); $('captext').textContent = CAPS.create; }
+async function resetAll(){ const r = await post('/api/reset'); S=r.state; $('log').innerHTML=''; render(); $('captext').textContent='Host reset. Everything is back in the pool.'; }
+function fromTpl(){ if($('tpl').value && $('tn').value.trim()) run(`create-from-template ${$('tpl').value} ${$('tn').value.trim()}`); }
+function saveTpl(name){ const t = prompt('Template name for '+name+'?','small-'+name); if(t) run(`save-template ${name} ${t}`); }
+function btn(label,cls,cmd){ return `<button class="${cls}" onclick="run('${cmd}')">${label}</button>`; }
+function render(){
+  const s=S, over=s.vcpu_used>s.cores;
+  $('vcpuNum').textContent=`${s.vcpu_used} / ${s.vcpu_total}`;
+  $('vcpuFill').style.width=(100*s.vcpu_used/s.vcpu_total)+'%';
+  $('vcpuFill').style.background=over?'#c0392b':'#1e8449';
+  $('coreMark').style.left=(100*s.cores/s.vcpu_total)+'%'; $('coreLabel').style.left=(100*s.cores/s.vcpu_total)+'%';
+  $('overNote').textContent=over?`OVERCOMMITTED: ${s.vcpu_used} vCPU running on only ${s.cores} physical cores (${(s.vcpu_used/s.cores).toFixed(2)}x). Some VMs must wait.`:'';
+  $('memNum').textContent=`${s.mem_used} / ${s.mem_total} MB`;
+  $('memFill').style.width=(100*s.mem_used/s.mem_total)+'%';
+  $('memPct').textContent=(100*s.mem_used/s.mem_total).toFixed(1)+'% used';
+  $('vms').innerHTML = s.vms.map(v=>{
+    let b='';
+    if(v.state==='created'||v.state==='stopped') b+=btn('Start','green',`start ${v.name}`);
+    if(v.state==='running') b+=btn('Pause','amber',`pause ${v.name}`);
+    if(v.state==='paused') b+=btn('Resume','green',`resume ${v.name}`);
+    if(v.state!=='stopped') b+=btn('Stop','gray',`stop ${v.name}`);
+    if(v.state==='created'||v.state==='stopped') b+=btn('Delete','red',`delete ${v.name}`);
+    b+=`<button class="gray" onclick="saveTpl('${v.name}')">Save template</button>`;
+    return `<div class="vm ${v.state}"><span class="badge ${v.state}">${v.state}</span><h3>${esc(v.name)}</h3>
+      <div class="spec">${v.vcpu} vCPU &middot; ${v.memory_mb} MB &middot; ${v.disk_gb} GB disk<br>Memory held: <b>${v.memory_reserved?'yes':'no'}</b> &middot; CPU ready ticks: ${v.ready_ticks}</div>
+      <div class="btns">${b}</div></div>`; }).join('') || '<span class="sub">No VMs yet. Create one above.</span>';
+  const names=Object.keys(s.templates);
+  $('tpl').innerHTML=names.map(n=>`<option>${esc(n)}</option>`).join('');
+  $('tpls').innerHTML=names.map(n=>{const t=s.templates[n];return `<span class="tpl"><b>${esc(n)}</b>: ${t.vcpu} vCPU, ${t.memory_mb} MB, ${t.disk_gb} GB</span>`}).join('');
+  // cores
+  const slots=Array(s.cores).fill(null); let i=0; const idx={}; s.vms.forEach((v,k)=>idx[v.name]=k);
+  s.last_tick.filter(t=>t.running).forEach(t=>{ for(let k=0;k<t.vcpu&&i<s.cores;k++) slots[i++]=t.name; });
+  $('cores').innerHTML=slots.map((n,k)=>n?`<div class="core" style="background:${COLORS[idx[n]%COLORS.length]};border-style:solid;border-color:transparent">Core ${k+1}<br>${esc(n)}</div>`:`<div class="core idle">Core ${k+1}<br>idle</div>`).join('');
+  const w=s.last_tick.filter(t=>!t.running);
+  $('waiting').innerHTML = s.last_tick.length ? (w.length ? 'WAITING for a core (CPU ready time): '+w.map(t=>`<span class="wait">${esc(t.name)}</span>`).join('') : 'Every running VM got a core this round.') : 'Run a tick to see which VMs get a core and which wait.';
+}
+fetch('/api/state').then(r=>r.json()).then(s=>{S=s;render();});
+</script></body></html>

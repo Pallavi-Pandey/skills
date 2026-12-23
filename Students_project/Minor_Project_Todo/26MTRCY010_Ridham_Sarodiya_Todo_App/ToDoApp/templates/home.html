@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+    <title>My Todo App</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+
+<body>
+
+
+    <div class="page-background">
+
+
+        <div class="container">
+
+
+            <div class="glass-card home-card">
+
+
+                <!-- LOGO -->
+
+                <div class="logo-circle">
+                    ✓
+                </div>
+
+
+                <!-- TITLE -->
+
+                <h1>
+                    My <span>Todo</span> App
+                </h1>
+
+
+                <!-- DESCRIPTION -->
+
+                <p class="subtitle">
+
+                    Organize your tasks, stay focused,
+                    and keep your work under control
+                    with a simple and secure task manager.
+
+                </p>
+
+
+                <!-- BUTTONS -->
+
+                <div class="button-group">
+
+
+                    <a href="/login" class="btn btn-primary">
+                        Login
+                    </a>
+
+
+                    <a href="/register" class="btn btn-secondary">
+                        Create Account
+                    </a>
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+</body>
+
+</html>

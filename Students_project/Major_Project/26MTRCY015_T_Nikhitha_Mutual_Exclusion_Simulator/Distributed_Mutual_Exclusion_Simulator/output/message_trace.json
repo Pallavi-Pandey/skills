@@ -1,0 +1,2102 @@
+[
+  {
+    "sender": 0,
+    "receiver": "COORDINATOR",
+    "type": "REQUEST",
+    "delay_seconds": 0.0032,
+    "detail": ""
+  },
+  {
+    "sender": "COORDINATOR",
+    "receiver": 0,
+    "type": "GRANT",
+    "delay_seconds": 0.0015,
+    "detail": ""
+  },
+  {
+    "sender": 0,
+    "receiver": "COORDINATOR",
+    "type": "RELEASE",
+    "delay_seconds": 0.0065,
+    "detail": ""
+  },
+  {
+    "sender": 1,
+    "receiver": "COORDINATOR",
+    "type": "REQUEST",
+    "delay_seconds": 0.0007,
+    "detail": ""
+  },
+  {
+    "sender": "COORDINATOR",
+    "receiver": 1,
+    "type": "GRANT",
+    "delay_seconds": 0.0054,
+    "detail": ""
+  },
+  {
+    "sender": 1,
+    "receiver": "COORDINATOR",
+    "type": "RELEASE",
+    "delay_seconds": 0.0037,
+    "detail": ""
+  },
+  {
+    "sender": 2,
+    "receiver": "COORDINATOR",
+    "type": "REQUEST",
+    "delay_seconds": 0.0006,
+    "detail": ""
+  },
+  {
+    "sender": "COORDINATOR",
+    "receiver": 2,
+    "type": "GRANT",
+    "delay_seconds": 0.0051,
+    "detail": ""
+  },
+  {
+    "sender": 2,
+    "receiver": "COORDINATOR",
+    "type": "RELEASE",
+    "delay_seconds": 0.0004,
+    "detail": ""
+  },
+  {
+    "sender": 3,
+    "receiver": "COORDINATOR",
+    "type": "REQUEST",
+    "delay_seconds": 0.0043,
+    "detail": ""
+  },
+  {
+    "sender": "COORDINATOR",
+    "receiver": 3,
+    "type": "GRANT",
+    "delay_seconds": 0.0007,
+    "detail": ""
+  },
+  {
+    "sender": 3,
+    "receiver": "COORDINATOR",
+    "type": "RELEASE",
+    "delay_seconds": 0.0009,
+    "detail": ""
+  },
+  {
+    "sender": 4,
+    "receiver": "COORDINATOR",
+    "type": "REQUEST",
+    "delay_seconds": 0.0042,
+    "detail": ""
+  },
+  {
+    "sender": "COORDINATOR",
+    "receiver": 4,
+    "type": "GRANT",
+    "delay_seconds": 0.0083,
+    "detail": ""
+  },
+  {
+    "sender": 4,
+    "receiver": "COORDINATOR",
+    "type": "RELEASE",
+    "delay_seconds": 0.0012,
+    "detail": ""
+  },
+  {
+    "sender": 0,
+    "receiver": "COORDINATOR",
+    "type": "REQUEST",
+    "delay_seconds": 0.0022,
+    "detail": ""
+  },
+  {
+    "sender": "COORDINATOR",
+    "receiver": 0,
+    "type": "GRANT",
+    "delay_seconds": 0.0063,
+    "detail": ""
+  },
+  {
+    "sender": 0,
+    "receiver": "COORDINATOR",
+    "type": "RELEASE",
+    "delay_seconds": 0.0095,
+    "detail": ""
+  },
+  {
+    "sender": 1,
+    "receiver": "COORDINATOR",
+    "type": "REQUEST",
+    "delay_seconds": 0.0058,
+    "detail": ""
+  },
+  {
+    "sender": "COORDINATOR",
+    "receiver": 1,
+    "type": "GRANT",
+    "delay_seconds": 0.004,
+    "detail": ""
+  },
+  {
+    "sender": 1,
+    "receiver": "COORDINATOR",
+    "type": "RELEASE",
+    "delay_seconds": 0.0098,
+    "detail": ""
+  },
+  {
+    "sender": 2,
+    "receiver": "COORDINATOR",
+    "type": "REQUEST",
+    "delay_seconds": 0.0005,
+    "detail": ""
+  },
+  {
+    "sender": "COORDINATOR",
+    "receiver": 2,
+    "type": "GRANT",
+    "delay_seconds": 0.0086,
+    "detail": ""
+  },
+  {
+    "sender": 2,
+    "receiver": "COORDINATOR",
+    "type": "RELEASE",
+    "delay_seconds": 0.0029,
+    "detail": ""
+  },
+  {
+    "sender": 3,
+    "receiver": "COORDINATOR",
+    "type": "REQUEST",
+    "delay_seconds": 0.0014,
+    "detail": ""
+  },
+  {
+    "sender": "COORDINATOR",
+    "receiver": 3,
+    "type": "GRANT",
+    "delay_seconds": 0.0012,
+    "detail": ""
+  },
+  {
+    "sender": 3,
+    "receiver": "COORDINATOR",
+    "type": "RELEASE",
+    "delay_seconds": 0.0031,
+    "detail": ""
+  },
+  {
+    "sender": 4,
+    "receiver": "COORDINATOR",
+    "type": "REQUEST",
+    "delay_seconds": 0.0082,
+    "detail": ""
+  },
+  {
+    "sender": "COORDINATOR",
+    "receiver": 4,
+    "type": "GRANT",
+    "delay_seconds": 0.0018,
+    "detail": ""
+  },
+  {
+    "sender": 4,
+    "receiver": "COORDINATOR",
+    "type": "RELEASE",
+    "delay_seconds": 0.0058,
+    "detail": ""
+  },
+  {
+    "sender": 0,
+    "receiver": "COORDINATOR",
+    "type": "REQUEST",
+    "delay_seconds": 0.0064,
+    "detail": ""
+  },
+  {
+    "sender": "COORDINATOR",
+    "receiver": 0,
+    "type": "GRANT",
+    "delay_seconds": 0.0037,
+    "detail": ""
+  },
+  {
+    "sender": 0,
+    "receiver": "COORDINATOR",
+    "type": "RELEASE",
+    "delay_seconds": 0.0055,
+    "detail": ""
+  },
+  {
+    "sender": 1,
+    "receiver": "COORDINATOR",
+    "type": "REQUEST",
+    "delay_seconds": 0.0006,
+    "detail": ""
+  },
+  {
+    "sender": "COORDINATOR",
+    "receiver": 1,
+    "type": "GRANT",
+    "delay_seconds": 0.0006,
+    "detail": ""
+  },
+  {
+    "sender": 1,
+    "receiver": "COORDINATOR",
+    "type": "RELEASE",
+    "delay_seconds": 0.0021,
+    "detail": ""
+  },
+  {
+    "sender": 2,
+    "receiver": "COORDINATOR",
+    "type": "REQUEST",
+    "delay_seconds": 0.0068,
+    "detail": ""
+  },
+  {
+    "sender": "COORDINATOR",
+    "receiver": 2,
+    "type": "GRANT",
+    "delay_seconds": 0.0043,
+    "detail": ""
+  },
+  {
+    "sender": 2,
+    "receiver": "COORDINATOR",
+    "type": "RELEASE",
+    "delay_seconds": 0.0031,
+    "detail": ""
+  },
+  {
+    "sender": 3,
+    "receiver": "COORDINATOR",
+    "type": "REQUEST",
+    "delay_seconds": 0.0059,
+    "detail": ""
+  },
+  {
+    "sender": "COORDINATOR",
+    "receiver": 3,
+    "type": "GRANT",
+    "delay_seconds": 0.0045,
+    "detail": ""
+  },
+  {
+    "sender": 3,
+    "receiver": "COORDINATOR",
+    "type": "RELEASE",
+    "delay_seconds": 0.003,
+    "detail": ""
+  },
+  {
+    "sender": 4,
+    "receiver": "COORDINATOR",
+    "type": "REQUEST",
+    "delay_seconds": 0.0079,
+    "detail": ""
+  },
+  {
+    "sender": "COORDINATOR",
+    "receiver": 4,
+    "type": "GRANT",
+    "delay_seconds": 0.007,
+    "detail": ""
+  },
+  {
+    "sender": 4,
+    "receiver": "COORDINATOR",
+    "type": "RELEASE",
+    "delay_seconds": 0.0024,
+    "detail": ""
+  },
+  {
+    "sender": 0,
+    "receiver": "COORDINATOR",
+    "type": "REQUEST",
+    "delay_seconds": 0.0057,
+    "detail": ""
+  },
+  {
+    "sender": "COORDINATOR",
+    "receiver": 0,
+    "type": "GRANT",
+    "delay_seconds": 0.0053,
+    "detail": ""
+  },
+  {
+    "sender": 0,
+    "receiver": "COORDINATOR",
+    "type": "RELEASE",
+    "delay_seconds": 0.0088,
+    "detail": ""
+  },
+  {
+    "sender": 1,
+    "receiver": "COORDINATOR",
+    "type": "REQUEST",
+    "delay_seconds": 0.0073,
+    "detail": ""
+  },
+  {
+    "sender": "COORDINATOR",
+    "receiver": 1,
+    "type": "GRANT",
+    "delay_seconds": 0.0029,
+    "detail": ""
+  },
+  {
+    "sender": 1,
+    "receiver": "COORDINATOR",
+    "type": "RELEASE",
+    "delay_seconds": 0.0098,
+    "detail": ""
+  },
+  {
+    "sender": 2,
+    "receiver": "COORDINATOR",
+    "type": "REQUEST",
+    "delay_seconds": 0.0012,
+    "detail": ""
+  },
+  {
+    "sender": "COORDINATOR",
+    "receiver": 2,
+    "type": "GRANT",
+    "delay_seconds": 0.0042,
+    "detail": ""
+  },
+  {
+    "sender": 2,
+    "receiver": "COORDINATOR",
+    "type": "RELEASE",
+    "delay_seconds": 0.0076,
+    "detail": ""
+  },
+  {
+    "sender": 3,
+    "receiver": "COORDINATOR",
+    "type": "REQUEST",
+    "delay_seconds": 0.0015,
+    "detail": ""
+  },
+  {
+    "sender": "COORDINATOR",
+    "receiver": 3,
+    "type": "GRANT",
+    "delay_seconds": 0.0049,
+    "detail": ""
+  },
+  {
+    "sender": 3,
+    "receiver": "COORDINATOR",
+    "type": "RELEASE",
+    "delay_seconds": 0.0004,
+    "detail": ""
+  },
+  {
+    "sender": 4,
+    "receiver": "COORDINATOR",
+    "type": "REQUEST",
+    "delay_seconds": 0.0067,
+    "detail": ""
+  },
+  {
+    "sender": "COORDINATOR",
+    "receiver": 4,
+    "type": "GRANT",
+    "delay_seconds": 0.0076,
+    "detail": ""
+  },
+  {
+    "sender": 4,
+    "receiver": "COORDINATOR",
+    "type": "RELEASE",
+    "delay_seconds": 0.0057,
+    "detail": ""
+  },
+  {
+    "sender": 0,
+    "receiver": "COORDINATOR",
+    "type": "REQUEST",
+    "delay_seconds": 0.0088,
+    "detail": ""
+  },
+  {
+    "sender": "COORDINATOR",
+    "receiver": 0,
+    "type": "GRANT",
+    "delay_seconds": 0.0031,
+    "detail": ""
+  },
+  {
+    "sender": 0,
+    "receiver": "COORDINATOR",
+    "type": "RELEASE",
+    "delay_seconds": 0.007,
+    "detail": ""
+  },
+  {
+    "sender": 1,
+    "receiver": "COORDINATOR",
+    "type": "REQUEST",
+    "delay_seconds": 0.0059,
+    "detail": ""
+  },
+  {
+    "sender": "COORDINATOR",
+    "receiver": 1,
+    "type": "GRANT",
+    "delay_seconds": 0.0058,
+    "detail": ""
+  },
+  {
+    "sender": 1,
+    "receiver": "COORDINATOR",
+    "type": "RELEASE",
+    "delay_seconds": 0.0046,
+    "detail": ""
+  },
+  {
+    "sender": 2,
+    "receiver": "COORDINATOR",
+    "type": "REQUEST",
+    "delay_seconds": 0.0084,
+    "detail": ""
+  },
+  {
+    "sender": "COORDINATOR",
+    "receiver": 2,
+    "type": "GRANT",
+    "delay_seconds": 0.0094,
+    "detail": ""
+  },
+  {
+    "sender": 2,
+    "receiver": "COORDINATOR",
+    "type": "RELEASE",
+    "delay_seconds": 0.0047,
+    "detail": ""
+  },
+  {
+    "sender": 3,
+    "receiver": "COORDINATOR",
+    "type": "REQUEST",
+    "delay_seconds": 0.0066,
+    "detail": ""
+  },
+  {
+    "sender": "COORDINATOR",
+    "receiver": 3,
+    "type": "GRANT",
+    "delay_seconds": 0.0006,
+    "detail": ""
+  },
+  {
+    "sender": 3,
+    "receiver": "COORDINATOR",
+    "type": "RELEASE",
+    "delay_seconds": 0.007,
+    "detail": ""
+  },
+  {
+    "sender": 4,
+    "receiver": "COORDINATOR",
+    "type": "REQUEST",
+    "delay_seconds": 0.0065,
+    "detail": ""
+  },
+  {
+    "sender": "COORDINATOR",
+    "receiver": 4,
+    "type": "GRANT",
+    "delay_seconds": 0.0099,
+    "detail": ""
+  },
+  {
+    "sender": 4,
+    "receiver": "COORDINATOR",
+    "type": "RELEASE",
+    "delay_seconds": 0.0082,
+    "detail": ""
+  },
+  {
+    "sender": 0,
+    "receiver": "COORDINATOR",
+    "type": "REQUEST",
+    "delay_seconds": 0.0028,
+    "detail": ""
+  },
+  {
+    "sender": "COORDINATOR",
+    "receiver": 0,
+    "type": "GRANT",
+    "delay_seconds": 0.0039,
+    "detail": ""
+  },
+  {
+    "sender": 0,
+    "receiver": "COORDINATOR",
+    "type": "RELEASE",
+    "delay_seconds": 0.0067,
+    "detail": ""
+  },
+  {
+    "sender": 1,
+    "receiver": "COORDINATOR",
+    "type": "REQUEST",
+    "delay_seconds": 0.0002,
+    "detail": ""
+  },
+  {
+    "sender": "COORDINATOR",
+    "receiver": 1,
+    "type": "GRANT",
+    "delay_seconds": 0.0046,
+    "detail": ""
+  },
+  {
+    "sender": 1,
+    "receiver": "COORDINATOR",
+    "type": "RELEASE",
+    "delay_seconds": 0.0017,
+    "detail": ""
+  },
+  {
+    "sender": 2,
+    "receiver": "COORDINATOR",
+    "type": "REQUEST",
+    "delay_seconds": 0.0012,
+    "detail": ""
+  },
+  {
+    "sender": "COORDINATOR",
+    "receiver": 2,
+    "type": "GRANT",
+    "delay_seconds": 0.0006,
+    "detail": ""
+  },
+  {
+    "sender": 2,
+    "receiver": "COORDINATOR",
+    "type": "RELEASE",
+    "delay_seconds": 0.0077,
+    "detail": ""
+  },
+  {
+    "sender": 3,
+    "receiver": "COORDINATOR",
+    "type": "REQUEST",
+    "delay_seconds": 0.0013,
+    "detail": ""
+  },
+  {
+    "sender": "COORDINATOR",
+    "receiver": 3,
+    "type": "GRANT",
+    "delay_seconds": 0.0025,
+    "detail": ""
+  },
+  {
+    "sender": 3,
+    "receiver": "COORDINATOR",
+    "type": "RELEASE",
+    "delay_seconds": 0.0039,
+    "detail": ""
+  },
+  {
+    "sender": 4,
+    "receiver": "COORDINATOR",
+    "type": "REQUEST",
+    "delay_seconds": 0.0087,
+    "detail": ""
+  },
+  {
+    "sender": "COORDINATOR",
+    "receiver": 4,
+    "type": "GRANT",
+    "delay_seconds": 0.0008,
+    "detail": ""
+  },
+  {
+    "sender": 4,
+    "receiver": "COORDINATOR",
+    "type": "RELEASE",
+    "delay_seconds": 0.0045,
+    "detail": ""
+  },
+  {
+    "sender": 0,
+    "receiver": "COORDINATOR",
+    "type": "REQUEST",
+    "delay_seconds": 0.0055,
+    "detail": ""
+  },
+  {
+    "sender": "COORDINATOR",
+    "receiver": 0,
+    "type": "GRANT",
+    "delay_seconds": 0.0088,
+    "detail": ""
+  },
+  {
+    "sender": 0,
+    "receiver": "COORDINATOR",
+    "type": "RELEASE",
+    "delay_seconds": 0.0082,
+    "detail": ""
+  },
+  {
+    "sender": 1,
+    "receiver": "COORDINATOR",
+    "type": "REQUEST",
+    "delay_seconds": 0.0086,
+    "detail": ""
+  },
+  {
+    "sender": "COORDINATOR",
+    "receiver": 1,
+    "type": "GRANT",
+    "delay_seconds": 0.0028,
+    "detail": ""
+  },
+  {
+    "sender": 1,
+    "receiver": "COORDINATOR",
+    "type": "RELEASE",
+    "delay_seconds": 0.0042,
+    "detail": ""
+  },
+  {
+    "sender": 2,
+    "receiver": "COORDINATOR",
+    "type": "REQUEST",
+    "delay_seconds": 0.0036,
+    "detail": ""
+  },
+  {
+    "sender": "COORDINATOR",
+    "receiver": 2,
+    "type": "GRANT",
+    "delay_seconds": 0.0088,
+    "detail": ""
+  },
+  {
+    "sender": 2,
+    "receiver": "COORDINATOR",
+    "type": "RELEASE",
+    "delay_seconds": 0.0096,
+    "detail": ""
+  },
+  {
+    "sender": 3,
+    "receiver": "COORDINATOR",
+    "type": "REQUEST",
+    "delay_seconds": 0.0015,
+    "detail": ""
+  },
+  {
+    "sender": "COORDINATOR",
+    "receiver": 3,
+    "type": "GRANT",
+    "delay_seconds": 0.0018,
+    "detail": ""
+  },
+  {
+    "sender": 3,
+    "receiver": "COORDINATOR",
+    "type": "RELEASE",
+    "delay_seconds": 0.0023,
+    "detail": ""
+  },
+  {
+    "sender": 4,
+    "receiver": "COORDINATOR",
+    "type": "REQUEST",
+    "delay_seconds": 0.0023,
+    "detail": ""
+  },
+  {
+    "sender": "COORDINATOR",
+    "receiver": 4,
+    "type": "GRANT",
+    "delay_seconds": 0.0048,
+    "detail": ""
+  },
+  {
+    "sender": 4,
+    "receiver": "COORDINATOR",
+    "type": "RELEASE",
+    "delay_seconds": 0.0059,
+    "detail": ""
+  },
+  {
+    "sender": 0,
+    "receiver": "COORDINATOR",
+    "type": "REQUEST",
+    "delay_seconds": 0.0026,
+    "detail": ""
+  },
+  {
+    "sender": "COORDINATOR",
+    "receiver": 0,
+    "type": "GRANT",
+    "delay_seconds": 0.0,
+    "detail": ""
+  },
+  {
+    "sender": 0,
+    "receiver": "COORDINATOR",
+    "type": "RELEASE",
+    "delay_seconds": 0.0042,
+    "detail": ""
+  },
+  {
+    "sender": 1,
+    "receiver": "COORDINATOR",
+    "type": "REQUEST",
+    "delay_seconds": 0.0037,
+    "detail": ""
+  },
+  {
+    "sender": "COORDINATOR",
+    "receiver": 1,
+    "type": "GRANT",
+    "delay_seconds": 0.0057,
+    "detail": ""
+  },
+  {
+    "sender": 1,
+    "receiver": "COORDINATOR",
+    "type": "RELEASE",
+    "delay_seconds": 0.0095,
+    "detail": ""
+  },
+  {
+    "sender": 2,
+    "receiver": "COORDINATOR",
+    "type": "REQUEST",
+    "delay_seconds": 0.0069,
+    "detail": ""
+  },
+  {
+    "sender": "COORDINATOR",
+    "receiver": 2,
+    "type": "GRANT",
+    "delay_seconds": 0.0052,
+    "detail": ""
+  },
+  {
+    "sender": 2,
+    "receiver": "COORDINATOR",
+    "type": "RELEASE",
+    "delay_seconds": 0.0062,
+    "detail": ""
+  },
+  {
+    "sender": 3,
+    "receiver": "COORDINATOR",
+    "type": "REQUEST",
+    "delay_seconds": 0.0068,
+    "detail": ""
+  },
+  {
+    "sender": "COORDINATOR",
+    "receiver": 3,
+    "type": "GRANT",
+    "delay_seconds": 0.0005,
+    "detail": ""
+  },
+  {
+    "sender": 3,
+    "receiver": "COORDINATOR",
+    "type": "RELEASE",
+    "delay_seconds": 0.009,
+    "detail": ""
+  },
+  {
+    "sender": 4,
+    "receiver": "COORDINATOR",
+    "type": "REQUEST",
+    "delay_seconds": 0.0078,
+    "detail": ""
+  },
+  {
+    "sender": "COORDINATOR",
+    "receiver": 4,
+    "type": "GRANT",
+    "delay_seconds": 0.0087,
+    "detail": ""
+  },
+  {
+    "sender": 4,
+    "receiver": "COORDINATOR",
+    "type": "RELEASE",
+    "delay_seconds": 0.008,
+    "detail": ""
+  },
+  {
+    "sender": 0,
+    "receiver": "COORDINATOR",
+    "type": "REQUEST",
+    "delay_seconds": 0.0039,
+    "detail": ""
+  },
+  {
+    "sender": "COORDINATOR",
+    "receiver": 0,
+    "type": "GRANT",
+    "delay_seconds": 0.004,
+    "detail": ""
+  },
+  {
+    "sender": 0,
+    "receiver": "COORDINATOR",
+    "type": "RELEASE",
+    "delay_seconds": 0.001,
+    "detail": ""
+  },
+  {
+    "sender": 1,
+    "receiver": "COORDINATOR",
+    "type": "REQUEST",
+    "delay_seconds": 0.0063,
+    "detail": ""
+  },
+  {
+    "sender": "COORDINATOR",
+    "receiver": 1,
+    "type": "GRANT",
+    "delay_seconds": 0.0006,
+    "detail": ""
+  },
+  {
+    "sender": 1,
+    "receiver": "COORDINATOR",
+    "type": "RELEASE",
+    "delay_seconds": 0.0007,
+    "detail": ""
+  },
+  {
+    "sender": 2,
+    "receiver": "COORDINATOR",
+    "type": "REQUEST",
+    "delay_seconds": 0.0021,
+    "detail": ""
+  },
+  {
+    "sender": "COORDINATOR",
+    "receiver": 2,
+    "type": "GRANT",
+    "delay_seconds": 0.0016,
+    "detail": ""
+  },
+  {
+    "sender": 2,
+    "receiver": "COORDINATOR",
+    "type": "RELEASE",
+    "delay_seconds": 0.0034,
+    "detail": ""
+  },
+  {
+    "sender": 3,
+    "receiver": "COORDINATOR",
+    "type": "REQUEST",
+    "delay_seconds": 0.0005,
+    "detail": ""
+  },
+  {
+    "sender": "COORDINATOR",
+    "receiver": 3,
+    "type": "GRANT",
+    "delay_seconds": 0.0,
+    "detail": ""
+  },
+  {
+    "sender": 3,
+    "receiver": "COORDINATOR",
+    "type": "RELEASE",
+    "delay_seconds": 0.0015,
+    "detail": ""
+  },
+  {
+    "sender": 4,
+    "receiver": "COORDINATOR",
+    "type": "REQUEST",
+    "delay_seconds": 0.001,
+    "detail": ""
+  },
+  {
+    "sender": "COORDINATOR",
+    "receiver": 4,
+    "type": "GRANT",
+    "delay_seconds": 0.0036,
+    "detail": ""
+  },
+  {
+    "sender": 4,
+    "receiver": "COORDINATOR",
+    "type": "RELEASE",
+    "delay_seconds": 0.0003,
+    "detail": ""
+  },
+  {
+    "sender": 0,
+    "receiver": "COORDINATOR",
+    "type": "REQUEST",
+    "delay_seconds": 0.0087,
+    "detail": ""
+  },
+  {
+    "sender": "COORDINATOR",
+    "receiver": 0,
+    "type": "GRANT",
+    "delay_seconds": 0.0061,
+    "detail": ""
+  },
+  {
+    "sender": 0,
+    "receiver": "COORDINATOR",
+    "type": "RELEASE",
+    "delay_seconds": 0.0015,
+    "detail": ""
+  },
+  {
+    "sender": 1,
+    "receiver": "COORDINATOR",
+    "type": "REQUEST",
+    "delay_seconds": 0.0025,
+    "detail": ""
+  },
+  {
+    "sender": "COORDINATOR",
+    "receiver": 1,
+    "type": "GRANT",
+    "delay_seconds": 0.0035,
+    "detail": ""
+  },
+  {
+    "sender": 1,
+    "receiver": "COORDINATOR",
+    "type": "RELEASE",
+    "delay_seconds": 0.0036,
+    "detail": ""
+  },
+  {
+    "sender": 2,
+    "receiver": "COORDINATOR",
+    "type": "REQUEST",
+    "delay_seconds": 0.0012,
+    "detail": ""
+  },
+  {
+    "sender": "COORDINATOR",
+    "receiver": 2,
+    "type": "GRANT",
+    "delay_seconds": 0.0085,
+    "detail": ""
+  },
+  {
+    "sender": 2,
+    "receiver": "COORDINATOR",
+    "type": "RELEASE",
+    "delay_seconds": 0.0099,
+    "detail": ""
+  },
+  {
+    "sender": 3,
+    "receiver": "COORDINATOR",
+    "type": "REQUEST",
+    "delay_seconds": 0.0047,
+    "detail": ""
+  },
+  {
+    "sender": "COORDINATOR",
+    "receiver": 3,
+    "type": "GRANT",
+    "delay_seconds": 0.0048,
+    "detail": ""
+  },
+  {
+    "sender": 3,
+    "receiver": "COORDINATOR",
+    "type": "RELEASE",
+    "delay_seconds": 0.0009,
+    "detail": ""
+  },
+  {
+    "sender": 4,
+    "receiver": "COORDINATOR",
+    "type": "REQUEST",
+    "delay_seconds": 0.001,
+    "detail": ""
+  },
+  {
+    "sender": "COORDINATOR",
+    "receiver": 4,
+    "type": "GRANT",
+    "delay_seconds": 0.0034,
+    "detail": ""
+  },
+  {
+    "sender": 4,
+    "receiver": "COORDINATOR",
+    "type": "RELEASE",
+    "delay_seconds": 0.0026,
+    "detail": ""
+  },
+  {
+    "sender": 0,
+    "receiver": "COORDINATOR",
+    "type": "REQUEST",
+    "delay_seconds": 0.0083,
+    "detail": ""
+  },
+  {
+    "sender": "COORDINATOR",
+    "receiver": 0,
+    "type": "GRANT",
+    "delay_seconds": 0.0016,
+    "detail": ""
+  },
+  {
+    "sender": 0,
+    "receiver": "COORDINATOR",
+    "type": "RELEASE",
+    "delay_seconds": 0.0002,
+    "detail": ""
+  },
+  {
+    "sender": 1,
+    "receiver": "COORDINATOR",
+    "type": "REQUEST",
+    "delay_seconds": 0.0095,
+    "detail": ""
+  },
+  {
+    "sender": "COORDINATOR",
+    "receiver": 1,
+    "type": "GRANT",
+    "delay_seconds": 0.0053,
+    "detail": ""
+  },
+  {
+    "sender": 1,
+    "receiver": "COORDINATOR",
+    "type": "RELEASE",
+    "delay_seconds": 0.0015,
+    "detail": ""
+  },
+  {
+    "sender": 2,
+    "receiver": "COORDINATOR",
+    "type": "REQUEST",
+    "delay_seconds": 0.0054,
+    "detail": ""
+  },
+  {
+    "sender": "COORDINATOR",
+    "receiver": 2,
+    "type": "GRANT",
+    "delay_seconds": 0.0003,
+    "detail": ""
+  },
+  {
+    "sender": 2,
+    "receiver": "COORDINATOR",
+    "type": "RELEASE",
+    "delay_seconds": 0.0053,
+    "detail": ""
+  },
+  {
+    "sender": 3,
+    "receiver": "COORDINATOR",
+    "type": "REQUEST",
+    "delay_seconds": 0.0098,
+    "detail": ""
+  },
+  {
+    "sender": "COORDINATOR",
+    "receiver": 3,
+    "type": "GRANT",
+    "delay_seconds": 0.0086,
+    "detail": ""
+  },
+  {
+    "sender": 3,
+    "receiver": "COORDINATOR",
+    "type": "RELEASE",
+    "delay_seconds": 0.007,
+    "detail": ""
+  },
+  {
+    "sender": 4,
+    "receiver": "COORDINATOR",
+    "type": "REQUEST",
+    "delay_seconds": 0.0026,
+    "detail": ""
+  },
+  {
+    "sender": "COORDINATOR",
+    "receiver": 4,
+    "type": "GRANT",
+    "delay_seconds": 0.0037,
+    "detail": ""
+  },
+  {
+    "sender": 4,
+    "receiver": "COORDINATOR",
+    "type": "RELEASE",
+    "delay_seconds": 0.0017,
+    "detail": ""
+  },
+  {
+    "sender": 0,
+    "receiver": "COORDINATOR",
+    "type": "REQUEST",
+    "delay_seconds": 0.0077,
+    "detail": ""
+  },
+  {
+    "sender": "COORDINATOR",
+    "receiver": 0,
+    "type": "GRANT",
+    "delay_seconds": 0.0053,
+    "detail": ""
+  },
+  {
+    "sender": 0,
+    "receiver": "COORDINATOR",
+    "type": "RELEASE",
+    "delay_seconds": 0.0078,
+    "detail": ""
+  },
+  {
+    "sender": 1,
+    "receiver": "COORDINATOR",
+    "type": "REQUEST",
+    "delay_seconds": 0.0033,
+    "detail": ""
+  },
+  {
+    "sender": "COORDINATOR",
+    "receiver": 1,
+    "type": "GRANT",
+    "delay_seconds": 0.0022,
+    "detail": ""
+  },
+  {
+    "sender": 1,
+    "receiver": "COORDINATOR",
+    "type": "RELEASE",
+    "delay_seconds": 0.0081,
+    "detail": ""
+  },
+  {
+    "sender": 2,
+    "receiver": "COORDINATOR",
+    "type": "REQUEST",
+    "delay_seconds": 0.0098,
+    "detail": ""
+  },
+  {
+    "sender": "COORDINATOR",
+    "receiver": 2,
+    "type": "GRANT",
+    "delay_seconds": 0.0085,
+    "detail": ""
+  },
+  {
+    "sender": 2,
+    "receiver": "COORDINATOR",
+    "type": "RELEASE",
+    "delay_seconds": 0.0081,
+    "detail": ""
+  },
+  {
+    "sender": 3,
+    "receiver": "COORDINATOR",
+    "type": "REQUEST",
+    "delay_seconds": 0.0082,
+    "detail": ""
+  },
+  {
+    "sender": "COORDINATOR",
+    "receiver": 3,
+    "type": "GRANT",
+    "delay_seconds": 0.0074,
+    "detail": ""
+  },
+  {
+    "sender": 3,
+    "receiver": "COORDINATOR",
+    "type": "RELEASE",
+    "delay_seconds": 0.0023,
+    "detail": ""
+  },
+  {
+    "sender": 4,
+    "receiver": "COORDINATOR",
+    "type": "REQUEST",
+    "delay_seconds": 0.0052,
+    "detail": ""
+  },
+  {
+    "sender": "COORDINATOR",
+    "receiver": 4,
+    "type": "GRANT",
+    "delay_seconds": 0.0036,
+    "detail": ""
+  },
+  {
+    "sender": 4,
+    "receiver": "COORDINATOR",
+    "type": "RELEASE",
+    "delay_seconds": 0.0003,
+    "detail": ""
+  },
+  {
+    "sender": 0,
+    "receiver": "COORDINATOR",
+    "type": "REQUEST",
+    "delay_seconds": 0.0003,
+    "detail": ""
+  },
+  {
+    "sender": "COORDINATOR",
+    "receiver": 0,
+    "type": "GRANT",
+    "delay_seconds": 0.0028,
+    "detail": ""
+  },
+  {
+    "sender": 0,
+    "receiver": "COORDINATOR",
+    "type": "RELEASE",
+    "delay_seconds": 0.0026,
+    "detail": ""
+  },
+  {
+    "sender": 1,
+    "receiver": "COORDINATOR",
+    "type": "REQUEST",
+    "delay_seconds": 0.0069,
+    "detail": ""
+  },
+  {
+    "sender": "COORDINATOR",
+    "receiver": 1,
+    "type": "GRANT",
+    "delay_seconds": 0.0096,
+    "detail": ""
+  },
+  {
+    "sender": 1,
+    "receiver": "COORDINATOR",
+    "type": "RELEASE",
+    "delay_seconds": 0.0045,
+    "detail": ""
+  },
+  {
+    "sender": 2,
+    "receiver": "COORDINATOR",
+    "type": "REQUEST",
+    "delay_seconds": 0.0094,
+    "detail": ""
+  },
+  {
+    "sender": "COORDINATOR",
+    "receiver": 2,
+    "type": "GRANT",
+    "delay_seconds": 0.0099,
+    "detail": ""
+  },
+  {
+    "sender": 2,
+    "receiver": "COORDINATOR",
+    "type": "RELEASE",
+    "delay_seconds": 0.0096,
+    "detail": ""
+  },
+  {
+    "sender": 3,
+    "receiver": "COORDINATOR",
+    "type": "REQUEST",
+    "delay_seconds": 0.0036,
+    "detail": ""
+  },
+  {
+    "sender": "COORDINATOR",
+    "receiver": 3,
+    "type": "GRANT",
+    "delay_seconds": 0.0022,
+    "detail": ""
+  },
+  {
+    "sender": 3,
+    "receiver": "COORDINATOR",
+    "type": "RELEASE",
+    "delay_seconds": 0.0023,
+    "detail": ""
+  },
+  {
+    "sender": 4,
+    "receiver": "COORDINATOR",
+    "type": "REQUEST",
+    "delay_seconds": 0.002,
+    "detail": ""
+  },
+  {
+    "sender": "COORDINATOR",
+    "receiver": 4,
+    "type": "GRANT",
+    "delay_seconds": 0.002,
+    "detail": ""
+  },
+  {
+    "sender": 4,
+    "receiver": "COORDINATOR",
+    "type": "RELEASE",
+    "delay_seconds": 0.0062,
+    "detail": ""
+  },
+  {
+    "sender": 0,
+    "receiver": "COORDINATOR",
+    "type": "REQUEST",
+    "delay_seconds": 0.009,
+    "detail": ""
+  },
+  {
+    "sender": "COORDINATOR",
+    "receiver": 0,
+    "type": "GRANT",
+    "delay_seconds": 0.0084,
+    "detail": ""
+  },
+  {
+    "sender": 0,
+    "receiver": "COORDINATOR",
+    "type": "RELEASE",
+    "delay_seconds": 0.0048,
+    "detail": ""
+  },
+  {
+    "sender": 1,
+    "receiver": "COORDINATOR",
+    "type": "REQUEST",
+    "delay_seconds": 0.0065,
+    "detail": ""
+  },
+  {
+    "sender": "COORDINATOR",
+    "receiver": 1,
+    "type": "GRANT",
+    "delay_seconds": 0.008,
+    "detail": ""
+  },
+  {
+    "sender": 1,
+    "receiver": "COORDINATOR",
+    "type": "RELEASE",
+    "delay_seconds": 0.0008,
+    "detail": ""
+  },
+  {
+    "sender": 2,
+    "receiver": "COORDINATOR",
+    "type": "REQUEST",
+    "delay_seconds": 0.0066,
+    "detail": ""
+  },
+  {
+    "sender": "COORDINATOR",
+    "receiver": 2,
+    "type": "GRANT",
+    "delay_seconds": 0.0091,
+    "detail": ""
+  },
+  {
+    "sender": 2,
+    "receiver": "COORDINATOR",
+    "type": "RELEASE",
+    "delay_seconds": 0.0078,
+    "detail": ""
+  },
+  {
+    "sender": 3,
+    "receiver": "COORDINATOR",
+    "type": "REQUEST",
+    "delay_seconds": 0.0075,
+    "detail": ""
+  },
+  {
+    "sender": "COORDINATOR",
+    "receiver": 3,
+    "type": "GRANT",
+    "delay_seconds": 0.0048,
+    "detail": ""
+  },
+  {
+    "sender": 3,
+    "receiver": "COORDINATOR",
+    "type": "RELEASE",
+    "delay_seconds": 0.0018,
+    "detail": ""
+  },
+  {
+    "sender": 4,
+    "receiver": "COORDINATOR",
+    "type": "REQUEST",
+    "delay_seconds": 0.0079,
+    "detail": ""
+  },
+  {
+    "sender": "COORDINATOR",
+    "receiver": 4,
+    "type": "GRANT",
+    "delay_seconds": 0.0033,
+    "detail": ""
+  },
+  {
+    "sender": 4,
+    "receiver": "COORDINATOR",
+    "type": "RELEASE",
+    "delay_seconds": 0.008,
+    "detail": ""
+  },
+  {
+    "sender": 0,
+    "receiver": "COORDINATOR",
+    "type": "REQUEST",
+    "delay_seconds": 0.0097,
+    "detail": ""
+  },
+  {
+    "sender": "COORDINATOR",
+    "receiver": 0,
+    "type": "GRANT",
+    "delay_seconds": 0.004,
+    "detail": ""
+  },
+  {
+    "sender": 0,
+    "receiver": "COORDINATOR",
+    "type": "RELEASE",
+    "delay_seconds": 0.004,
+    "detail": ""
+  },
+  {
+    "sender": 1,
+    "receiver": "COORDINATOR",
+    "type": "REQUEST",
+    "delay_seconds": 0.0095,
+    "detail": ""
+  },
+  {
+    "sender": "COORDINATOR",
+    "receiver": 1,
+    "type": "GRANT",
+    "delay_seconds": 0.0072,
+    "detail": ""
+  },
+  {
+    "sender": 1,
+    "receiver": "COORDINATOR",
+    "type": "RELEASE",
+    "delay_seconds": 0.0017,
+    "detail": ""
+  },
+  {
+    "sender": 2,
+    "receiver": "COORDINATOR",
+    "type": "REQUEST",
+    "delay_seconds": 0.0013,
+    "detail": ""
+  },
+  {
+    "sender": "COORDINATOR",
+    "receiver": 2,
+    "type": "GRANT",
+    "delay_seconds": 0.0015,
+    "detail": ""
+  },
+  {
+    "sender": 2,
+    "receiver": "COORDINATOR",
+    "type": "RELEASE",
+    "delay_seconds": 0.009,
+    "detail": ""
+  },
+  {
+    "sender": 3,
+    "receiver": "COORDINATOR",
+    "type": "REQUEST",
+    "delay_seconds": 0.0081,
+    "detail": ""
+  },
+  {
+    "sender": "COORDINATOR",
+    "receiver": 3,
+    "type": "GRANT",
+    "delay_seconds": 0.0015,
+    "detail": ""
+  },
+  {
+    "sender": 3,
+    "receiver": "COORDINATOR",
+    "type": "RELEASE",
+    "delay_seconds": 0.0083,
+    "detail": ""
+  },
+  {
+    "sender": 4,
+    "receiver": "COORDINATOR",
+    "type": "REQUEST",
+    "delay_seconds": 0.0098,
+    "detail": ""
+  },
+  {
+    "sender": "COORDINATOR",
+    "receiver": 4,
+    "type": "GRANT",
+    "delay_seconds": 0.0066,
+    "detail": ""
+  },
+  {
+    "sender": 4,
+    "receiver": "COORDINATOR",
+    "type": "RELEASE",
+    "delay_seconds": 0.0035,
+    "detail": ""
+  },
+  {
+    "sender": 0,
+    "receiver": "COORDINATOR",
+    "type": "REQUEST",
+    "delay_seconds": 0.0055,
+    "detail": ""
+  },
+  {
+    "sender": "COORDINATOR",
+    "receiver": 0,
+    "type": "GRANT",
+    "delay_seconds": 0.0013,
+    "detail": ""
+  },
+  {
+    "sender": 0,
+    "receiver": "COORDINATOR",
+    "type": "RELEASE",
+    "delay_seconds": 0.0001,
+    "detail": ""
+  },
+  {
+    "sender": 1,
+    "receiver": "COORDINATOR",
+    "type": "REQUEST",
+    "delay_seconds": 0.0097,
+    "detail": ""
+  },
+  {
+    "sender": "COORDINATOR",
+    "receiver": 1,
+    "type": "GRANT",
+    "delay_seconds": 0.0065,
+    "detail": ""
+  },
+  {
+    "sender": 1,
+    "receiver": "COORDINATOR",
+    "type": "RELEASE",
+    "delay_seconds": 0.0053,
+    "detail": ""
+  },
+  {
+    "sender": 2,
+    "receiver": "COORDINATOR",
+    "type": "REQUEST",
+    "delay_seconds": 0.0093,
+    "detail": ""
+  },
+  {
+    "sender": "COORDINATOR",
+    "receiver": 2,
+    "type": "GRANT",
+    "delay_seconds": 0.0043,
+    "detail": ""
+  },
+  {
+    "sender": 2,
+    "receiver": "COORDINATOR",
+    "type": "RELEASE",
+    "delay_seconds": 0.0087,
+    "detail": ""
+  },
+  {
+    "sender": 3,
+    "receiver": "COORDINATOR",
+    "type": "REQUEST",
+    "delay_seconds": 0.0083,
+    "detail": ""
+  },
+  {
+    "sender": "COORDINATOR",
+    "receiver": 3,
+    "type": "GRANT",
+    "delay_seconds": 0.0021,
+    "detail": ""
+  },
+  {
+    "sender": 3,
+    "receiver": "COORDINATOR",
+    "type": "RELEASE",
+    "delay_seconds": 0.0025,
+    "detail": ""
+  },
+  {
+    "sender": 4,
+    "receiver": "COORDINATOR",
+    "type": "REQUEST",
+    "delay_seconds": 0.0029,
+    "detail": ""
+  },
+  {
+    "sender": "COORDINATOR",
+    "receiver": 4,
+    "type": "GRANT",
+    "delay_seconds": 0.0024,
+    "detail": ""
+  },
+  {
+    "sender": 4,
+    "receiver": "COORDINATOR",
+    "type": "RELEASE",
+    "delay_seconds": 0.0059,
+    "detail": ""
+  },
+  {
+    "sender": 0,
+    "receiver": "COORDINATOR",
+    "type": "REQUEST",
+    "delay_seconds": 0.0026,
+    "detail": ""
+  },
+  {
+    "sender": "COORDINATOR",
+    "receiver": 0,
+    "type": "GRANT",
+    "delay_seconds": 0.0042,
+    "detail": ""
+  },
+  {
+    "sender": 0,
+    "receiver": "COORDINATOR",
+    "type": "RELEASE",
+    "delay_seconds": 0.0013,
+    "detail": ""
+  },
+  {
+    "sender": 1,
+    "receiver": "COORDINATOR",
+    "type": "REQUEST",
+    "delay_seconds": 0.0091,
+    "detail": ""
+  },
+  {
+    "sender": "COORDINATOR",
+    "receiver": 1,
+    "type": "GRANT",
+    "delay_seconds": 0.0035,
+    "detail": ""
+  },
+  {
+    "sender": 1,
+    "receiver": "COORDINATOR",
+    "type": "RELEASE",
+    "delay_seconds": 0.0046,
+    "detail": ""
+  },
+  {
+    "sender": 2,
+    "receiver": "COORDINATOR",
+    "type": "REQUEST",
+    "delay_seconds": 0.0058,
+    "detail": ""
+  },
+  {
+    "sender": "COORDINATOR",
+    "receiver": 2,
+    "type": "GRANT",
+    "delay_seconds": 0.009,
+    "detail": ""
+  },
+  {
+    "sender": 2,
+    "receiver": "COORDINATOR",
+    "type": "RELEASE",
+    "delay_seconds": 0.0042,
+    "detail": ""
+  },
+  {
+    "sender": 3,
+    "receiver": "COORDINATOR",
+    "type": "REQUEST",
+    "delay_seconds": 0.0092,
+    "detail": ""
+  },
+  {
+    "sender": "COORDINATOR",
+    "receiver": 3,
+    "type": "GRANT",
+    "delay_seconds": 0.005,
+    "detail": ""
+  },
+  {
+    "sender": 3,
+    "receiver": "COORDINATOR",
+    "type": "RELEASE",
+    "delay_seconds": 0.0053,
+    "detail": ""
+  },
+  {
+    "sender": 4,
+    "receiver": "COORDINATOR",
+    "type": "REQUEST",
+    "delay_seconds": 0.0052,
+    "detail": ""
+  },
+  {
+    "sender": "COORDINATOR",
+    "receiver": 4,
+    "type": "GRANT",
+    "delay_seconds": 0.0002,
+    "detail": ""
+  },
+  {
+    "sender": 4,
+    "receiver": "COORDINATOR",
+    "type": "RELEASE",
+    "delay_seconds": 0.0044,
+    "detail": ""
+  },
+  {
+    "sender": 0,
+    "receiver": "COORDINATOR",
+    "type": "REQUEST",
+    "delay_seconds": 0.0018,
+    "detail": ""
+  },
+  {
+    "sender": "COORDINATOR",
+    "receiver": 0,
+    "type": "GRANT",
+    "delay_seconds": 0.0,
+    "detail": ""
+  },
+  {
+    "sender": 0,
+    "receiver": "COORDINATOR",
+    "type": "RELEASE",
+    "delay_seconds": 0.008,
+    "detail": ""
+  },
+  {
+    "sender": 1,
+    "receiver": "COORDINATOR",
+    "type": "REQUEST",
+    "delay_seconds": 0.0017,
+    "detail": ""
+  },
+  {
+    "sender": "COORDINATOR",
+    "receiver": 1,
+    "type": "GRANT",
+    "delay_seconds": 0.0047,
+    "detail": ""
+  },
+  {
+    "sender": 1,
+    "receiver": "COORDINATOR",
+    "type": "RELEASE",
+    "delay_seconds": 0.0073,
+    "detail": ""
+  },
+  {
+    "sender": 2,
+    "receiver": "COORDINATOR",
+    "type": "REQUEST",
+    "delay_seconds": 0.0056,
+    "detail": ""
+  },
+  {
+    "sender": "COORDINATOR",
+    "receiver": 2,
+    "type": "GRANT",
+    "delay_seconds": 0.0033,
+    "detail": ""
+  },
+  {
+    "sender": 2,
+    "receiver": "COORDINATOR",
+    "type": "RELEASE",
+    "delay_seconds": 0.0052,
+    "detail": ""
+  },
+  {
+    "sender": 3,
+    "receiver": "COORDINATOR",
+    "type": "REQUEST",
+    "delay_seconds": 0.0056,
+    "detail": ""
+  },
+  {
+    "sender": "COORDINATOR",
+    "receiver": 3,
+    "type": "GRANT",
+    "delay_seconds": 0.0078,
+    "detail": ""
+  },
+  {
+    "sender": 3,
+    "receiver": "COORDINATOR",
+    "type": "RELEASE",
+    "delay_seconds": 0.0011,
+    "detail": ""
+  },
+  {
+    "sender": 4,
+    "receiver": "COORDINATOR",
+    "type": "REQUEST",
+    "delay_seconds": 0.0056,
+    "detail": ""
+  },
+  {
+    "sender": "COORDINATOR",
+    "receiver": 4,
+    "type": "GRANT",
+    "delay_seconds": 0.0025,
+    "detail": ""
+  },
+  {
+    "sender": 4,
+    "receiver": "COORDINATOR",
+    "type": "RELEASE",
+    "delay_seconds": 0.0028,
+    "detail": ""
+  },
+  {
+    "sender": 0,
+    "receiver": "COORDINATOR",
+    "type": "REQUEST",
+    "delay_seconds": 0.0077,
+    "detail": ""
+  },
+  {
+    "sender": "COORDINATOR",
+    "receiver": 0,
+    "type": "GRANT",
+    "delay_seconds": 0.0051,
+    "detail": ""
+  },
+  {
+    "sender": 0,
+    "receiver": "COORDINATOR",
+    "type": "RELEASE",
+    "delay_seconds": 0.0056,
+    "detail": ""
+  },
+  {
+    "sender": 1,
+    "receiver": "COORDINATOR",
+    "type": "REQUEST",
+    "delay_seconds": 0.0076,
+    "detail": ""
+  },
+  {
+    "sender": "COORDINATOR",
+    "receiver": 1,
+    "type": "GRANT",
+    "delay_seconds": 0.0091,
+    "detail": ""
+  },
+  {
+    "sender": 1,
+    "receiver": "COORDINATOR",
+    "type": "RELEASE",
+    "delay_seconds": 0.0044,
+    "detail": ""
+  },
+  {
+    "sender": 2,
+    "receiver": "COORDINATOR",
+    "type": "REQUEST",
+    "delay_seconds": 0.0061,
+    "detail": ""
+  },
+  {
+    "sender": "COORDINATOR",
+    "receiver": 2,
+    "type": "GRANT",
+    "delay_seconds": 0.0051,
+    "detail": ""
+  },
+  {
+    "sender": 2,
+    "receiver": "COORDINATOR",
+    "type": "RELEASE",
+    "delay_seconds": 0.0051,
+    "detail": ""
+  },
+  {
+    "sender": 3,
+    "receiver": "COORDINATOR",
+    "type": "REQUEST",
+    "delay_seconds": 0.0069,
+    "detail": ""
+  },
+  {
+    "sender": "COORDINATOR",
+    "receiver": 3,
+    "type": "GRANT",
+    "delay_seconds": 0.0045,
+    "detail": ""
+  },
+  {
+    "sender": 3,
+    "receiver": "COORDINATOR",
+    "type": "RELEASE",
+    "delay_seconds": 0.0053,
+    "detail": ""
+  },
+  {
+    "sender": 4,
+    "receiver": "COORDINATOR",
+    "type": "REQUEST",
+    "delay_seconds": 0.0048,
+    "detail": ""
+  },
+  {
+    "sender": "COORDINATOR",
+    "receiver": 4,
+    "type": "GRANT",
+    "delay_seconds": 0.0094,
+    "detail": ""
+  },
+  {
+    "sender": 4,
+    "receiver": "COORDINATOR",
+    "type": "RELEASE",
+    "delay_seconds": 0.007,
+    "detail": ""
+  },
+  {
+    "sender": 0,
+    "receiver": "COORDINATOR",
+    "type": "REQUEST",
+    "delay_seconds": 0.0088,
+    "detail": ""
+  },
+  {
+    "sender": "COORDINATOR",
+    "receiver": 0,
+    "type": "GRANT",
+    "delay_seconds": 0.0094,
+    "detail": ""
+  },
+  {
+    "sender": 0,
+    "receiver": "COORDINATOR",
+    "type": "RELEASE",
+    "delay_seconds": 0.0026,
+    "detail": ""
+  },
+  {
+    "sender": 1,
+    "receiver": "COORDINATOR",
+    "type": "REQUEST",
+    "delay_seconds": 0.0056,
+    "detail": ""
+  },
+  {
+    "sender": "COORDINATOR",
+    "receiver": 1,
+    "type": "GRANT",
+    "delay_seconds": 0.0094,
+    "detail": ""
+  },
+  {
+    "sender": 1,
+    "receiver": "COORDINATOR",
+    "type": "RELEASE",
+    "delay_seconds": 0.0084,
+    "detail": ""
+  },
+  {
+    "sender": 2,
+    "receiver": "COORDINATOR",
+    "type": "REQUEST",
+    "delay_seconds": 0.0014,
+    "detail": ""
+  },
+  {
+    "sender": "COORDINATOR",
+    "receiver": 2,
+    "type": "GRANT",
+    "delay_seconds": 0.0012,
+    "detail": ""
+  },
+  {
+    "sender": 2,
+    "receiver": "COORDINATOR",
+    "type": "RELEASE",
+    "delay_seconds": 0.0044,
+    "detail": ""
+  },
+  {
+    "sender": 3,
+    "receiver": "COORDINATOR",
+    "type": "REQUEST",
+    "delay_seconds": 0.0007,
+    "detail": ""
+  },
+  {
+    "sender": "COORDINATOR",
+    "receiver": 3,
+    "type": "GRANT",
+    "delay_seconds": 0.0024,
+    "detail": ""
+  },
+  {
+    "sender": 3,
+    "receiver": "COORDINATOR",
+    "type": "RELEASE",
+    "delay_seconds": 0.0007,
+    "detail": ""
+  },
+  {
+    "sender": 4,
+    "receiver": "COORDINATOR",
+    "type": "REQUEST",
+    "delay_seconds": 0.0067,
+    "detail": ""
+  },
+  {
+    "sender": "COORDINATOR",
+    "receiver": 4,
+    "type": "GRANT",
+    "delay_seconds": 0.0078,
+    "detail": ""
+  },
+  {
+    "sender": 4,
+    "receiver": "COORDINATOR",
+    "type": "RELEASE",
+    "delay_seconds": 0.009,
+    "detail": ""
+  }
+]

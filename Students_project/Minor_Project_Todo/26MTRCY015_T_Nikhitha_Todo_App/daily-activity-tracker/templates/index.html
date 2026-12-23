@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daily Activity Tracker</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="shell">
+    <header class="top">
+      <div>
+        <p class="eyebrow">PLAN • TRACK • COMPLETE</p>
+        <h1>My Daily To‑Do List</h1>
+        <p class="sub">A little progress every day adds up.</p>
+      </div>
+      <div class="date-card">
+        <label for="taskDate">Track date</label>
+        <input id="taskDate" type="date">
+      </div>
+    </header>
+
+    <section class="stats" aria-label="Daily progress">
+      <article class="stat"><span>Total activities</span><strong id="totalCount">0</strong></article>
+      <article class="stat"><span>Completed</span><strong id="completedCount">0</strong></article>
+      <article class="stat"><span>Pending</span><strong id="pendingCount">0</strong></article>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <div><p class="eyebrow">NEW ACTIVITY</p><h2>Add to your day</h2></div>
+      </div>
+      <form id="activityForm">
+        <div class="form-grid">
+          <div class="field wide">
+            <label for="title">Activity</label>
+            <input id="title" maxlength="120" placeholder="e.g. Complete Python practice" required>
+          </div>
+          <div class="field">
+            <label for="category">Category</label>
+            <select id="category">
+              <option>Study</option><option>Work</option><option>Health</option>
+              <option>Personal</option><option>Other</option>
+            </select>
+          </div>
+          <div class="field wide">
+            <label for="notes">Notes (optional)</label>
+            <input id="notes" maxlength="300" placeholder="Add a small reminder or detail">
+          </div>
+        </div>
+        <button class="primary" type="submit">+ Add activity</button>
+        <p id="formMessage" class="message" role="status"></p>
+      </form>
+    </section>
+
+    <section class="panel list-panel">
+      <div class="list-heading">
+        <div><p class="eyebrow">YOUR PLAN</p><h2>Activities</h2></div>
+        <span id="dayLabel" class="day-label"></span>
+      </div>
+      <div id="activityList" class="activity-list"></div>
+      <div id="emptyState" class="empty">No activities for this date yet. Add one above to get started.</div>
+    </section>
+    <footer>Daily Activity Tracker <span>•</span> Your progress is saved on this device.</footer>
+  </main>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

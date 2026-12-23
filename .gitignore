@@ -26,3 +26,7 @@ dist/
 # Student submissions: keep the source, skip original zips and databases (login details)
 Students_project/**/*.zip
 Students_project/**/*.db
+# Videos over GitHub's 100 MB limit: students share a Drive link in the report instead
+Students_project/Major_Project/26MTRCY015_T_Nikhitha_Mutual_Exclusion_Simulator/Demo_Video.mp4
+Students_project/Major_Project/26MTRCY018_Vineeth_S_K_Chat_Server/Demo_Video.mp4
+Closing_Checklist_Docs/

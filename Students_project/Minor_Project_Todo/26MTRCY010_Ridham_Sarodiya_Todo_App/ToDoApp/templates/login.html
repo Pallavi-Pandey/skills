@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login - Todo App</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+
+<body>
+
+    <div class="page-background">
+
+        <div class="container">
+
+            <div class="glass-card auth-card">
+
+
+                <!-- LOGO -->
+
+                <div class="logo-circle">
+                    ✓
+                </div>
+
+
+                <!-- TITLE -->
+
+                <h1>
+                    Welcome <span>Back</span>
+                </h1>
+
+                <p class="subtitle">
+                    Login to manage your tasks.
+                </p>
+
+
+                <!-- ERROR MESSAGE -->
+
+                {% if error_message %}
+
+                <div class="error-message">
+
+                    {{ error_message }}
+
+                </div>
+
+                {% endif %}
+
+
+                <!-- LOGIN FORM -->
+
+                <form method="POST" action="/login">
+
+
+                    <!-- USERNAME -->
+
+                    <div class="form-group">
+
+                        <label>
+                            Username
+                        </label>
+
+                        <input type="text" name="username" class="form-input" placeholder="Enter your username"
+                            required>
+
+                    </div>
+
+
+                    <!-- PASSWORD -->
+
+                    <div class="form-group">
+
+                        <label>
+                            Password
+                        </label>
+
+                        <input type="password" name="password" class="form-input" placeholder="Enter your password"
+                            required>
+
+                    </div>
+
+
+                    <!-- LOGIN BUTTON -->
+
+                    <button type="submit" class="btn btn-primary full-width" {% if cooldown_remaining %} disabled {%
+                        endif %}>
+
+                        {% if cooldown_remaining %}
+
+                        Wait {{ cooldown_remaining }}s
+
+                        {% else %}
+
+                        Login
+
+                        {% endif %}
+
+                    </button>
+
+                </form>
+
+
+                <!-- REGISTER -->
+
+                <p class="bottom-text">
+
+                    Don't have an account?
+
+                    <a href="/register">
+                        Create Account
+                    </a>
+
+                </p>
+
+
+                <!-- HOME -->
+
+                <a href="/" class="back-link">
+                    ← Back to Home
+                </a>
+
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    {% if cooldown_remaining %}
+
+    <script>
+
+        let remainingTime = { cooldown_remaining };
+
+        const loginButton =
+            document.querySelector(
+                ".btn-primary"
+            );
+
+
+        const timer = setInterval(
+            function () {
+
+                remainingTime--;
+
+                if (remainingTime <= 0) {
+
+                    clearInterval(timer);
+
+                    loginButton.disabled = false;
+
+                    loginButton.innerText = "Login";
+
+                    return;
+                }
+
+
+                loginButton.innerText =
+                    "Wait " +
+                    remainingTime +
+                    "s";
+
+            },
+            1000
+        );
+
+    </script>
+
+    {% endif %}
+
+
+</body>
+
+</html>

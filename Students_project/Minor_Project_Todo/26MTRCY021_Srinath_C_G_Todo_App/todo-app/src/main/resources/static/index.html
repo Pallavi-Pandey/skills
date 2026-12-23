@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo Application</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>My Todo Application</h1>
+    <p class="subtitle">Manage your daily tasks</p>
+
+    <div class="todo-form">
+
+        <input type="hidden" id="todoId">
+
+        <input type="text" id="title"
+               placeholder="Enter task title">
+
+        <textarea id="description"
+                  placeholder="Enter task description"></textarea>
+
+        <input type="date" id="dueDate">
+
+        <select id="status">
+            <option value="PENDING">Pending</option>
+            <option value="IN_PROGRESS">In Progress</option>
+            <option value="COMPLETED">Completed</option>
+        </select>
+
+        <button onclick="saveTodo()" id="saveBtn">
+            Add Todo
+        </button>
+
+        <button onclick="resetForm()" class="cancel-btn">
+            Clear
+        </button>
+
+    </div>
+
+    <h2>My Tasks</h2>
+
+    <div id="todoList" class="todo-list">
+        Loading tasks...
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
