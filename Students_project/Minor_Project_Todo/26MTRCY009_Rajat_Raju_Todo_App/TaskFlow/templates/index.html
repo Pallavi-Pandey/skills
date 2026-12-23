@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TaskFlow · {{view}}</title><link rel="stylesheet" href="./static/style.css">
+</head>
+<body>
+{% macro fields(t) %}
+<input type="hidden" name="csrf" value="{{token}}">
+{% if t %}<input type="hidden" name="id" value="{{t.id}}"><input type="hidden" name="revision" value="{{t.revision}}">{% endif %}
+{% endmacro %}
+{% macro card(t) %}
+<article>
+<div class="row"><b class="badge {{t.priority}}">{{t.priority}}</b><small>{{t.project}}</small></div>
+<h3>{{t.title}}</h3>
+{% if t.notes %}<p>{{t.notes}}</p>{% endif %}
+{% if t['items'] %}
+<details open><summary>Checklist · {{t.checked}}/{{t['items']|length}}</summary>
+{% for label,done in t['items'] %}
+<form method="post">{{fields(t)}}<input type="hidden" name="index" value="{{loop.index0}}">
+<button class="check" name="action" value="check" aria-pressed="{{'true' if done else 'false'}}" {% if t.deleted or t.state=='Done' %}disabled{% endif %}><span>{{'✓' if done else ''}}</span>{{label}}</button></form>
+{% endfor %}</details>
+{% endif %}
+<div class="meta {{'late' if t.late else ''}}">{{'Overdue · ' if t.late else ''}}{{t.when}}{% if t.cadence %} · {{'Daily' if t.cadence==1 else 'Weekly'}}{% endif %}</div>
+<form class="actions" method="post">{{fields(t)}}
+{% if t.deleted %}
+<button name="action" value="restore">Restore</button>
+<details><summary>Delete forever</summary><label><input type="checkbox" name="confirm" value="yes"> Confirm removal</label><button name="action" value="purge">Delete permanently</button></details>
+{% else %}
+{% if t.state!='Done' %}
+<button name="action" value="{{'In progress' if t.state=='To do' else 'To do'}}">{{'Start' if t.state=='To do' else 'To do'}}</button>
+<button name="action" value="Done" {% if t.checked<t['items']|length %}disabled title="Finish the checklist first"{% endif %}>Done</button>
+<a href="./?edit={{t.id}}">Edit</a>
+{% else %}<button name="action" value="To do">Reopen</button>{% endif %}
+<button class="trash" name="action" value="trash">Trash</button>
+{% endif %}</form></article>
+{% endmacro %}
+<header><div class="wrap row"><a href="./" class="brand"><span>✓</span> TaskFlow</a><div class="row"><a href="./?export=1" download="TaskFlow.csv">Export CSV</a><a class="primary" href="./?new=1">＋ New task</a></div></div></header>
+<main class="wrap">
+{% if edit or adding %}
+<section class="panel"><small>PERSONAL WORKSPACE</small><h1>{{'Edit task' if edit else 'New task'}}</h1>
+<form method="post" action="./">{{fields(edit)}}
+<label>Task title<input name="title" maxlength="120" required autofocus placeholder="What needs to be done?" value="{{edit.title if edit else ''}}"></label>
+<div class="pair">
+<label>Project<input name="project" list="projects" maxlength="30" placeholder="Personal" value="{{edit.project if edit else ''}}"></label>
+<datalist id="projects">{% for v in projects %}<option value="{{v}}">{% endfor %}</datalist>
+<label>Priority<select name="priority">{% for v in priorities %}<option {{'selected' if (edit.priority if edit else 'Medium')==v}}>{{v}}</option>{% endfor %}</select></label>
+<label>Due date<input type="date" name="due" max="9998-12-31" value="{{(edit.due or '') if edit else day}}"></label>
+<label>Repeat<select name="cadence">{% for value,name in [(0,'Never'),(1,'Daily'),(7,'Weekly')] %}<option value="{{value}}" {{'selected' if edit and edit.cadence==value}}>{{name}}</option>{% endfor %}</select></label>
+</div>
+<label>Notes<textarea name="notes" maxlength="1500" placeholder="Add context or a reminder">{{edit.notes if edit else ''}}</textarea></label>
+<label>Checklist <small>One per line · [x] marks a finished item</small><textarea name="checks" maxlength="3000" rows="3" placeholder="Add up to 20 steps">{% if edit %}{% for label,done in edit['items'] %}{{'[x] ' if done else ''}}{{label}}{{'\n' if not loop.last}}{% endfor %}{% endif %}</textarea></label>
+<div class="row"><a href="./">Cancel</a><button class="primary" name="action" value="{{'edit' if edit else 'create'}}">{{'Save changes' if edit else 'Create task'}}</button></div>
+</form></section>
+{% else %}
+<div class="row hero"><div><small>{{now}}</small><h1>My workspace</h1></div>
+<div class="progress"><div class="row"><b>{{counts.Completed}} of {{total}} complete</b><span class="late">{{overdue}} overdue</span></div><progress aria-label="Completed tasks" max="{{total or 1}}" value="{{counts.Completed}}"></progress></div></div>
+<nav>{% for v,count in counts['items']() %}<a href="./?view={{v}}" {% if v==view %}aria-current="page"{% endif %}>{{v}} <span>{{count}}</span></a>{% endfor %}</nav>
+<form class="filters" method="get" action="./"><input type="hidden" name="view" value="{{view}}">
+<input type="search" aria-label="Search tasks" name="q" placeholder="Search tasks, notes or checklist…" value="{{query}}">
+<select aria-label="Filter project" name="project"><option value="">All projects</option>{% for v in projects %}<option {{'selected' if project==v}}>{{v}}</option>{% endfor %}</select>
+<select aria-label="Filter priority" name="priority"><option value="">All priorities</option>{% for v in priorities %}<option {{'selected' if priority==v}}>{{v}}</option>{% endfor %}</select>
+<button>Filter</button>{% if query or project or priority %}<a href="./?view={{view}}">Clear</a>{% endif %}</form>
+{% if view=='Today' %}<p>Open tasks due today and earlier.</p>{% endif %}
+{% if not tasks %}<section class="empty"><h2>{{'Plan your first task' if not total and view=='Board' else 'No tasks in this view'}}</h2><p>{{'Give it a project, a deadline and a checklist.' if not total and view=='Board' else 'Check another view or change your filters.'}}</p><a class="primary" href="./?new=1">＋ New task</a></section>
+{% elif view=='Board' %}<div class="board">{% for state in states %}
+{% set group=tasks|selectattr('state','equalto',state)|list %}
+<section class="lane"><h2><i></i>{{state}} <span>{{group|length}}</span></h2>{% for t in group %}{{card(t)}}{% else %}<div class="quiet">No tasks here</div>{% endfor %}</section>
+{% endfor %}</div>{% else %}<div class="grid">{% for t in tasks %}{{card(t)}}{% endfor %}</div>{% endif %}
+{% endif %}</main></body></html>

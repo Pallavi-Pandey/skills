@@ -1,0 +1,15 @@
+{
+  "Alice registration": "OK|Welcome, Alice",
+  "Bob registration": "OK|Welcome, Bob",
+  "Join notification": "INFO|Bob joined the chat",
+  "Broadcast received by Alice": "MSG|Alice|Hello everyone!",
+  "Broadcast received by Bob": "MSG|Alice|Hello everyone!",
+  "Private message received by Bob": "PRIVATE|Alice|Secret message",
+  "Private message acknowledgement": "OK|Private message sent to Bob",
+  "Online users": "USERS|Alice, Bob",
+  "Duplicate nickname": "ERR|Nickname already in use",
+  "Abrupt disconnect notification": "INFO|Bob left the chat",
+  "Users after disconnect": "USERS|Alice",
+  "Quit response": "OK|Goodbye",
+  "Ten concurrent clients": "USERS|User1, User10, User2, User3, User4, User5, User6, User7, User8, User9"
+}

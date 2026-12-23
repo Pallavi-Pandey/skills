@@ -1,0 +1,1468 @@
+/* =========================================================
+   TODO APP - MAIN STYLESHEET
+   ========================================================= */
+
+
+/* =========================================================
+   1. GLOBAL RESET
+   ========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* =========================================================
+   2. BODY
+   ========================================================= */
+
+body {
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    color: #f1f5f9;
+
+    min-height: 100vh;
+
+    background: #07111f;
+}
+
+
+/* =========================================================
+   3. PAGE BACKGROUND
+   ========================================================= */
+
+.page-background {
+
+    min-height: 100vh;
+
+    width: 100%;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 30px 20px;
+
+    background-image:
+
+        linear-gradient(rgba(5, 15, 30, 0.72),
+            rgba(5, 15, 30, 0.84)),
+
+        url("https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1920&q=85"
+        );
+
+    background-size: cover;
+
+    background-position: center;
+
+    background-repeat: no-repeat;
+
+    background-attachment: fixed;
+}
+
+
+/* =========================================================
+   4. MAIN CONTAINER
+   ========================================================= */
+
+.container {
+
+    width: 100%;
+
+    max-width: 1100px;
+
+    margin: 0 auto;
+}
+
+
+/* =========================================================
+   5. GLASS CARD
+   ========================================================= */
+
+.glass-card {
+
+    background:
+        rgba(10,
+            25,
+            45,
+            0.72);
+
+    border:
+        1px solid rgba(255,
+            255,
+            255,
+            0.12);
+
+    border-radius: 24px;
+
+    box-shadow:
+        0 25px 70px rgba(0,
+            0,
+            0,
+            0.40);
+
+    backdrop-filter: blur(16px);
+
+    -webkit-backdrop-filter: blur(16px);
+}
+
+
+/* =========================================================
+   6. HOME CARD
+   ========================================================= */
+
+.home-card {
+
+    max-width: 650px;
+
+    margin: 0 auto;
+
+    padding: 60px 50px;
+
+    text-align: center;
+}
+
+
+/* =========================================================
+   7. LOGO
+   ========================================================= */
+
+.logo-circle {
+
+    width: 72px;
+
+    height: 72px;
+
+    margin: 0 auto 25px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background:
+        rgba(103,
+            232,
+            249,
+            0.12);
+
+    border:
+        1px solid rgba(103,
+            232,
+            249,
+            0.35);
+
+    color: #67e8f9;
+
+    font-size: 30px;
+
+    font-weight: bold;
+
+    box-shadow:
+        0 0 30px rgba(103,
+            232,
+            249,
+            0.10);
+}
+
+
+/* =========================================================
+   8. HEADINGS
+   ========================================================= */
+
+h1 {
+
+    font-size: 42px;
+
+    line-height: 1.2;
+
+    font-weight: 700;
+
+    letter-spacing: -1px;
+
+    margin-bottom: 15px;
+}
+
+
+h1 span {
+
+    color: #67e8f9;
+}
+
+
+h2 {
+
+    font-size: 26px;
+
+    margin-bottom: 12px;
+}
+
+
+h3 {
+
+    font-size: 18px;
+
+    margin-bottom: 8px;
+}
+
+
+/* =========================================================
+   9. SUBTITLE
+   ========================================================= */
+
+.subtitle {
+
+    color: #b8c7d9;
+
+    font-size: 16px;
+
+    line-height: 1.7;
+
+    max-width: 560px;
+
+    margin: 0 auto 30px;
+}
+
+
+/* =========================================================
+   10. BUTTON GROUP
+   ========================================================= */
+
+.button-group {
+
+    display: flex;
+
+    justify-content: center;
+
+    gap: 15px;
+
+    flex-wrap: wrap;
+
+    margin-top: 30px;
+}
+
+
+/* =========================================================
+   11. BUTTON
+   ========================================================= */
+
+.btn {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    min-height: 48px;
+
+    padding: 0 24px;
+
+    border-radius: 12px;
+
+    border: 1px solid transparent;
+
+    font-size: 15px;
+
+    font-weight: 600;
+
+    text-decoration: none;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        background 0.2s ease,
+        border-color 0.2s ease;
+}
+
+
+/* =========================================================
+   12. PRIMARY BUTTON
+   ========================================================= */
+
+.btn-primary {
+
+    background:
+        rgba(103,
+            232,
+            249,
+            0.16);
+
+    border:
+        1px solid rgba(103,
+            232,
+            249,
+            0.40);
+
+    color: #dffbff;
+
+    box-shadow:
+        0 8px 25px rgba(103,
+            232,
+            249,
+            0.08);
+}
+
+
+.btn-primary:hover {
+
+    background:
+        rgba(103,
+            232,
+            249,
+            0.25);
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 12px 30px rgba(103,
+            232,
+            249,
+            0.15);
+}
+
+
+/* =========================================================
+   13. SECONDARY BUTTON
+   ========================================================= */
+
+.btn-secondary {
+
+    background:
+        rgba(255,
+            255,
+            255,
+            0.05);
+
+    border:
+        1px solid rgba(255,
+            255,
+            255,
+            0.16);
+
+    color: #e2e8f0;
+}
+
+
+.btn-secondary:hover {
+
+    background:
+        rgba(255,
+            255,
+            255,
+            0.10);
+
+    border-color:
+        rgba(255,
+            255,
+            255,
+            0.25);
+
+    transform: translateY(-2px);
+}
+
+
+/* =========================================================
+   14. AUTH CARD
+   ========================================================= */
+
+.auth-card {
+
+    width: 100%;
+
+    max-width: 480px;
+
+    margin: 0 auto;
+
+    padding: 45px 40px;
+
+    text-align: center;
+}
+
+
+/* =========================================================
+   15. FORM GROUP
+   ========================================================= */
+
+.form-group {
+
+    margin-bottom: 20px;
+
+    text-align: left;
+}
+
+
+.form-group label {
+
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: #dbe7f3;
+
+    font-size: 14px;
+
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   16. INPUT
+   ========================================================= */
+
+.form-input {
+
+    width: 100%;
+
+    min-height: 50px;
+
+    padding: 12px 15px;
+
+    border-radius: 12px;
+
+    border:
+        1px solid rgba(255,
+            255,
+            255,
+            0.13);
+
+    outline: none;
+
+    background:
+        rgba(3,
+            12,
+            25,
+            0.55);
+
+    color: #f8fafc;
+
+    font-size: 15px;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        background 0.2s ease;
+}
+
+
+.form-input::placeholder {
+
+    color: #718096;
+}
+
+
+.form-input:focus {
+
+    border-color:
+        rgba(103,
+            232,
+            249,
+            0.65);
+
+    background:
+        rgba(3,
+            12,
+            25,
+            0.75);
+
+    box-shadow:
+        0 0 0 3px rgba(103,
+            232,
+            249,
+            0.08);
+}
+
+
+/* =========================================================
+   17. TEXTAREA
+   ========================================================= */
+
+.form-textarea {
+
+    min-height: 120px;
+
+    resize: vertical;
+
+    line-height: 1.6;
+}
+
+
+/* =========================================================
+   18. FULL WIDTH
+   ========================================================= */
+
+.full-width {
+
+    width: 100%;
+
+    margin-top: 5px;
+}
+
+
+/* =========================================================
+   19. BOTTOM TEXT
+   ========================================================= */
+
+.bottom-text {
+
+    margin-top: 22px;
+
+    text-align: center;
+
+    color: #9fb0c3;
+
+    font-size: 14px;
+}
+
+
+.bottom-text a {
+
+    color: #67e8f9;
+
+    text-decoration: none;
+
+    font-weight: 600;
+}
+
+
+.bottom-text a:hover {
+
+    text-decoration: underline;
+}
+
+
+/* =========================================================
+   20. BACK LINK
+   ========================================================= */
+
+.back-link {
+
+    display: block;
+
+    margin-top: 18px;
+
+    text-align: center;
+
+    color: #9fb0c3;
+
+    text-decoration: none;
+
+    font-size: 14px;
+}
+
+
+.back-link:hover {
+
+    color: #67e8f9;
+}
+
+
+/* =========================================================
+   21. PASSWORD RULES
+   ========================================================= */
+
+.password-rules {
+
+    margin:
+        0 0 22px;
+
+    padding:
+        15px 17px;
+
+    text-align: left;
+
+    border-radius: 12px;
+
+    background:
+        rgba(255,
+            255,
+            255,
+            0.035);
+
+    border:
+        1px solid rgba(255,
+            255,
+            255,
+            0.08);
+
+    color: #9fb0c3;
+
+    font-size: 13px;
+
+    line-height: 1.7;
+}
+
+
+.password-rules strong {
+
+    display: block;
+
+    margin-bottom: 5px;
+
+    color: #dce8f4;
+}
+
+
+.password-rules ul {
+
+    padding-left: 18px;
+}
+
+
+/* =========================================================
+   22. ERROR MESSAGE
+   ========================================================= */
+
+.error-message {
+
+    margin-bottom: 22px;
+
+    padding: 13px 15px;
+
+    border-radius: 12px;
+
+    background:
+        rgba(248,
+            113,
+            113,
+            0.10);
+
+    border:
+        1px solid rgba(248,
+            113,
+            113,
+            0.25);
+
+    color: #fecaca;
+
+    font-size: 13px;
+
+    line-height: 1.5;
+
+    text-align: left;
+}
+
+
+/* =========================================================
+   23. POPUP BACKGROUND
+   ========================================================= */
+
+.popup-background {
+
+    position: fixed;
+
+    top: 0;
+
+    left: 0;
+
+    width: 100%;
+
+    height: 100%;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 20px;
+
+    background:
+        rgba(2,
+            8,
+            18,
+            0.75);
+
+    backdrop-filter: blur(8px);
+
+    -webkit-backdrop-filter: blur(8px);
+
+    z-index: 9999;
+}
+
+
+/* =========================================================
+   24. POPUP BOX
+   ========================================================= */
+
+.popup-box {
+
+    width: 100%;
+
+    max-width: 420px;
+
+    padding: 40px 30px;
+
+    text-align: center;
+
+    border-radius: 22px;
+
+    background:
+        rgba(10,
+            25,
+            45,
+            0.96);
+
+    border:
+        1px solid rgba(103,
+            232,
+            249,
+            0.20);
+
+    box-shadow:
+        0 30px 80px rgba(0,
+            0,
+            0,
+            0.50);
+}
+
+
+/* =========================================================
+   25. POPUP ICON
+   ========================================================= */
+
+.popup-icon {
+
+    width: 65px;
+
+    height: 65px;
+
+    margin: 0 auto 20px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background:
+        rgba(103,
+            232,
+            249,
+            0.12);
+
+    border:
+        1px solid rgba(103,
+            232,
+            249,
+            0.30);
+
+    color: #67e8f9;
+
+    font-size: 28px;
+
+    font-weight: bold;
+}
+
+
+/* =========================================================
+   26. POPUP TEXT
+   ========================================================= */
+
+.popup-box p {
+
+    color: #aebdcc;
+
+    line-height: 1.7;
+
+    font-size: 14px;
+
+    margin-bottom: 25px;
+}
+
+
+/* =========================================================
+   27. DASHBOARD CARD
+   ========================================================= */
+
+.dashboard-card {
+
+    width: 100%;
+
+    max-width: 1000px;
+
+    margin: 0 auto;
+
+    padding: 40px;
+}
+
+
+/* =========================================================
+   28. DASHBOARD HEADER
+   ========================================================= */
+
+.dashboard-header {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: flex-start;
+
+    gap: 30px;
+}
+
+
+.dashboard-header h1 {
+
+    margin-bottom: 8px;
+
+    font-size: 36px;
+}
+
+
+.dashboard-header .subtitle {
+
+    margin: 0;
+
+    text-align: left;
+}
+
+
+/* =========================================================
+   29. SMALL LABEL
+   ========================================================= */
+
+.small-label {
+
+    color: #67e8f9;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 10px;
+}
+
+
+/* =========================================================
+   30. DASHBOARD DIVIDER
+   ========================================================= */
+
+.dashboard-divider {
+
+    width: 100%;
+
+    height: 1px;
+
+    background:
+        rgba(255,
+            255,
+            255,
+            0.10);
+
+    margin: 30px 0;
+}
+
+
+/* =========================================================
+   31. SECTION HEADING
+   ========================================================= */
+
+.section-heading {
+
+    margin-bottom: 22px;
+}
+
+
+.section-heading h2 {
+
+    margin-bottom: 6px;
+}
+
+
+.section-heading p {
+
+    color: #8fa1b5;
+
+    font-size: 14px;
+}
+
+
+/* =========================================================
+   32. ADD TODO SECTION
+   ========================================================= */
+
+.todo-add-section {
+
+    padding: 5px 0;
+}
+
+
+/* =========================================================
+   33. TODO FORM
+   ========================================================= */
+
+.todo-form {
+
+    width: 100%;
+}
+
+
+/* =========================================================
+   34. ADD TODO BUTTON
+   ========================================================= */
+
+.add-todo-button {
+
+    margin-top: 5px;
+}
+
+
+/* =========================================================
+   35. TODO LIST SECTION
+   ========================================================= */
+
+.todo-list-section {
+
+    width: 100%;
+}
+
+
+/* =========================================================
+   36. TODO LIST
+   ========================================================= */
+
+.todo-list {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 15px;
+}
+
+
+/* =========================================================
+   37. TODO CARD
+   ========================================================= */
+
+.todo-card {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 20px;
+
+    padding: 20px;
+
+    border-radius: 16px;
+
+    background:
+        rgba(255,
+            255,
+            255,
+            0.035);
+
+    border:
+        1px solid rgba(255,
+            255,
+            255,
+            0.08);
+
+    transition:
+        transform 0.2s ease,
+        border-color 0.2s ease,
+        background 0.2s ease;
+}
+
+
+.todo-card:hover {
+
+    transform: translateY(-2px);
+
+    background:
+        rgba(255,
+            255,
+            255,
+            0.055);
+
+    border-color:
+        rgba(103,
+            232,
+            249,
+            0.18);
+}
+
+
+/* =========================================================
+   38. TODO CONTENT
+   ========================================================= */
+
+.todo-content {
+
+    flex: 1;
+
+    min-width: 0;
+}
+
+
+.todo-content h3 {
+
+    color: #edf7ff;
+
+    font-size: 17px;
+
+    font-weight: 600;
+
+    word-break: break-word;
+}
+
+
+.todo-content p {
+
+    color: #9fb0c3;
+
+    font-size: 14px;
+
+    line-height: 1.6;
+
+    word-break: break-word;
+}
+
+
+.todo-content .no-description {
+
+    color: #687b91;
+
+    font-style: italic;
+}
+
+
+/* =========================================================
+   39. TODO STATUS
+   ========================================================= */
+
+.todo-status {
+
+    flex-shrink: 0;
+}
+
+
+/* =========================================================
+   40. STATUS BADGE
+   ========================================================= */
+
+.status-badge {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 7px 12px;
+
+    border-radius: 999px;
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   41. PENDING STATUS
+   ========================================================= */
+
+.status-badge.pending {
+
+    color: #fde68a;
+
+    background:
+        rgba(234,
+            179,
+            8,
+            0.10);
+
+    border:
+        1px solid rgba(234,
+            179,
+            8,
+            0.20);
+}
+
+
+/* =========================================================
+   42. COMPLETED STATUS
+   ========================================================= */
+
+.status-badge.completed {
+
+    color: #a7f3d0;
+
+    background:
+        rgba(16,
+            185,
+            129,
+            0.10);
+
+    border:
+        1px solid rgba(16,
+            185,
+            129,
+            0.20);
+}
+
+
+/* =========================================================
+   43. EMPTY DASHBOARD
+   ========================================================= */
+
+.empty-dashboard {
+
+    text-align: center;
+
+    padding:
+        60px 20px;
+}
+
+
+.empty-dashboard h2 {
+
+    margin-bottom: 10px;
+}
+
+
+.empty-dashboard p {
+
+    color: #9fb0c3;
+
+    line-height: 1.6;
+}
+
+
+/* =========================================================
+   44. EMPTY ICON
+   ========================================================= */
+
+.empty-icon {
+
+    width: 70px;
+
+    height: 70px;
+
+    margin:
+        0 auto 20px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background:
+        rgba(103,
+            232,
+            249,
+            0.10);
+
+    border:
+        1px solid rgba(103,
+            232,
+            249,
+            0.25);
+
+    color: #67e8f9;
+
+    font-size: 30px;
+
+    font-weight: bold;
+}
+
+
+/* =========================================================
+   45. DASHBOARD NOTE
+   ========================================================= */
+
+.dashboard-note {
+
+    margin-top: 20px;
+
+    font-size: 14px;
+
+    color: #67e8f9 !important;
+}
+
+
+/* =========================================================
+   46. INPUT AUTOFILL
+   ========================================================= */
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+
+    -webkit-text-fill-color: #f8fafc;
+
+    transition:
+        background-color 5000s ease-in-out 0s;
+}
+
+
+/* =========================================================
+   47. RESPONSIVE DESIGN
+   ========================================================= */
+
+@media (max-width: 700px) {
+
+    .page-background {
+
+        padding: 20px 15px;
+
+        background-attachment: scroll;
+    }
+
+
+    .home-card {
+
+        padding: 45px 25px;
+    }
+
+
+    .auth-card {
+
+        padding: 35px 25px;
+    }
+
+
+    h1 {
+
+        font-size: 32px;
+    }
+
+
+    .dashboard-header h1 {
+
+        font-size: 30px;
+    }
+
+
+    .button-group {
+
+        flex-direction: column;
+
+        width: 100%;
+    }
+
+
+    .button-group .btn {
+
+        width: 100%;
+    }
+
+
+    .dashboard-card {
+
+        padding: 25px;
+    }
+
+
+    .dashboard-header {
+
+        flex-direction: column;
+
+        gap: 20px;
+    }
+
+
+    .dashboard-header .btn {
+
+        width: 100%;
+
+        text-align: center;
+    }
+
+
+    .todo-card {
+
+        flex-direction: column;
+
+        align-items: flex-start;
+    }
+
+
+    .todo-status {
+
+        width: 100%;
+    }
+
+
+    .status-badge {
+
+        width: 100%;
+    }
+
+
+    .empty-dashboard {
+
+        padding:
+            50px 10px;
+    }
+
+}
+
+
+/* =========================================================
+   48. VERY SMALL SCREENS
+   ========================================================= */
+
+@media (max-width: 400px) {
+
+    .page-background {
+
+        padding:
+            15px 10px;
+    }
+
+
+    .home-card,
+    .auth-card {
+
+        padding:
+            30px 20px;
+    }
+
+
+    h1 {
+
+        font-size: 28px;
+    }
+
+
+    .subtitle {
+
+        font-size: 14px;
+    }
+
+
+    .btn {
+
+        font-size: 14px;
+
+        padding:
+            0 18px;
+    }
+
+}
+
+/* =========================================
+   TODO ACTION BUTTONS
+   ========================================= */
+
+.todo-card {
+    position: relative;
+}
+
+.todo-completed {
+    opacity: 0.75;
+}
+
+.completed-title {
+    text-decoration: line-through;
+}
+
+.todo-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 18px;
+    flex-wrap: wrap;
+}
+
+.todo-action-button {
+    border: none;
+    text-decoration: none;
+    padding: 9px 13px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.todo-action-button:hover {
+    transform: translateY(-1px);
+}
+
+.complete-button {
+    background: rgba(34, 197, 94, 0.15);
+    color: #86efac;
+}
+
+.complete-button:hover {
+    background: rgba(34, 197, 94, 0.25);
+}
+
+.edit-button {
+    background: rgba(59, 130, 246, 0.15);
+    color: #93c5fd;
+}
+
+.edit-button:hover {
+    background: rgba(59, 130, 246, 0.25);
+}
+
+.delete-button {
+    background: rgba(239, 68, 68, 0.15);
+    color: #fca5a5;
+}
+
+.delete-button:hover {
+    background: rgba(239, 68, 68, 0.25);
+}
+
+
+/* =========================================
+   COMPLETED TODO
+   ========================================= */
+
+.todo-completed .todo-content p {
+    opacity: 0.7;
+}
+
+
+/* =========================================
+   RESPONSIVE TODO ACTIONS
+   ========================================= */
+
+@media (max-width: 700px) {
+
+    .todo-actions {
+        justify-content: flex-start;
+    }
+
+    .todo-action-button {
+        font-size: 12px;
+        padding: 8px 10px;
+    }
+
+}

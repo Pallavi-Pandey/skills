@@ -1,0 +1,71 @@
+application:
+  name: SmartCloud
+  version: 1.0.0
+  environment: development
+  debug: true
+load_balancer:
+  host: 0.0.0.0
+  port: 8080
+  default_policy: weighted
+  available_policies:
+  - round_robin
+  - least_connections
+  - weighted
+autoscaling:
+  enabled: true
+  min_instances: 2
+  max_instances: 5
+  scale_out_threshold: 70
+  scale_in_threshold: 30
+  evaluation_period: 10
+  cooldown: 30
+  monitor_interval: 2
+  cpu_sample_interval: 2
+  enable_cpu_monitoring: true
+  enable_scaling: true
+cloud_bursting:
+  enabled: true
+  private_max_instances: 5
+  public_max_instances: 3
+  private_instance_cost: 0.02
+  public_instance_cost: 0.05
+  instance_weight: 1
+  public_port_start: 8100
+  instance_health_timeout: 30
+  instance_startup_retries: 20
+  instance_startup_interval: 1
+  currency: USD
+health_monitoring:
+  enabled: true
+  check_interval: 5
+  request_timeout: 3
+  failure_threshold: 2
+  recovery_threshold: 2
+  health_endpoint: /health
+  auto_recovery: true
+  max_concurrent_checks: 100
+  history_limit: 100
+rolling_updates:
+  enabled: true
+  batch_size: 1
+  health_wait_timeout: 30
+  drain_timeout: 60
+  batch_delay: 2
+  rollback_on_failure: true
+  health_check_interval: 2
+load_testing:
+  enabled: true
+  target_url: http://127.0.0.1:8080/work
+  max_concurrency: 500
+  default_concurrency: 10
+  default_duration: 0.2
+  default_test_duration: 30
+  max_test_duration: 3600
+  request_timeout: 10
+  ramp_interval: 0.5
+  default_pattern: steady
+cost_management:
+  enabled: true
+  monthly_budget: 100
+  warning_threshold: 80
+  currency: USD

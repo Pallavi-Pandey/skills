@@ -1,0 +1,19 @@
+test_bad_zip (test_project.Project.test_bad_zip) ... ok
+test_build_error (test_project.Project.test_build_error) ... ok
+test_keys (test_project.Project.test_keys) ... ok
+test_notes (test_project.Project.test_notes) ... ok
+test_service (test_project.Project.test_service) ... 127.0.0.1 - - [21/Dec/2026 11:10:55] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [21/Dec/2026 11:10:55] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [21/Dec/2026 11:10:55] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [21/Dec/2026 11:10:55] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [21/Dec/2026 11:10:55] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [21/Dec/2026 11:10:55] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [21/Dec/2026 11:10:56] "GET / HTTP/1.1" 200 -
+ok
+test_shell (test_project.Project.test_shell) ... ok
+test_volume (test_project.Project.test_volume) ... skipped 'Docker volume integration'
+
+----------------------------------------------------------------------
+Ran 7 tests in 4.619s
+
+OK (skipped=1)

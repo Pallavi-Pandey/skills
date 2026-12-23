@@ -1,0 +1,17 @@
+file '/mnt/data/tcp_multi_client_chat_submission/video_frames/slide_01.png'
+duration 7
+file '/mnt/data/tcp_multi_client_chat_submission/video_frames/slide_02.png'
+duration 7
+file '/mnt/data/tcp_multi_client_chat_submission/video_frames/slide_03.png'
+duration 7
+file '/mnt/data/tcp_multi_client_chat_submission/video_frames/slide_04.png'
+duration 7
+file '/mnt/data/tcp_multi_client_chat_submission/video_frames/slide_05.png'
+duration 7
+file '/mnt/data/tcp_multi_client_chat_submission/video_frames/slide_06.png'
+duration 7
+file '/mnt/data/tcp_multi_client_chat_submission/video_frames/slide_07.png'
+duration 7
+file '/mnt/data/tcp_multi_client_chat_submission/video_frames/slide_08.png'
+duration 7
+file '/mnt/data/tcp_multi_client_chat_submission/video_frames/slide_08.png'

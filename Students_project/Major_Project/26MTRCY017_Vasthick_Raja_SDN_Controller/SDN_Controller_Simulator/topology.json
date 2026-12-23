@@ -1,0 +1,22 @@
+{
+  "switches": {"SW1": "Site-A", "SW2": "Site-A", "SW3": "Site-B", "SW4": "Site-B"},
+  "links": [["SW1", "SW2"], ["SW2", "SW3"], ["SW3", "SW4"], ["SW4", "SW1"]],
+  "tenants": {
+    "Finance":     {"vlan": 10, "vni": 5010},
+    "HR":          {"vlan": 20, "vni": 5020},
+    "Engineering": {"vlan": 30, "vni": 5030}
+  },
+  "hosts": {
+    "H1":  {"ip": "10.10.0.1", "switch": "SW1", "tenant": "Finance"},
+    "H2":  {"ip": "10.10.0.2", "switch": "SW2", "tenant": "Finance"},
+    "H3":  {"ip": "10.20.0.3", "switch": "SW2", "tenant": "HR"},
+    "H4":  {"ip": "10.20.0.4", "switch": "SW3", "tenant": "HR"},
+    "H5":  {"ip": "10.30.0.5", "switch": "SW4", "tenant": "Engineering"},
+    "H6":  {"ip": "10.30.0.6", "switch": "SW1", "tenant": "Engineering"},
+    "WEB": {"ip": "198.51.100.20", "switch": "SW3", "tenant": null}
+  },
+  "firewall": [
+    {"action": "deny", "protocol": "tcp", "port": 23}
+  ],
+  "nat_public_ip": "203.0.113.10"
+}

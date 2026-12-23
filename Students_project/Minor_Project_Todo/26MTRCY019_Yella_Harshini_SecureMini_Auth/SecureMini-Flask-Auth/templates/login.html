@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Login · SecureMini{% endblock %}
+{% block content %}
+<section class="card">
+  <p class="eyebrow">WELCOME BACK</p>
+  <h1>Sign in</h1>
+  <p class="muted">Access your secure dashboard.</p>
+  <form method="post">
+    <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+    <label>Username</label>
+    <input name="username" autocomplete="username" required minlength="3" maxlength="32" placeholder="Your username">
+    <label>Password</label>
+    <input name="password" type="password" autocomplete="current-password" required placeholder="Your password">
+    <button type="submit">Sign in <span>→</span></button>
+  </form>
+  <p class="switch">New here? <a href="{{ url_for('register') }}">Create an account</a></p>
+</section>
+{% endblock %}

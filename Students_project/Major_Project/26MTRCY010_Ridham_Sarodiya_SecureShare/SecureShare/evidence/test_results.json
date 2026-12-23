@@ -1,0 +1,266 @@
+[
+  {
+    "test": "TLS certificate validation",
+    "expected": "Verified HTTPS",
+    "observed": "Certificate accepted by requests with local cert trust",
+    "result": "PASS"
+  },
+  {
+    "test": "Register editor1",
+    "expected": "HTTP 201",
+    "observed": "HTTP 201 | Account registered. Log in as a viewer.",
+    "result": "PASS"
+  },
+  {
+    "test": "Register viewer1",
+    "expected": "HTTP 201",
+    "observed": "HTTP 201 | Account registered. Log in as a viewer.",
+    "result": "PASS"
+  },
+  {
+    "test": "Register lockeduser",
+    "expected": "HTTP 201",
+    "observed": "HTTP 201 | Account registered. Log in as a viewer.",
+    "result": "PASS"
+  },
+  {
+    "test": "Registration privilege escalation",
+    "expected": "All new accounts viewer",
+    "observed": "[('admin', 'admin'), ('editor1', 'viewer'), ('viewer1', 'viewer'), ('lockeduser', 'viewer')]",
+    "result": "PASS"
+  },
+  {
+    "test": "Admin assigns editor role",
+    "expected": "HTTP 200",
+    "observed": "HTTP 200 | Role updated; target user must log in again",
+    "result": "PASS"
+  },
+  {
+    "test": "Missing JWT rejected",
+    "expected": "HTTP 401",
+    "observed": "HTTP 401 | Authentication required",
+    "result": "PASS"
+  },
+  {
+    "test": "Viewer cannot change roles",
+    "expected": "HTTP 403",
+    "observed": "HTTP 403 | Administrator access required",
+    "result": "PASS"
+  },
+  {
+    "test": "Viewer upload rejected",
+    "expected": "HTTP 403",
+    "observed": "HTTP 403 | Only administrators and editors may upload files",
+    "result": "PASS"
+  },
+  {
+    "test": "Editor encrypted upload",
+    "expected": "HTTP 201",
+    "observed": "HTTP 201 | File encrypted and stored",
+    "result": "PASS"
+  },
+  {
+    "test": "Viewer cannot download without ACL",
+    "expected": "HTTP 404",
+    "observed": "HTTP 404 | File not found or access denied",
+    "result": "PASS"
+  },
+  {
+    "test": "Editor grants named-user access",
+    "expected": "HTTP 200",
+    "observed": "HTTP 200 | Download access granted",
+    "result": "PASS"
+  },
+  {
+    "test": "Shared download correctness",
+    "expected": "HTTP 200 and exact original bytes",
+    "observed": "HTTP 200; bytes match: True",
+    "result": "PASS"
+  },
+  {
+    "test": "Viewer file listing",
+    "expected": "Only shared file",
+    "observed": "{'files': [{'can_manage': False, 'created_at': '2026-12-16T15:54:27+00:00', 'id': '024ebd4f94d640c6ace83f38116eb1be', 'name': 'project-notes.txt', 'owner_name': 'editor1', 'size': 41}]}",
+    "result": "PASS"
+  },
+  {
+    "test": "Viewer cannot grant sharing",
+    "expected": "HTTP 404",
+    "observed": "HTTP 404 | File not found or access denied",
+    "result": "PASS"
+  },
+  {
+    "test": "Viewer cannot delete file",
+    "expected": "HTTP 404",
+    "observed": "HTTP 404 | File not found or access denied",
+    "result": "PASS"
+  },
+  {
+    "test": "Editor revokes sharing",
+    "expected": "HTTP 200",
+    "observed": "HTTP 200 | Sharing permission removed",
+    "result": "PASS"
+  },
+  {
+    "test": "Revocation immediately blocks download",
+    "expected": "HTTP 404",
+    "observed": "HTTP 404 | File not found or access denied",
+    "result": "PASS"
+  },
+  {
+    "test": "Path traversal filename rejected",
+    "expected": "HTTP 400",
+    "observed": "HTTP 400 | Unsafe filename. Use letters, numbers, spaces, dots, underscores or hyphens; no paths.",
+    "result": "PASS"
+  },
+  {
+    "test": "Windows path traversal rejected",
+    "expected": "HTTP 400",
+    "observed": "HTTP 400 | Unsafe filename. Use letters, numbers, spaces, dots, underscores or hyphens; no paths.",
+    "result": "PASS"
+  },
+  {
+    "test": "Encrypted storage + wrapped key",
+    "expected": "Ciphertext differs, 12-byte nonce, 48-byte wrapped key",
+    "observed": "Ciphertext 57 bytes; wrapped key 48 bytes; marker absent: True",
+    "result": "PASS"
+  },
+  {
+    "test": "bcrypt salted hash",
+    "expected": "bcrypt prefix; plaintext not stored",
+    "observed": "Stored bcrypt format: $2b$; length: 60",
+    "result": "PASS"
+  },
+  {
+    "test": "Expired JWT replay rejected",
+    "expected": "HTTP 401",
+    "observed": "HTTP 401 | Session expired. Log in again.",
+    "result": "PASS"
+  },
+  {
+    "test": "Modified JWT rejected",
+    "expected": "HTTP 401",
+    "observed": "HTTP 401 | Invalid or revoked session",
+    "result": "PASS"
+  },
+  {
+    "test": "Brute-force attempt 1",
+    "expected": "HTTP 401",
+    "observed": "HTTP 401 | Invalid credentials",
+    "result": "PASS"
+  },
+  {
+    "test": "Brute-force attempt 2",
+    "expected": "HTTP 401",
+    "observed": "HTTP 401 | Invalid credentials",
+    "result": "PASS"
+  },
+  {
+    "test": "Brute-force attempt 3",
+    "expected": "HTTP 401",
+    "observed": "HTTP 401 | Invalid credentials",
+    "result": "PASS"
+  },
+  {
+    "test": "Brute-force attempt 4",
+    "expected": "HTTP 401",
+    "observed": "HTTP 401 | Invalid credentials",
+    "result": "PASS"
+  },
+  {
+    "test": "Brute-force attempt 5",
+    "expected": "HTTP 423",
+    "observed": "HTTP 423 | Account temporarily locked. Try again in 5 minutes.",
+    "result": "PASS"
+  },
+  {
+    "test": "Correct password blocked during lockout",
+    "expected": "HTTP 423",
+    "observed": "HTTP 423 | Account temporarily locked. Try again in 5 minutes.",
+    "result": "PASS"
+  },
+  {
+    "test": "Security alerts triggered",
+    "expected": "BRUTE_FORCE and UNUSUAL_DOWNLOAD",
+    "observed": "['BRUTE_FORCE', 'UNUSUAL_DOWNLOAD']",
+    "result": "PASS"
+  },
+  {
+    "test": "Viewer audit privacy",
+    "expected": "Personal scope; masked actor; no username fields",
+    "observed": "Scope personal; aliases ['user-7c7d810904b05c7d']",
+    "result": "PASS"
+  },
+  {
+    "test": "Viewer cannot inspect security alerts",
+    "expected": "HTTP 403",
+    "observed": "HTTP 403 | Administrator access required",
+    "result": "PASS"
+  },
+  {
+    "test": "Admin unlocks account",
+    "expected": "HTTP 200",
+    "observed": "HTTP 200 | Account unlocked",
+    "result": "PASS"
+  },
+  {
+    "test": "Account unlock",
+    "expected": "Correct login allowed",
+    "observed": "Login HTTP 200 after unlock",
+    "result": "PASS"
+  },
+  {
+    "test": "Logout revokes token",
+    "expected": "HTTP 200",
+    "observed": "HTTP 200 | All current sessions revoked",
+    "result": "PASS"
+  },
+  {
+    "test": "Revoked JWT replay rejected",
+    "expected": "HTTP 401",
+    "observed": "HTTP 401 | Invalid or revoked session",
+    "result": "PASS"
+  },
+  {
+    "test": "TLS wire confidentiality",
+    "expected": "Plaintext returned to client, absent from captured network bytes",
+    "observed": "5726 observed encrypted TCP bytes; application-data records: 8; marker present: False",
+    "result": "PASS"
+  },
+  {
+    "test": "AES-GCM detects ciphertext tampering",
+    "expected": "HTTP 409",
+    "observed": "HTTP 409 | File integrity verification failed",
+    "result": "PASS"
+  },
+  {
+    "test": "Audit verifier on intact data",
+    "expected": "Exit 0 / PASS",
+    "observed": "PASS: Verified 54 entries; chain and checkpoint match",
+    "result": "PASS"
+  },
+  {
+    "test": "Edited audit entry detected",
+    "expected": "Exit 1 / FAIL",
+    "observed": "FAIL: HMAC mismatch at entry 2",
+    "result": "PASS"
+  },
+  {
+    "test": "Deleted interior audit entry detected",
+    "expected": "Exit 1 / FAIL",
+    "observed": "FAIL: Sequence or previous hash mismatch at entry 2",
+    "result": "PASS"
+  },
+  {
+    "test": "Deleted final audit entry detected",
+    "expected": "Exit 1 / FAIL",
+    "observed": "FAIL: Checkpoint mismatch: entry removed, added, or database rolled back",
+    "result": "PASS"
+  },
+  {
+    "test": "Plaintext file absent from SQLite database",
+    "expected": "Unique plaintext marker absent",
+    "observed": "Marker in database: False",
+    "result": "PASS"
+  }
+]

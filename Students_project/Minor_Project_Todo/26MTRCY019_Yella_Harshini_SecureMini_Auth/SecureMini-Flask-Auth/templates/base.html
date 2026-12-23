@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Mini Auth{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="shell">
+    <header class="brand"><span class="mark">S</span><span>SecureMini</span></header>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}<section class="messages">
+        {% for category, message in messages %}<div class="message {{ category }}">{{ message }}</div>{% endfor %}
+      </section>{% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+    <footer>Demo project · Flask + SQLite · Passwords are hashed</footer>
+  </main>
+</body>
+</html>

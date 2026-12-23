@@ -1,0 +1,13 @@
+test_checks (test_app.TaskTests.test_checks) ... ok
+test_crud (test_app.TaskTests.test_crud) ... ok
+test_export_and_escape (test_app.TaskTests.test_export_and_escape) ... ok
+test_filters (test_app.TaskTests.test_filters) ... ok
+test_missing_token (test_app.TaskTests.test_missing_token) ... ok
+test_repeat (test_app.TaskTests.test_repeat) ... ok
+test_stale_edit (test_app.TaskTests.test_stale_edit) ... ok
+test_validation (test_app.TaskTests.test_validation) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.315s
+
+OK

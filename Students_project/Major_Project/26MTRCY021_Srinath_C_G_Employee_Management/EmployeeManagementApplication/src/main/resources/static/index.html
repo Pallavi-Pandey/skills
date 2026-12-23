@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Employee Management System</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+	<header>
+		<h1>Employee Management System</h1>
+		<p>Manage your organization's employees</p>
+	</header>
+
+	<div class="dashboard">
+		<div class="stat-card">
+			<h3>Total Employees</h3>
+			<h2 id="totalEmployees">0</h2>
+		</div>
+
+		<div class="stat-card">
+			<h3>Active Employees</h3>
+			<h2 id="activeEmployees">0</h2>
+		</div>
+
+		<div class="stat-card">
+			<h3>Inactive Employees</h3>
+			<h2 id="inactiveEmployees">0</h2>
+		</div>
+	</div>
+
+	<section class="form-section">
+
+		<h2 id="formHeading">Add Employee</h2>
+
+		<input type="hidden" id="employeeId">
+
+		<div class="form-grid">
+
+			<input type="text" id="firstName"
+				   placeholder="First Name">
+
+			<input type="text" id="lastName"
+				   placeholder="Last Name">
+
+			<input type="email" id="email"
+				   placeholder="Email">
+
+			<input type="text" id="phone"
+				   placeholder="Phone Number">
+
+			<input type="text" id="department"
+				   placeholder="Department">
+
+			<input type="text" id="designation"
+				   placeholder="Designation">
+
+			<input type="number" id="salary"
+				   placeholder="Salary" min="0" step="0.01">
+
+			<input type="date" id="joiningDate">
+
+			<select id="status">
+				<option value="ACTIVE">Active</option>
+				<option value="INACTIVE">Inactive</option>
+			</select>
+
+		</div>
+
+		<div class="form-buttons">
+			<button onclick="saveEmployee()" id="saveBtn">
+				Add Employee
+			</button>
+
+			<button onclick="resetForm()" class="clear-btn">
+				Clear
+			</button>
+		</div>
+
+	</section>
+
+	<section class="list-section">
+
+		<h2>Employee List</h2>
+
+		<div class="search-section">
+
+			<input type="text" id="searchInput"
+				   placeholder="Search by employee name">
+
+			<button onclick="searchEmployees()">
+				Search
+			</button>
+
+			<button onclick="getEmployees()" class="all-btn">
+				View All
+			</button>
+
+		</div>
+
+		<div class="table-container">
+
+			<table>
+				<thead>
+				<tr>
+					<th>ID</th>
+					<th>Name</th>
+					<th>Email</th>
+					<th>Phone</th>
+					<th>Department</th>
+					<th>Designation</th>
+					<th>Salary</th>
+					<th>Status</th>
+					<th>Actions</th>
+				</tr>
+				</thead>
+
+				<tbody id="employeeTable">
+				<tr>
+					<td colspan="9">Loading employees...</td>
+				</tr>
+				</tbody>
+
+			</table>
+
+		</div>
+
+	</section>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

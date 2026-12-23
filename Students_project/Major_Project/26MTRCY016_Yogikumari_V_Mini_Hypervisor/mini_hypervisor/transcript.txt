@@ -1,0 +1,115 @@
+Mini Hypervisor Simulator (Module 3). Type 'help' for commands.
+Physical cores:        4
+vCPU admission ceiling: 6 (4 cores x 1.5 overcommit ratio)
+vCPU committed (running VMs): 0 / 6  -> utilization 0.0%
+Memory reserved:       0 / 8192 MB  -> utilization 0.0%
+
+======================================================================
+SCENARIO 1: three VMs, start all, overcommit, tick
+======================================================================
+hypervisor> create web1 2 2048
+[ok] created web1 (2 vCPU, 2048 MB, 10 GB disk) - memory reserved, state: created
+hypervisor> create web2 2 2048
+[ok] created web2 (2 vCPU, 2048 MB, 10 GB disk) - memory reserved, state: created
+hypervisor> create db1 2 2048
+[ok] created db1 (2 vCPU, 2048 MB, 10 GB disk) - memory reserved, state: created
+hypervisor> start web1
+[ok] started web1 - 2 vCPU committed, state: running
+hypervisor> start web2
+[ok] started web2 - 2 vCPU committed, state: running
+hypervisor> start db1
+[ok] started db1 - 2 vCPU committed, state: running
+hypervisor> host
+Physical cores:        4
+vCPU admission ceiling: 6 (4 cores x 1.5 overcommit ratio)
+vCPU committed (running VMs): 6 / 6  -> utilization 100.0%
+Memory reserved:       6144 / 8192 MB  -> utilization 75.0%
+NOTE: OVERCOMMITTED - 6 vCPU are running on only 4 physical cores (1.50x). Some VMs will have to wait for a core (CPU ready time).
+hypervisor> tick
+tick: 4/4 physical cores busy
+  web1     RUNNING on 2 core(s)
+  web2     RUNNING on 2 core(s)
+  db1      WAITING for a core (CPU ready time: 1 tick(s))
+hypervisor> tick
+tick: 4/4 physical cores busy
+  db1      RUNNING on 2 core(s)
+  web1     RUNNING on 2 core(s)
+  web2     WAITING for a core (CPU ready time: 1 tick(s))
+hypervisor> tick
+tick: 4/4 physical cores busy
+  web2     RUNNING on 2 core(s)
+  db1      RUNNING on 2 core(s)
+  web1     WAITING for a core (CPU ready time: 1 tick(s))
+
+======================================================================
+SCENARIO 2: pause one VM - vCPU drops, memory does not
+======================================================================
+hypervisor> pause web2
+[ok] paused web2 - vCPU released, memory still reserved
+hypervisor> host
+Physical cores:        4
+vCPU admission ceiling: 6 (4 cores x 1.5 overcommit ratio)
+vCPU committed (running VMs): 4 / 6  -> utilization 66.7%
+Memory reserved:       6144 / 8192 MB  -> utilization 75.0%
+hypervisor> resume web2
+[ok] resumed web2 - state: running
+
+======================================================================
+SCENARIO 3: create a VM asking for more memory than is free
+======================================================================
+hypervisor> create bigvm 1 4096
+[denied] 'bigvm' needs 4096 MB but only 2048 MB is free
+hypervisor> host
+Physical cores:        4
+vCPU admission ceiling: 6 (4 cores x 1.5 overcommit ratio)
+vCPU committed (running VMs): 6 / 6  -> utilization 100.0%
+Memory reserved:       6144 / 8192 MB  -> utilization 75.0%
+NOTE: OVERCOMMITTED - 6 vCPU are running on only 4 physical cores (1.50x). Some VMs will have to wait for a core (CPU ready time).
+
+======================================================================
+SCENARIO 4: save a template, create a VM from it
+======================================================================
+hypervisor> save-template web1 small-web
+[ok] saved template 'small-web' (2 vCPU, 2048 MB, 10 GB)
+hypervisor> templates
+small-web: 2 vCPU, 2048 MB, 10 GB disk
+hypervisor> create-from-template small-web web3
+[ok] created web3 from template 'small-web' (2 vCPU, 2048 MB)
+hypervisor> list
+NAME      STATE     vCPU  MEM(MB)  DISK(GB) MEM HELD READY TICKS
+web1      running   2     2048     10       yes      1
+web2      running   2     2048     10       yes      1
+db1       running   2     2048     10       yes      1
+web3      created   2     2048     10       yes      0
+
+======================================================================
+SCENARIO 5: stop, delete, resources fully returned
+======================================================================
+hypervisor> host
+Physical cores:        4
+vCPU admission ceiling: 6 (4 cores x 1.5 overcommit ratio)
+vCPU committed (running VMs): 6 / 6  -> utilization 100.0%
+Memory reserved:       8192 / 8192 MB  -> utilization 100.0%
+NOTE: OVERCOMMITTED - 6 vCPU are running on only 4 physical cores (1.50x). Some VMs will have to wait for a core (CPU ready time).
+hypervisor> delete web3
+[ok] deleted 'web3'. Its resources are back in the pool.
+hypervisor> stop web1
+[ok] stopped web1 - vCPU and memory released
+hypervisor> stop web2
+[ok] stopped web2 - vCPU and memory released
+hypervisor> stop db1
+[ok] stopped db1 - vCPU and memory released
+hypervisor> delete web1
+[ok] deleted 'web1'. Its resources are back in the pool.
+hypervisor> delete web2
+[ok] deleted 'web2'. Its resources are back in the pool.
+hypervisor> delete db1
+[ok] deleted 'db1'. Its resources are back in the pool.
+hypervisor> host
+Physical cores:        4
+vCPU admission ceiling: 6 (4 cores x 1.5 overcommit ratio)
+vCPU committed (running VMs): 0 / 6  -> utilization 0.0%
+Memory reserved:       0 / 8192 MB  -> utilization 0.0%
+hypervisor> list
+(no VMs)
+hypervisor> quit

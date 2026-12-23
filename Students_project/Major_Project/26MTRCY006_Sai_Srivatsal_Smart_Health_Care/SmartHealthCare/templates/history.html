@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction History - Smart Health Care ML</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
+    <div class="container">
+        <a class="navbar-brand" href="{{ url_for('index') }}">Smart Health Care ML</a>
+        <div class="d-flex gap-2">
+            <a href="{{ url_for('index') }}" class="btn btn-outline-light btn-sm">Predictor</a>
+            <a href="{{ url_for('history') }}" class="btn btn-light btn-sm">Prediction History</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container my-4">
+    <div class="card p-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h3 class="fw-bold text-primary mb-0">Prediction History</h3>
+            {% if records %}
+            <form method="POST" action="{{ url_for('clear_history') }}"
+                  onsubmit="return confirm('Clear all prediction records?');">
+                <button type="submit" class="btn btn-outline-danger btn-sm">Clear History</button>
+            </form>
+            {% endif %}
+        </div>
+
+        {% if records %}
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>#</th>
+                        <th>Date &amp; Time</th>
+                        <th>Patient</th>
+                        <th>Symptoms</th>
+                        <th>Consensus Disease</th>
+                        <th>Confidence</th>
+                        <th>RF / NB / DT</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in records %}
+                    <tr>
+                        <td>{{ row.id }}</td>
+                        <td class="small text-muted">{{ row.created_at }}</td>
+                        <td class="fw-semibold">{{ row.patient_name }}</td>
+                        <td class="small">{{ row.symptoms }}</td>
+                        <td><span class="badge bg-success">{{ row.final_disease }}</span></td>
+                        <td>{{ row.confidence }}%</td>
+                        <td class="small text-muted">
+                            {{ row.rf_pred }} | {{ row.nb_pred }} | {{ row.dt_pred }}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+            <div class="text-center text-muted py-5">
+                <p class="mb-2">No predictions recorded yet.</p>
+                <a href="{{ url_for('index') }}" class="btn btn-primary btn-sm">Run Your First Prediction</a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+</body>
+</html>
