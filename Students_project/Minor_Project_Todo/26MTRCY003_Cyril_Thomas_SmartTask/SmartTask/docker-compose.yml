@@ -1,0 +1,27 @@
+services:
+  smarttask:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: smarttask-app
+    restart: unless-stopped
+    env_file:
+      - ./server/.env
+    environment:
+      DB_HOST: host.docker.internal
+      DB_PORT: "5432"
+      PORT: "3000"
+    expose:
+      - "3000"
+
+  web:
+    image: nginx:alpine
+    container_name: smarttask-web
+    restart: unless-stopped
+    depends_on:
+      - smarttask
+    ports:
+      - "127.0.0.1:8080:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./client/dist:/usr/share/nginx/html:ro
