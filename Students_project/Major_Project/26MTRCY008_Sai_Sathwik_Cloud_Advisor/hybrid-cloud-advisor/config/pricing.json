@@ -26,6 +26,8 @@
   },
   "hybrid_cloud": {
     "private_base_fraction_of_avg": 1.0,
+    "private_fixed_opex_share": 0.55,
+    "private_staff_allocation_share": 0.65,
     "burst_pricing_mode": "on_demand",
     "default_burst_share_of_month": 0.25,
     "interconnect_monthly_fee": 350.0,

@@ -23,8 +23,20 @@ A beginner-friendly **Python + Streamlit** web application built for a Distribut
   4. Cost Comparison
   5. Sensitivity Analysis (Utilisation, Burst Share & Community Size sliders + Break-Even chart)
   6. Reports (Downloadable **Markdown `.md`** and **PDF `.pdf`** reports)
+- **Sensitivity controls** that recalculate hybrid burst costs as burst share changes.
 - **Automated Test Suite** covering data loading, scoring, costs, charts, reports, and UI rendering.
 - **Real-World Case Study Validation** (Netflix & Dropbox) + rule-based limitations (`docs/case_studies.md`).
+- **Sample reports and running-app screenshots** in [`reports/`](reports/README.md).
+
+## Application Screenshots
+
+These screenshots show the running app's dashboard, sensitivity controls, and report export page:
+
+![Dashboard](reports/screenshots/dashboard.png)
+
+![Sensitivity Analysis](reports/screenshots/sensitivity-analysis.png)
+
+![Reports](reports/screenshots/reports.png)
 
 ---
 

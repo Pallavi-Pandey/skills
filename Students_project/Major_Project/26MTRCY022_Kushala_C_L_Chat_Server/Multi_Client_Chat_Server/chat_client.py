@@ -136,6 +136,7 @@ def start_client(host, port):
         receiver.start()
 
         print("\nAvailable commands:")
+        print("  /help                  Show available commands")
         print("  /users                 Show online users")
         print("  /msg <user> <message>  Send private message")
         print("  /quit                  Leave the chat")
@@ -160,6 +161,11 @@ def start_client(host, port):
                 if text == "/quit":
                     send_message(client, "QUIT")
                     break
+
+                elif text == "/help":
+                    print("Commands: /help, /users, /msg <user> <message>, /quit")
+                    print("Any other text is sent to everyone.")
+                    continue
 
                 elif text == "/users":
                     send_message(client, "USERS")

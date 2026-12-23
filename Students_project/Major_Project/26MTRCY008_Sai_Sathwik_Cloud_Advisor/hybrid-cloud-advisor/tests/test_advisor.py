@@ -161,6 +161,28 @@ class TestModule3CostCalculator(unittest.TestCase):
         high_b = calculate_hybrid_cloud_cost(wl, self.cfg, burst_share_override=0.60)["total_monthly_usd"]
         self.assertGreater(high_b, low_b)
 
+    def test_hybrid_sensitivity_uses_burst_share_override(self):
+        wl = self.df[self.df["workload_id"] == "WL-003"].iloc[0].to_dict()
+        low_b = calculate_hybrid_cloud_cost(
+            wl, self.cfg, utilization_pct=95, burst_share_override=0.10
+        )["total_monthly_usd"]
+        high_b = calculate_hybrid_cloud_cost(
+            wl, self.cfg, utilization_pct=95, burst_share_override=0.60
+        )["total_monthly_usd"]
+        self.assertGreater(high_b, low_b)
+
+    def test_hybrid_fixed_cost_shares_are_configurable(self):
+        wl = self.df[self.df["workload_id"] == "WL-003"].iloc[0].to_dict()
+        changed_cfg = copy.deepcopy(self.cfg)
+        changed_cfg["hybrid_cloud"]["private_fixed_opex_share"] = 0.0
+        changed_cfg["hybrid_cloud"]["private_staff_allocation_share"] = 0.0
+
+        base_fixed_cost = calculate_hybrid_cloud_cost(wl, self.cfg)["fixed_and_staff_monthly"]
+        changed_fixed_cost = calculate_hybrid_cloud_cost(
+            wl, changed_cfg
+        )["fixed_and_staff_monthly"]
+        self.assertGreater(base_fixed_cost, changed_fixed_cost)
+
     def test_private_fixed_across_utilization(self):
         wl = self.df[self.df["workload_id"] == "WL-002"].iloc[0].to_dict()
         p20 = calculate_private_cloud_cost(wl, self.cfg, utilization_pct=20)["total_monthly_usd"]
@@ -239,12 +261,15 @@ class TestModule4StreamlitUI(unittest.TestCase):
     def test_sensitivity_slider_updates_cleanly(self):
         app_path = str(PROJECT_ROOT / "app.py")
         at = AppTest.from_file(app_path, default_timeout=20).run()
-        at.sidebar.selectbox[0].set_value("WL-002").run()
+        at.sidebar.selectbox[0].set_value("WL-003").run()
         at.sidebar.radio[0].set_value("Sensitivity Analysis").run()
         self.assertEqual(len(at.exception), 0)
         at.slider[0].set_value(95).run()
+        low_burst_cost = at.dataframe[0].value.loc[0, "Hybrid Cloud"]
+        at.slider[1].set_value(90).run()
         self.assertEqual(len(at.exception), 0)
-        self.assertTrue(any("Private" in m.value for m in at.metric))
+        high_burst_cost = at.dataframe[0].value.loc[0, "Hybrid Cloud"]
+        self.assertNotEqual(high_burst_cost, low_burst_cost)
 
 
 if __name__ == "__main__":
