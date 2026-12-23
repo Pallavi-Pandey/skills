@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SecureTasks</title>
+<meta name="claude:search" content="A simple to-do list manager demo with login, a dashboard, task editing, security tests and security logs. Data stays in the viewer's browser. Clean white layout with a blue accent.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f8fa;--card:#fff;--text:#1f2430;--muted:#667085;--line:#e4e7ec;--accent:#2f5bea;--on:#fff;--ok:#157f3c;--bad:#c02b2b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#14161b;--card:#1c1f26;--text:#e8eaf0;--muted:#9aa3b5;--line:#2e323c;--accent:#7f9cff;--on:#0f1220;--ok:#5cc983;--bad:#ff8080;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#14161b;--card:#1c1f26;--text:#e8eaf0;--muted:#9aa3b5;--line:#2e323c;--accent:#7f9cff;--on:#0f1220;--ok:#5cc983;--bad:#ff8080;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 Inter,system-ui,sans-serif}
+h1{font-size:20px;margin:0}h2{font-size:16px;margin:24px 0 10px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:6px 12px;cursor:pointer}
+button.p{background:var(--accent);border-color:var(--accent);color:var(--on);font-weight:500}
+button.d{color:var(--bad)}
+input,select,textarea{width:100%;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px 10px}
+label{display:block;margin:12px 0 4px;font-weight:500}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px}
+.auth{max-width:360px;margin:8vh auto;padding:24px}
+.auth button.p{width:100%;margin:18px 0 10px}
+.link{border:0;background:none;color:var(--accent);padding:0}
+.msg{color:var(--bad);min-height:21px;margin-top:8px}
+.muted{color:var(--muted)}
+.app{display:grid;grid-template-columns:200px 1fr;min-height:100vh}
+nav{background:var(--card);border-right:1px solid var(--line);padding:12px}
+nav button{display:block;width:100%;text-align:left;border:0;margin:2px 0}
+nav button[aria-current]{background:var(--bg);color:var(--accent);font-weight:600}
+header{display:flex;gap:12px;align-items:center;justify-content:space-between;background:var(--card);border-bottom:1px solid var(--line);padding:12px 20px}
+#menu{display:none}
+main{padding:20px;max-width:960px;min-width:0}
+.head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:14px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.stats b{display:block;font-size:24px;font-weight:600}
+.task{display:flex;gap:12px;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap}
+.task>div:first-child{flex:1;min-width:220px;overflow-wrap:anywhere}
+.badge{display:inline-block;border:1px solid currentColor;border-radius:99px;padding:0 8px;font-size:12px}
+.Pending,.none{color:var(--muted)}.Progress{color:var(--accent)}.Completed,.Passed{color:var(--ok)}.Failed{color:var(--bad)}
+.scroll{overflow-x:auto;padding:0}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+code{font-size:12px;overflow-wrap:anywhere}
+.form{max-width:520px}.row{display:flex;gap:8px;margin-top:16px}
+@media(max-width:760px){.app{display:block}nav{display:none;border-right:0;border-bottom:1px solid var(--line)}nav.open{display:block}#menu{display:block}.stats{grid-template-columns:1fr 1fr}main,header{padding:14px}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let db={users:[],tasks:[],logs:[]};
+try{db=JSON.parse(localStorage.getItem('securetasks'))||db}catch(e){}
+const save=()=>{try{localStorage.setItem('securetasks',JSON.stringify(db))}catch(e){}};
+let me=null,view='Dashboard',editing=null,authMode='login',results={};
+const log=(event,who)=>{db.logs.unshift({t:new Date().toLocaleString(),event,who:who||me?.email||'guest'});db.logs.length=Math.min(db.logs.length,100);save()};
+async function hash(pw,salt){
+ const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits']);
+ const b=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:new TextEncoder().encode(salt),iterations:100000},k,256);
+ return Array.from(new Uint8Array(b),x=>x.toString(16).padStart(2,'0')).join('');
+}
+const strong=p=>p.length>=8&&/[a-z]/i.test(p)&&/\d/.test(p);
+const fails={};
+const locked=e=>fails[e]?.until>Date.now();
+function fail(e){const f=fails[e]=fails[e]||{n:0};if(++f.n>=5){f.until=Date.now()+60000;f.n=0}}
+async function check(email,pw){
+ const u=db.users.find(u=>u.email===email);
+ return u&&u.hash===await hash(pw,u.salt)?u:null;
+}
+const validTask=t=>!t.title?'Enter a task title.':t.title.length>100?'Title must be 100 characters or fewer.':t.desc.length>500?'Description must be 500 characters or fewer.':'';
+const owned=email=>db.tasks.filter(t=>t.owner===email);
+
+const field=(id,label,type='text',val='')=>`<label for="${id}">${label}</label><input id="${id}" type="${type}" value="${esc(val)}">`;
+const select=(id,label,opts,val)=>`<label for="${id}">${label}</label><select id="${id}">${opts.map(o=>`<option${o===val?' selected':''}>${o}</option>`).join('')}</select>`;
+const badge=(s,cls)=>`<span class="badge ${cls||s.split(' ').pop()}">${s}</span>`;
+
+function authPage(){
+ const r=authMode==='register';
+ $('root').innerHTML=`<div class="card auth" id="auth"><h1>🔒 SecureTasks</h1><p class="muted">${r?'Create your account':'Log in to your tasks'}</p>
+ ${r?field('name','Full name'):''}${field('email','Email','email')}${field('pw','Password','password')}${r?field('pw2','Confirm password','password'):''}
+ <div class="msg" id="msg" role="alert"></div><button class="p" data-a="${r?'register':'login'}">${r?'Register':'Log in'}</button>
+ <button class="link" data-a="switch">${r?'I already have an account':'Register a new account'}</button>
+ <p class="muted">Demo: accounts and tasks are stored only in this browser.</p></div>`;
+}
+
+const taskList=list=>list.length?list.map(t=>`<div class="card task"><div><b>${esc(t.title)}</b><div class="muted">${esc(t.desc)}</div>
+ <div>${badge(t.status)} <span class="muted">${t.priority} priority, ${t.due?'due '+esc(t.due):'no due date'}, ${esc(t.cat||'no category')}</span></div></div>
+ <div><button data-a="edit" data-id="${t.id}">✎ Edit</button> <button class="d" data-a="del" data-id="${t.id}">Delete</button></div></div>`).join(''):'<div class="card muted">No tasks yet. Select “Add task” to create one.</div>';
+
+const tests=[
+ ['Cross-site scripting','<img src=x onerror=alert(1)>',p=>!esc(p).includes('<')],
+ ['Injection at login',"' OR '1'='1",async p=>!(await check(p,p))],
+ ['Oversized input','A × 5000',()=>!!validTask({title:'A'.repeat(5000),desc:''})],
+ ['Weak password','12345',p=>!strong(p)],
+ ['Brute-force lockout','5 wrong logins',()=>{const k='__test';delete fails[k];for(let i=0;i<5;i++)fail(k);const r=locked(k);delete fails[k];return r}],
+ ['Access another user’s tasks','other@example.com',p=>owned(p).every(t=>t.owner!==me.email)]
+];
+
+const icons={'Dashboard':'▦','My Tasks':'☑','Add Task':'＋','Security Testing':'🛡','Security Logs':'≡','Settings':'⚙','Logout':'⇥'};
+function render(){
+ if(!me)return authPage();
+ const mine=owned(me.email),count=s=>mine.filter(t=>t.status===s).length;
+ let h=`<div class="head"><h1>${view==='Add Task'&&editing?'Edit task':view}</h1>${['Dashboard','My Tasks'].includes(view)?'<button class="p" data-a="go" data-v="Add Task">＋ Add task</button>':''}</div>`;
+ if(view==='Dashboard')h+=`<div class="stats">${[['Total',mine.length],['Pending',count('Pending')],['In progress',count('In Progress')],['Completed',count('Completed')]].map(([a,n])=>`<div class="card"><span class="muted">${a}</span><b>${n}</b></div>`).join('')}</div><h2>Recent tasks</h2>${taskList(mine.slice(-5).reverse())}`;
+ if(view==='My Tasks')h+=taskList(mine);
+ if(view==='Add Task'){const t=mine.find(t=>t.id===editing)||{};
+  h+=`<div class="card form">${field('title','Task title','text',t.title||'')}<label for="desc">Description</label><textarea id="desc" rows="3">${esc(t.desc||'')}</textarea>
+  ${select('priority','Priority',['Low','Medium','High'],t.priority||'Medium')}${field('due','Due date','date',t.due||'')}${field('cat','Category','text',t.cat||'')}${select('status','Status',['Pending','In Progress','Completed'],t.status)}
+  <div class="msg" id="msg" role="alert"></div><div class="row"><button class="p" data-a="savetask">Save</button><button data-a="go" data-v="My Tasks">Cancel</button></div></div>`}
+ if(view==='Security Testing')h+=`<div class="card scroll"><table><tr><th>Test name</th><th>Sample payload</th><th>Result</th><th>Status</th><th></th></tr>${tests.map(([n,p],i)=>{const r=results[i];return`<tr><td>${n}</td><td><code>${esc(p)}</code></td><td>${r===undefined?'Not run':r?'Blocked':'Not blocked'}</td><td>${r===undefined?badge('Waiting','none'):badge(r?'Passed':'Failed')}</td><td><button data-a="test" data-id="${i}">Run test</button></td></tr>`}).join('')}</table></div><p class="muted">These tests check this page’s own safeguards. They do not test a server.</p>`;
+ if(view==='Security Logs'){const l=db.logs.filter(x=>x.who===me.email);h+=`<div class="card scroll"><table><tr><th>Time</th><th>Event</th></tr>${l.map(x=>`<tr><td>${esc(x.t)}</td><td>${esc(x.event)}</td></tr>`).join('')}</table></div>`}
+ if(view==='Settings')h+=`<div class="card form">${field('name','Full name','text',me.name)}${field('old','Current password (to change password)','password')}${field('pw','New password','password')}<div class="msg" id="msg" role="alert"></div><button class="p" data-a="settings">Save</button></div>`;
+ $('root').innerHTML=`<div class="app"><nav id="nav"><p><b>🔒 SecureTasks</b></p>${Object.keys(icons).map(k=>`<button data-a="go" data-v="${k}"${k===view?' aria-current="page"':''}>${icons[k]} ${k}</button>`).join('')}</nav>
+ <div style="min-width:0"><header><button id="menu" data-a="menu" aria-label="Menu">☰</button><span class="muted">Secure Distributed To-Do List</span><span>${esc(me.name)}</span></header><main>${h}</main></div></div>`;
+}
+
+const val=id=>$(id).value.trim();
+const say=m=>$('msg').textContent=m;
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('[data-a]');if(!b)return;
+ const {a,v,id}=b.dataset;
+ if(a==='switch'){authMode=authMode==='login'?'register':'login';return authPage()}
+ if(a==='menu')return $('nav').classList.toggle('open');
+ if(a==='register'){
+  const name=val('name'),email=val('email').toLowerCase(),pw=$('pw').value;
+  if(!name||!/^\S+@\S+\.\S+$/.test(email))return say('Enter your name and a valid email.');
+  if(!strong(pw))return say('Use at least 8 characters with a letter and a number.');
+  if(pw!==$('pw2').value)return say('Passwords do not match.');
+  if(db.users.some(u=>u.email===email))return say('That email is already registered. Log in instead.');
+  const salt=crypto.randomUUID();
+  me={name,email,salt,hash:await hash(pw,salt)};db.users.push(me);log('Account registered');view='Dashboard';
+ }else if(a==='login'){
+  const email=val('email').toLowerCase();
+  if(locked(email))return say('Too many attempts. Try again in a minute.');
+  const u=await check(email,$('pw').value);
+  if(!u){fail(email);log(locked(email)?'Account locked for 1 minute':'Failed login',email);return say('Email or password is incorrect.')}
+  delete fails[email];me=u;view='Dashboard';log('Logged in');
+ }else if(a==='go'){
+  if(v==='Logout'){log('Logged out');me=null;results={};authMode='login'}
+  else{view=v;editing=null}
+ }else if(a==='edit'){editing=id;view='Add Task'}
+ else if(a==='del'){
+  if(b.textContent!=='Confirm delete'){b.textContent='Confirm delete';return}
+  db.tasks=db.tasks.filter(t=>!(t.id===id&&t.owner===me.email));log('Task deleted');
+ }else if(a==='savetask'){
+  const t={title:val('title'),desc:val('desc'),priority:val('priority'),due:val('due'),cat:val('cat'),status:val('status')};
+  if(validTask(t))return say(validTask(t));
+  const old=owned(me.email).find(x=>x.id===editing);
+  old?Object.assign(old,t):db.tasks.push({...t,id:crypto.randomUUID(),owner:me.email});
+  log(old?'Task updated':'Task added');editing=null;view='My Tasks';
+ }else if(a==='test'){results[id]=await tests[id][2](tests[id][1]);log(`Test “${tests[id][0]}” ${results[id]?'passed':'failed'}`)}
+ else if(a==='settings'){
+  const name=val('name'),pw=$('pw').value;
+  if(!name)return say('Enter your name.');
+  if(pw){
+   if(!await check(me.email,$('old').value))return say('Current password is incorrect.');
+   if(!strong(pw))return say('Use at least 8 characters with a letter and a number.');
+   me.hash=await hash(pw,me.salt);log('Password changed');
+  }
+  me.name=name;save();render();return say('Saved.');
+ }
+ render();
+});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT')document.querySelector('#root button.p[data-a]:not([data-v])')?.click()});
+render();
+</script>
+</body>
+</html>

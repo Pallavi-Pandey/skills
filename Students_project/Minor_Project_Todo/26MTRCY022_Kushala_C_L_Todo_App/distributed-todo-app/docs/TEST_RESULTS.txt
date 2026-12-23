@@ -1,0 +1,18 @@
+Automated test command:
+  npm test
+
+Verified results:
+  - GET /api/health returns HTTP 200.
+  - GET /api/tasks returns an empty list on a fresh data file.
+  - POST with a blank task title returns HTTP 400 and a validation message.
+  - POST with a valid title returns HTTP 201 and a unique task ID.
+  - The created task remains available after restarting the server.
+  - PATCH changes the completed status and returns HTTP 200.
+  - DELETE removes the task and returns HTTP 204.
+
+Latest run summary:
+  tests 1
+  pass 1
+  fail 0
+
+The visual images in this folder are representative previews for documentation; functional behaviour is verified by the automated HTTP API test.

@@ -1,0 +1,14 @@
+{
+  "name": "distributed-todo-app",
+  "version": "1.0.0",
+  "description": "A simple client-server to-do application for a Distributed Computing assignment.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
