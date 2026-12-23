@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Focus Board</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="app-shell">
+        <header class="app-header">
+            <div class="brand">
+                <div class="brand-mark" aria-hidden="true">
+                    <span></span><span></span><span></span>
+                </div>
+                <div>
+                    <p class="eyebrow">Today</p>
+                    <h1>Focus Board</h1>
+                </div>
+            </div>
+            <button class="clear-button" id="clear-completed" type="button">Clear completed</button>
+        </header>
+
+        <section class="task-composer" aria-label="Add a task">
+            <label class="task-input-wrap" for="input-box">
+                <span class="plus" aria-hidden="true">+</span>
+                <input type="text" id="input-box" placeholder="What needs to get done?" autocomplete="off">
+            </label>
+
+            <div class="priority-picker" aria-label="Task priority">
+                <button class="priority-option active" type="button" data-quadrant="do">
+                    <span class="priority-dot dot-do"></span> Do
+                </button>
+                <button class="priority-option" type="button" data-quadrant="schedule">
+                    <span class="priority-dot dot-schedule"></span> Schedule
+                </button>
+                <button class="priority-option" type="button" data-quadrant="delegate">
+                    <span class="priority-dot dot-delegate"></span> Delegate
+                </button>
+                <button class="priority-option" type="button" data-quadrant="eliminate">
+                    <span class="priority-dot dot-eliminate"></span> Eliminate
+                </button>
+            </div>
+            <button class="add-button" id="add-task" type="button">Add task</button>
+        </section>
+
+        <section class="matrix" aria-label="Eisenhower Matrix">
+            <article class="quadrant do" data-quadrant="do">
+                <header class="quadrant-header">
+                    <div>
+                        <span class="quadrant-number">01</span>
+                        <h2>Do first</h2>
+                    </div>
+                    <span class="quadrant-label">Urgent &amp; important</span>
+                </header>
+                <div class="task-list" id="do-list"></div>
+            </article>
+
+            <article class="quadrant schedule" data-quadrant="schedule">
+                <header class="quadrant-header">
+                    <div>
+                        <span class="quadrant-number">02</span>
+                        <h2>Schedule</h2>
+                    </div>
+                    <span class="quadrant-label">Important, not urgent</span>
+                </header>
+                <div class="task-list" id="schedule-list"></div>
+            </article>
+
+            <article class="quadrant delegate" data-quadrant="delegate">
+                <header class="quadrant-header">
+                    <div>
+                        <span class="quadrant-number">03</span>
+                        <h2>Delegate</h2>
+                    </div>
+                    <span class="quadrant-label">Urgent, not important</span>
+                </header>
+                <div class="task-list" id="delegate-list"></div>
+            </article>
+
+            <article class="quadrant eliminate" data-quadrant="eliminate">
+                <header class="quadrant-header">
+                    <div>
+                        <span class="quadrant-number">04</span>
+                        <h2>Eliminate</h2>
+                    </div>
+                    <span class="quadrant-label">Not urgent &amp; not important</span>
+                </header>
+                <div class="task-list" id="eliminate-list"></div>
+            </article>
+        </section>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>

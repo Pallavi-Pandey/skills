@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="TaskFlow — A clean, full-featured To-Do & Task Manager built with HTML5, CSS3, and Vanilla JavaScript." />
+  <title>TaskFlow — To-Do & Task Manager</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/components.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Mobile Sidebar Backdrop -->
+    <div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar" aria-label="Task navigation">
+      <div class="brand">
+        <img src="assets/favicon.svg" alt="TaskFlow logo" class="brand-logo" width="32" height="32" />
+        <div>
+          <h1 class="brand-title">TaskFlow</h1>
+          <span class="brand-subtitle">Task Manager</span>
+        </div>
+        <button class="icon-btn mobile-only" id="closeSidebarBtn" aria-label="Close sidebar">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <button class="btn btn-primary sidebar-cta" id="openNewTaskBtn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        <span>New Task</span>
+        <kbd class="kbd-hint">N</kbd>
+      </button>
+
+      <nav class="nav-section" aria-label="Smart views">
+        <p class="nav-label">Views</p>
+        <ul class="nav-list" id="viewNavList">
+          <li>
+            <button class="nav-item active" data-view="all">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>
+              <span>All Tasks</span>
+              <span class="nav-badge" id="count-all">0</span>
+            </button>
+          </li>
+          <li>
+            <button class="nav-item" data-view="today">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+              <span>Today</span>
+              <span class="nav-badge" id="count-today">0</span>
+            </button>
+          </li>
+          <li>
+            <button class="nav-item" data-view="upcoming">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              <span>Upcoming</span>
+              <span class="nav-badge" id="count-upcoming">0</span>
+            </button>
+          </li>
+          <li>
+            <button class="nav-item" data-view="starred">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <span>Important</span>
+              <span class="nav-badge" id="count-starred">0</span>
+            </button>
+          </li>
+          <li>
+            <button class="nav-item" data-view="completed">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              <span>Completed</span>
+              <span class="nav-badge" id="count-completed">0</span>
+            </button>
+          </li>
+        </ul>
+      </nav>
+
+      <nav class="nav-section" aria-label="Categories">
+        <div class="nav-section-header">
+          <p class="nav-label">Categories</p>
+          <button class="icon-btn icon-btn-sm" id="addCategoryBtn" title="Add custom category" aria-label="Add custom category">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+        </div>
+        <ul class="nav-list" id="categoryNavList"></ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-stats">
+          <div class="progress-ring-row">
+            <span class="progress-label">Completion</span>
+            <strong id="sidebarProgressPct">0%</strong>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="sidebarProgressFill" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="sidebar-tools">
+          <button class="tool-btn" id="exportJsonBtn" title="Export tasks as JSON">Export JSON</button>
+          <button class="tool-btn" id="exportCsvBtn" title="Export tasks as CSV">Export CSV</button>
+          <label class="tool-btn" for="importFileInput" title="Import tasks from JSON">Import JSON</label>
+          <input type="file" id="importFileInput" accept=".json" hidden />
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main-content">
+      <!-- Top Header -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-only" id="openSidebarBtn" aria-label="Open sidebar">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+          </button>
+          <div>
+            <h2 class="page-title" id="pageTitle">All Tasks</h2>
+            <p class="page-subtitle" id="pageSubtitle">Stay organized and get things done</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="search-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            <input type="search" id="searchInput" placeholder="Search tasks... (/)" aria-label="Search tasks" />
+          </div>
+
+          <button class="icon-btn theme-toggle" id="themeToggleBtn" aria-label="Toggle light or dark theme" title="Toggle theme (D)">
+            <svg class="icon-sun" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+            <svg class="icon-moon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Stats Summary Cards -->
+      <section class="stats-grid" aria-label="Task summary">
+        <div class="stat-card">
+          <span class="stat-label">Total Active</span>
+          <strong class="stat-value" id="statActive">0</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Due Today</span>
+          <strong class="stat-value" id="statToday">0</strong>
+        </div>
+        <div class="stat-card stat-danger">
+          <span class="stat-label">Overdue</span>
+          <strong class="stat-value" id="statOverdue">0</strong>
+        </div>
+        <div class="stat-card stat-success">
+          <span class="stat-label">Completed</span>
+          <strong class="stat-value" id="statCompleted">0</strong>
+        </div>
+      </section>
+
+      <!-- Quick Add Bar -->
+      <form class="quick-add" id="quickAddForm" autocomplete="off">
+        <input type="text" id="quickAddInput" placeholder="Quick add a task and press Enter..." aria-label="Quick add task title" maxlength="160" />
+        <select id="quickPrioritySelect" aria-label="Quick task priority">
+          <option value="low">Low</option>
+          <option value="medium" selected>Medium</option>
+          <option value="high">High</option>
+          <option value="urgent">Urgent</option>
+        </select>
+        <input type="date" id="quickDateInput" aria-label="Quick task due date" />
+        <button type="submit" class="btn btn-primary">Add</button>
+      </form>
+
+      <!-- Filter & Sort Toolbar -->
+      <div class="toolbar">
+        <div class="toolbar-filters">
+          <select id="priorityFilter" aria-label="Filter by priority">
+            <option value="all">All Priorities</option>
+            <option value="urgent">Urgent</option>
+            <option value="high">High</option>
+            <option value="medium">Medium</option>
+            <option value="low">Low</option>
+          </select>
+
+          <select id="sortSelect" aria-label="Sort tasks">
+            <option value="manual">Manual Order (Drag)</option>
+            <option value="dueDate">Due Date (Earliest)</option>
+            <option value="priority">Priority (Highest)</option>
+            <option value="title">Title (A–Z)</option>
+            <option value="createdAt">Newest First</option>
+          </select>
+        </div>
+
+        <div class="toolbar-actions">
+          <button class="btn btn-ghost btn-sm" id="markAllDoneBtn">Complete All</button>
+          <button class="btn btn-ghost btn-sm danger-text" id="clearCompletedBtn">Clear Completed</button>
+        </div>
+      </div>
+
+      <!-- Task List Container -->
+      <section class="task-list-wrapper" aria-live="polite">
+        <ul class="task-list" id="taskList"></ul>
+
+        <!-- Empty State -->
+        <div class="empty-state hidden" id="emptyState">
+          <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 12l2.5 2.5L16 9"/></svg>
+          <h3 id="emptyTitle">You're all caught up!</h3>
+          <p id="emptyDesc">Add a new task above or click "New Task" to start organizing your day.</p>
+          <button class="btn btn-primary" id="emptyAddBtn">Create Your First Task</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Create / Edit Task Modal -->
+  <div class="modal-overlay hidden" id="taskModal" role="dialog" aria-modal="true" aria-labelledby="taskModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="taskModalTitle">New Task</h3>
+        <button class="icon-btn" id="closeTaskModalBtn" aria-label="Close modal">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <form id="taskForm" autocomplete="off">
+        <input type="hidden" id="taskIdInput" />
+
+        <div class="form-group">
+          <label for="taskTitleInput">Task Title <span class="required">*</span></label>
+          <input type="text" id="taskTitleInput" required maxlength="160" placeholder="e.g., Prepare quarterly report" />
+        </div>
+
+        <div class="form-group">
+          <label for="taskNotesInput">Notes / Description</label>
+          <textarea id="taskNotesInput" rows="3" placeholder="Add context, links, or details..."></textarea>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="taskPriorityInput">Priority</label>
+            <select id="taskPriorityInput">
+              <option value="low">Low</option>
+              <option value="medium" selected>Medium</option>
+              <option value="high">High</option>
+              <option value="urgent">Urgent</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="taskCategoryInput">Category</label>
+            <select id="taskCategoryInput"></select>
+          </div>
+
+          <div class="form-group">
+            <label for="taskDueDateInput">Due Date</label>
+            <input type="date" id="taskDueDateInput" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Subtasks / Checklist</label>
+          <div class="subtask-builder">
+            <div class="subtask-input-row">
+              <input type="text" id="newSubtaskInput" placeholder="Add a subtask step..." maxlength="120" />
+              <button type="button" class="btn btn-secondary btn-sm" id="addSubtaskBtn">Add</button>
+            </div>
+            <ul class="subtask-draft-list" id="subtaskDraftList"></ul>
+          </div>
+        </div>
+
+        <div class="form-group checkbox-inline">
+          <label class="custom-check">
+            <input type="checkbox" id="taskStarredInput" />
+            <span>Mark as Important</span>
+          </label>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" id="cancelTaskModalBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="saveTaskBtn">Save Task</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add Category Modal -->
+  <div class="modal-overlay hidden" id="categoryModal" role="dialog" aria-modal="true" aria-labelledby="categoryModalTitle">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h3 id="categoryModalTitle">Add Category</h3>
+        <button class="icon-btn" id="closeCategoryModalBtn" aria-label="Close modal">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <form id="categoryForm" autocomplete="off">
+        <div class="form-group">
+          <label for="categoryNameInput">Category Name <span class="required">*</span></label>
+          <input type="text" id="categoryNameInput" required maxlength="28" placeholder="e.g., Fitness" />
+        </div>
+        <div class="form-group">
+          <label for="categoryColorInput">Color Accent</label>
+          <input type="color" id="categoryColorInput" value="#4f46e5" class="color-picker" />
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" id="cancelCategoryModalBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Add Category</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-container" id="toastContainer" aria-live="assertive"></div>
+
+  <!-- App Scripts (ES Modules) -->
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

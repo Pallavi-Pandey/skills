@@ -1,0 +1,186 @@
+Mini Hypervisor Simulator (Module 3). Type 'help' for commands.
+Physical cores:        4
+vCPU admission ceiling: 6 (4 cores x 1.5 overcommit ratio)
+vCPU committed (running VMs): 0 / 6  -> utilization 0.0%
+Memory reserved:       0 / 8192 MB  -> utilization 0.0%
+Disk allocated:        0 / 500 GB  -> utilization 0.0%
+VMs: 0 total  (running 0, paused 0, created 0, stopped 0)
+
+# ===== Scenario 1: overcommit - 3 VMs x 2 vCPU on 4 cores =====
+hypervisor> create web1 2 2048
+[ok] created web1 (2 vCPU, 2048 MB, 20 GB disk) on host1; memory reserved, state=created. Host memory now 2048/8192 MB.
+hypervisor> create web2 2 2048
+[ok] created web2 (2 vCPU, 2048 MB, 20 GB disk) on host1; memory reserved, state=created. Host memory now 4096/8192 MB.
+hypervisor> create db1 2 2048
+[ok] created db1 (2 vCPU, 2048 MB, 20 GB disk) on host1; memory reserved, state=created. Host memory now 6144/8192 MB.
+hypervisor> start web1
+[ok] started web1 (state=running, 2 vCPU committed). Host vCPU now 2/6.
+hypervisor> start web2
+[ok] started web2 (state=running, 2 vCPU committed). Host vCPU now 4/6.
+hypervisor> start db1
+[ok] started db1 (state=running, 2 vCPU committed). Host vCPU now 6/6.
+hypervisor> host
+Host 'host1'
+Physical cores:        4
+vCPU admission ceiling: 6 (4 cores x 1.5 overcommit ratio)
+vCPU committed (running VMs): 6 / 6  -> utilization 100.0%
+Memory reserved:       6144 / 8192 MB  -> utilization 75.0%
+Disk allocated:        60 / 500 GB  -> utilization 12.0%
+VMs: 3 total  (running 3, paused 0, created 0, stopped 0)
+[note] vCPU OVERCOMMITTED: 6 vCPUs running on 4 cores (1.50x). VMs will queue for CPU - run 'tick' to see it.
+hypervisor> tick
+--- tick 1 (scheduler: round-robin) ---
+host1: 3 running VM(s), 6 vCPU competing for 4 cores
+  web1      2 vCPU  RUNNING on core(s) [0, 1]
+  web2      2 vCPU  RUNNING on core(s) [2, 3]
+  db1       2 vCPU  WAITING  (CPU ready: 1 tick(s) so far)
+  cores busy 4/4, 1 VM(s) waiting
+
+# ===== Scenario 2: pause releases vCPU but NOT memory =====
+hypervisor> pause web2
+[ok] paused web2 (released 2 vCPU; 2048 MB memory still reserved). Host vCPU now 4/6.
+hypervisor> host
+Host 'host1'
+Physical cores:        4
+vCPU admission ceiling: 6 (4 cores x 1.5 overcommit ratio)
+vCPU committed (running VMs): 4 / 6  -> utilization 66.7%
+Memory reserved:       6144 / 8192 MB  -> utilization 75.0%
+Disk allocated:        60 / 500 GB  -> utilization 12.0%
+VMs: 3 total  (running 2, paused 1, created 0, stopped 0)
+
+# ===== Scenario 3: admission control denies a VM that needs more memory than is free =====
+hypervisor> create bigvm 2 4096
+[denied] not enough memory on host1: need 4096 MB, 2048 MB free of 8192 MB ceiling.
+
+# ===== Scenario 4: template -> new VM =====
+hypervisor> save-template web1 small-web
+[ok] saved template 'small-web' (2 vCPU, 2048 MB, 20 GB) from web1.
+hypervisor> create-from-template small-web web3
+[ok] created web3 from template 'small-web' (2 vCPU, 2048 MB, 20 GB disk) on host1; memory reserved, state=created. Host memory now 8192/8192 MB.
+hypervisor> templates
+TEMPLATE       vCPU  MEM(MB)  DISK(GB)  FROM
+small-web         2     2048        20  web1
+hypervisor> list
+NAME        HOST    STATE     vCPU  MEM(MB)  DISK(GB)  READY%
+web1        host1   running      2     2048        20      0%
+web2        host1   paused       2     2048        20      0%
+db1         host1   running      2     2048        20    100%
+web3        host1   created      2     2048        20      0%
+
+# ===== Scenario 5: stop + delete returns everything to the pool =====
+hypervisor> start web3
+[ok] started web3 (state=running, 2 vCPU committed). Host vCPU now 6/6.
+hypervisor> host
+Host 'host1'
+Physical cores:        4
+vCPU admission ceiling: 6 (4 cores x 1.5 overcommit ratio)
+vCPU committed (running VMs): 6 / 6  -> utilization 100.0%
+Memory reserved:       8192 / 8192 MB  -> utilization 100.0%
+Disk allocated:        80 / 500 GB  -> utilization 16.0%
+VMs: 4 total  (running 3, paused 1, created 0, stopped 0)
+[note] vCPU OVERCOMMITTED: 6 vCPUs running on 4 cores (1.50x). VMs will queue for CPU - run 'tick' to see it.
+hypervisor> stop web3
+[ok] stopped web3 (released 2 vCPU and 2048 MB memory; 20 GB disk kept).
+hypervisor> delete web3
+[ok] deleted 'web3'. Returned 0 vCPU, 0 MB memory and 20 GB disk to host 'host1'.
+hypervisor> host
+Host 'host1'
+Physical cores:        4
+vCPU admission ceiling: 6 (4 cores x 1.5 overcommit ratio)
+vCPU committed (running VMs): 4 / 6  -> utilization 66.7%
+Memory reserved:       6144 / 8192 MB  -> utilization 75.0%
+Disk allocated:        60 / 500 GB  -> utilization 12.0%
+VMs: 3 total  (running 2, paused 1, created 0, stopped 0)
+
+# ===== BONUS A: round-robin fairness + CPU ready time =====
+hypervisor> resume web2
+[ok] resumed web2 (state=running, 2 vCPU re-committed). Host vCPU now 6/6.
+hypervisor> tick 4
+--- tick 2 (scheduler: round-robin) ---
+host1: 3 running VM(s), 6 vCPU competing for 4 cores
+  db1       2 vCPU  RUNNING on core(s) [0, 1]
+  web1      2 vCPU  RUNNING on core(s) [2, 3]
+  web2      2 vCPU  WAITING  (CPU ready: 1 tick(s) so far)
+  cores busy 4/4, 1 VM(s) waiting
+--- tick 3 (scheduler: round-robin) ---
+host1: 3 running VM(s), 6 vCPU competing for 4 cores
+  web2      2 vCPU  RUNNING on core(s) [0, 1]
+  db1       2 vCPU  RUNNING on core(s) [2, 3]
+  web1      2 vCPU  WAITING  (CPU ready: 1 tick(s) so far)
+  cores busy 4/4, 1 VM(s) waiting
+--- tick 4 (scheduler: round-robin) ---
+host1: 3 running VM(s), 6 vCPU competing for 4 cores
+  web1      2 vCPU  RUNNING on core(s) [0, 1]
+  web2      2 vCPU  RUNNING on core(s) [2, 3]
+  db1       2 vCPU  WAITING  (CPU ready: 2 tick(s) so far)
+  cores busy 4/4, 1 VM(s) waiting
+--- tick 5 (scheduler: round-robin) ---
+host1: 3 running VM(s), 6 vCPU competing for 4 cores
+  db1       2 vCPU  RUNNING on core(s) [0, 1]
+  web1      2 vCPU  RUNNING on core(s) [2, 3]
+  web2      2 vCPU  WAITING  (CPU ready: 2 tick(s) so far)
+  cores busy 4/4, 1 VM(s) waiting
+hypervisor> info web2
+VM 'web2'
+  state:          running
+  host:           host1
+  spec:           2 vCPU, 2048 MB, 20 GB disk
+  holds vCPU:     yes
+  holds memory:   yes
+  from template:  -
+  CPU ticks:      3 on core, 2 waiting (CPU ready time 40%)
+
+# ===== BONUS B: memory overcommit with a ballooning warning =====
+hypervisor> overcommit mem 1.25
+[ok] host1: memory overcommit ratio is now 1.25 (ceiling 10240 MB on 8192 MB physical).
+hypervisor> create cache1 2 2048
+[ok] created cache1 (2 vCPU, 2048 MB, 20 GB disk) on host1; memory reserved, state=created. Host memory now 8192/8192 MB.
+hypervisor> create cache2 1 2048
+[ok] created cache2 (1 vCPU, 2048 MB, 20 GB disk) on host1; memory reserved, state=created. Host memory now 10240/8192 MB.
+[warn] memory overcommitted on host1: 10240 MB reserved on 8192 MB physical. A real hypervisor would need ballooning, page sharing or swapping to cope if guests use it all.
+hypervisor> create cache3 1 2048
+[denied] not enough memory on host1: need 2048 MB, 0 MB free of 10240 MB ceiling.
+hypervisor> host
+Host 'host1'
+Physical cores:        4
+vCPU admission ceiling: 6 (4 cores x 1.5 overcommit ratio)
+vCPU committed (running VMs): 6 / 6  -> utilization 100.0%
+Memory reserved:       10240 / 8192 MB  -> utilization 125.0%
+Memory admission ceiling: 10240 MB (1.25x memory overcommit)
+Disk allocated:        100 / 500 GB  -> utilization 20.0%
+VMs: 5 total  (running 3, paused 0, created 2, stopped 0)
+[note] vCPU OVERCOMMITTED: 6 vCPUs running on 4 cores (1.50x). VMs will queue for CPU - run 'tick' to see it.
+[note] MEMORY OVERCOMMITTED: 10240 MB reserved on 8192 MB physical (1.25x). Ballooning/swapping would be needed under pressure.
+
+# ===== BONUS C: second host + live migration =====
+hypervisor> add-host host2 4 8192 500
+[ok] added host 'host2' (4 cores, 8192 MB, 500 GB).
+hypervisor> migrate web1 host2
+[ok] migrated web1 from host1 to host2 (state=running). Live migration: pre-copied 2048 MB of memory while running, brief stop-and-copy, switched over.
+hypervisor> host all
+HOST       CORES      vCPU   vCPU%         MEM(MB)   MEM%  VMS
+host1*         4       4/6     67%       8192/8192   100%    4
+host2          4       2/6     33%       2048/8192    25%    1
+(* = current host used by 'create')
+hypervisor> tick
+--- tick 6 (scheduler: round-robin) ---
+host1: 2 running VM(s), 4 vCPU competing for 4 cores
+  web2      2 vCPU  RUNNING on core(s) [0, 1]
+  db1       2 vCPU  RUNNING on core(s) [2, 3]
+  cores busy 4/4, 0 VM(s) waiting
+host2: 1 running VM(s), 2 vCPU competing for 4 cores
+  web1      2 vCPU  RUNNING on core(s) [0, 1]
+  cores busy 2/4, 0 VM(s) waiting
+
+# ===== BONUS D: persistence =====
+hypervisor> save hypervisor_state.json
+[ok] saved 5 VM(s), 1 template(s), 2 host(s) to hypervisor_state.json.
+hypervisor> load hypervisor_state.json
+[ok] loaded 5 VM(s), 1 template(s), 2 host(s) from hypervisor_state.json.
+hypervisor> log 6
+[tick 1] stopped web3
+[tick 1] deleted web3
+[tick 1] resumed web2
+[tick 5] created cache1 on host1
+[tick 5] created cache2 on host1
+[tick 5] migrated web1 host1->host2
