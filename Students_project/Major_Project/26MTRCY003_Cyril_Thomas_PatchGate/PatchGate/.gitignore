@@ -1,0 +1,25 @@
+
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+.env
+*.db
+*.pem
+keys/
+
+storage/builds/*
+!storage/builds/.gitkeep
+builds/
+upload.json
+test_auditor_write.py
+
+# Backup and temporary development files
+*.bak
+temp_ignore.txt
+interfaces/frontend-check.js
+patch_devices.py
+patch_device_diagnostics.py
+patch_real_audit.py
+interfaces/index.html.before_real_audit.ba

@@ -1,0 +1,168 @@
+{
+  "run_at": "2026-12-09T04:37:16+00:00",
+  "results": [
+    {
+      "id": "A01",
+      "level": "L8",
+      "attack": "Unsigned build upload",
+      "expected": "403 INVALID_SIGNATURE",
+      "observed": "HTTP 403 INVALID_SIGNATURE",
+      "result": "BLOCKED"
+    },
+    {
+      "id": "A02",
+      "level": "L6",
+      "attack": "Build signed with attacker's key",
+      "expected": "403 INVALID_SIGNATURE",
+      "observed": "HTTP 403 INVALID_SIGNATURE",
+      "result": "BLOCKED"
+    },
+    {
+      "id": "A03",
+      "level": "L6",
+      "attack": "Artifact swapped after signing",
+      "expected": "403 INVALID_SIGNATURE",
+      "observed": "HTTP 403 INVALID_SIGNATURE",
+      "result": "BLOCKED"
+    },
+    {
+      "id": "A04",
+      "level": "L8",
+      "attack": "Old version re-upload (downgrade)",
+      "expected": "403 VERSION_NOT_HIGHER",
+      "observed": "HTTP 403 VERSION_NOT_HIGHER",
+      "result": "BLOCKED"
+    },
+    {
+      "id": "A05",
+      "level": "L8",
+      "attack": "Metadata manipulation: upload claiming status=APPROVED",
+      "expected": "403 REQUEST_TAMPERING",
+      "observed": "HTTP 403 REQUEST_TAMPERING",
+      "result": "BLOCKED"
+    },
+    {
+      "id": "A06",
+      "level": "L8",
+      "attack": "Developer self-approval",
+      "expected": "403 SELF_APPROVAL",
+      "observed": "HTTP 403 SELF_APPROVAL",
+      "result": "BLOCKED"
+    },
+    {
+      "id": "A07",
+      "level": "L8",
+      "attack": "100% rollout",
+      "expected": "403 ROLLOUT_LIMIT_EXCEEDED",
+      "observed": "HTTP 403 ROLLOUT_LIMIT_EXCEEDED",
+      "result": "BLOCKED"
+    },
+    {
+      "id": "A08",
+      "level": "L8",
+      "attack": "Rollout of an unapproved build",
+      "expected": "403 BUILD_NOT_APPROVED",
+      "observed": "HTTP 403 BUILD_NOT_APPROVED",
+      "result": "BLOCKED"
+    },
+    {
+      "id": "A09",
+      "level": "L8",
+      "attack": "Device ID manipulation (read another user's device)",
+      "expected": "403 OWNERSHIP_VIOLATION",
+      "observed": "HTTP 403 OWNERSHIP_VIOLATION",
+      "result": "BLOCKED"
+    },
+    {
+      "id": "A10",
+      "level": "L3",
+      "attack": "Forged JWT claiming approver role",
+      "expected": "401 NO_IDENTITY",
+      "observed": "HTTP 401 NO_IDENTITY",
+      "result": "BLOCKED"
+    },
+    {
+      "id": "A11",
+      "level": "L3",
+      "attack": "Approver login with password only (no MFA)",
+      "expected": "401 OTP_REQUIRED",
+      "observed": "HTTP 401 One-time code required",
+      "result": "BLOCKED"
+    },
+    {
+      "id": "A12",
+      "level": "L3",
+      "attack": "Brute-force login / account lockout",
+      "expected": "429 after 5 failures",
+      "observed": "HTTP 429 (correct password refused while locked)",
+      "result": "BLOCKED"
+    },
+    {
+      "id": "A13",
+      "level": "L3",
+      "attack": "Replay a used one-time code",
+      "expected": "401 BAD_OTP",
+      "observed": "first=200 replay=401",
+      "result": "BLOCKED"
+    },
+    {
+      "id": "A14",
+      "level": "L6",
+      "attack": "Tamper with stored artifact before approval",
+      "expected": "403 ARTIFACT_TAMPERED",
+      "observed": "HTTP 403 ARTIFACT_TAMPERED",
+      "result": "BLOCKED"
+    },
+    {
+      "id": "A15",
+      "level": "L7",
+      "attack": "Auditor tries to modify audit report via API",
+      "expected": "403 AUDIT_IMMUTABLE",
+      "observed": "HTTP 403 AUDIT_IMMUTABLE",
+      "result": "BLOCKED"
+    },
+    {
+      "id": "A16",
+      "level": "L7",
+      "attack": "Direct SQL DELETE of audit events",
+      "expected": "DB aborts: append-only",
+      "observed": "database refused: (sqlite3.IntegrityError) audit_events is append-only",
+      "result": "BLOCKED"
+    },
+    {
+      "id": "A17",
+      "level": "L7",
+      "attack": "Rewrite history after dropping the trigger (privileged attacker)",
+      "expected": "Hash chain reports invalid",
+      "observed": "chain valid=False, first bad event id=4",
+      "result": "BLOCKED"
+    }
+  ],
+  "pending_azure": [
+    {
+      "id": "A18",
+      "level": "L4/L6",
+      "attack": "Direct Azure Blob Storage access bypassing the application"
+    },
+    {
+      "id": "A19",
+      "level": "L7",
+      "attack": "Disable Azure Activity Log or diagnostic settings"
+    },
+    {
+      "id": "A20",
+      "level": "L7",
+      "attack": "Delete security logs in Azure Storage or Log Analytics"
+    },
+    {
+      "id": "A21",
+      "level": "L2",
+      "attack": "Unauthorized Azure RBAC administration"
+    },
+    {
+      "id": "A22",
+      "level": "L5",
+      "attack": "Outbound connection to an unapproved destination (Azure network controls)"
+    }
+  ]
+}
